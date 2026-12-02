@@ -50,7 +50,10 @@
         "test": "phpunit",
         "test:unit": "phpunit --testsuite unit",
         "test:integration": "phpunit --testsuite integration",
-        "test:phar": "@putenv FITCHECK_BIN=build/magekwik-fitcheck.phar && phpunit --testsuite integration",
+        "test:phar": [
+            "@putenv FITCHECK_BIN=build/magekwik-fitcheck.phar",
+            "phpunit --testsuite integration"
+        ],
         "stan": "phpstan analyse --memory-limit=1G --no-progress",
         "cs": "php-cs-fixer fix --dry-run --diff",
         "cs:fix": "php-cs-fixer fix",
