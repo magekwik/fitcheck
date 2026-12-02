@@ -79,6 +79,20 @@ jobs:
           set -e
           test "$code" = "1"
           grep -q '"verdict": "blocked"' docker-report.json
+      - name: Run init through the image for each platform
+        # The image's PHP is built on musl; this catches functions or constants it lacks (1.1.0 crashed on GLOB_BRACE).
+        run: |
+          for remote in https://github.com/acme/store.git https://gitlab.com/acme/store.git https://bitbucket.org/acme/store.git https://gitlab.example.com/acme/store.git; do
+            dir="$(mktemp -d)"
+            cp -R tests/fixtures/stores/os-2.4.7-clean/. "$dir"
+            git -C "$dir" init -q && git -C "$dir" remote add origin "$remote"
+            printf 'WARDEN_ENV_TYPE=magento2\nPHP_VERSION=8.3\n' > "$dir/.env" && echo .env > "$dir/.gitignore"
+            printf '{\n  "extends": ["config:recommended"]\n}\n' > "$dir/renovate.json"
+            docker run --rm -u "$(id -u):$(id -g)" -v "$dir:/app" magekwik/fitcheck:dev init
+            grep -q 'php: "8.3"' "$dir/.magekwik-fitcheck.yml"
+            grep -q 'renovate-config-magento' "$dir/renovate.json"
+            ls "$dir/.github/workflows/magekwik-fitcheck.yml" "$dir/.gitlab-ci.yml" "$dir/bitbucket-pipelines.yml" 2>/dev/null | grep -q .
+          done
       - name: Run the GitHub Action entrypoint through the image
         run: |
           out="$RUNNER_TEMP/fitcheck"

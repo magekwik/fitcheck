@@ -124,6 +124,29 @@ final class InitCommandTest extends TestCase
         self::assertCount(1, glob($dir . '/.github/workflows/*') ?: []);
     }
 
+    public function testAWorkflowNamedYamlCountsAsAlreadySetUp(): void
+    {
+        $dir = $this->repo('https://github.com/acme/store.git');
+        mkdir($dir . '/.github/workflows', 0o777, true);
+        file_put_contents($dir . '/.github/workflows/checks.yaml', "jobs:\n  x:\n    steps:\n      - uses: magekwik/fitcheck@v1\n");
+        $tester = $this->init(['--working-dir' => $dir]);
+
+        self::assertStringContainsString('.github/workflows/checks.yaml', $tester->getDisplay());
+        self::assertFileDoesNotExist($dir . '/.github/workflows/magekwik-fitcheck.yml');
+    }
+
+    /** The Docker image runs PHP on Alpine (musl), which does not define GLOB_BRACE; 1.1.0 crashed on it. */
+    public function testSourceAvoidsConstantsMuslDoesNotDefine(): void
+    {
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(__DIR__ . '/../../../src', \FilesystemIterator::SKIP_DOTS));
+        foreach ($files as $file) {
+            if ($file instanceof \SplFileInfo && $file->getExtension() === 'php') {
+                $code = (string) preg_replace('#//[^\n]*|/\*.*?\*/#s', '', (string) file_get_contents($file->getPathname()));
+                self::assertStringNotContainsString('GLOB_BRACE', $code, $file->getPathname());
+            }
+        }
+    }
+
     public function testFromTheRepositoryRootTheGitCommandsArePlain(): void
     {
         $dir = $this->repo('https://github.com/acme/store.git');

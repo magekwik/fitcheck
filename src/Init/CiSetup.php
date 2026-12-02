@@ -36,7 +36,8 @@ final class CiSetup
     public function github(): Step
     {
         $dir = $this->root . '/.github/workflows';
-        foreach (glob($dir . '/*.{yml,yaml}', GLOB_BRACE) ?: [] as $file) {
+        // Two globs, not GLOB_BRACE: musl (the Alpine Docker image) does not define it.
+        foreach (array_merge(glob($dir . '/*.yml') ?: [], glob($dir . '/*.yaml') ?: []) as $file) {
             if (self::mentionsUs((string) file_get_contents($file))) {
                 return new Step(Step::PRESENT, '.github/workflows/' . basename($file), 'already runs Magekwik FitCheck');
             }

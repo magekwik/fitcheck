@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="210" viewBox="0 0 560 210" role="img" aria-label="FitCheck by MageKwik">
+<g transform="translate(220 0)">
+<rect x="4" y="4" width="92" height="92" rx="22" fill="#0B1F44"/>
+<path d="M66 57 L82 43 L82 69 L57 86 L57 73 Z" fill="#22C55E"/>
+<path d="M22 51 L39 68 L76 29" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="280" y="158" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="58" font-weight="750" fill="#0B1F44">Fit<tspan fill="#22C55E">Check</tspan></text>
+<text x="280" y="194" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="25" fill="#64748B">by <tspan font-weight="700" fill="#0B1F44">MageKwik</tspan></text>
+</svg>

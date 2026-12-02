@@ -7,6 +7,10 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Fixed
+
+- `init` no longer crashes in the Docker image on GitHub stores ("Undefined constant GLOB_BRACE"): the image's PHP is built on musl, which lacks that flag. CI now runs `init` in the image for every platform, and a test keeps musl-missing constants out of `src/`.
+
 ## [1.1.0] - 2026-12-02
 
 ### Added
