@@ -19,6 +19,7 @@ final class CheckRegistry
             new MK005ExtensionRequirements(),
             new MK006SupportStatus(),
             new MK007PatchesAtRisk(),
+            new MK010BotConfig(),
         ];
     }
 
