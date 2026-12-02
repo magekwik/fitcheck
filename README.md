@@ -6,7 +6,7 @@ It reads your `composer.lock`, your Dockerfiles, Compose files, CI config and ho
 
 It works with Magento Open Source, Adobe Commerce and Mage-OS. It runs inside your own CI runner or on your machine. Your code never leaves your pipeline.
 
-> Status: pre-release (Phase 1 of `ROADMAP.md`). The CLI, PHAR and Docker image work today. The GitHub Action, GitLab component and Bitbucket Pipe are Phase 2; until then, use the CI snippets below (or run `magekwik-fitcheck init`).
+> Status: pre-release (Phase 2 of `ROADMAP.md`). The CLI, PHAR, Docker image, GitHub Action, GitLab component and Bitbucket Pipe are built; they are published with the first tagged release.
 
 ## Why
 
@@ -72,7 +72,7 @@ bin/magekwik-fitcheck scan --working-dir=/path/to/store
 
 ## CI
 
-`magekwik-fitcheck init` detects your platform, writes `.magekwik-fitcheck.yml` and prints one of these. `check` needs the base branch fetched.
+Each wrapper fetches the base branch itself, runs `check` on pull requests (and `scan` elsewhere), and reports on the platform. Reporter problems (a read-only token, an API that is down) never change the verdict or the exit code.
 
 ### GitHub Actions
 
@@ -81,36 +81,29 @@ name: Magekwik FitCheck
 on: pull_request
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   fitcheck:
     runs-on: ubuntu-latest
-    container: ghcr.io/magekwik/fitcheck:1
     steps:
       - uses: actions/checkout@v4
+      - uses: magekwik/fitcheck@v1
         with:
-          fetch-depth: 0
-      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
-      - run: magekwik-fitcheck check --base-ref="origin/$GITHUB_BASE_REF" --reporter=text --reporter=markdown:"$GITHUB_STEP_SUMMARY"
+          fail-on: blocked
 ```
+
+Annotations on the diff, the report in the job summary, one sticky PR comment, and outputs `verdict`, `errors`, `warnings`, `introduced-errors`. Dependabot PRs need the `permissions` block above for the comment; fork PRs fall back to the summary. Details: [wrappers/github/README.md](wrappers/github/README.md).
 
 ### GitLab CI/CD
 
 ```yaml
-magekwik-fitcheck:
-  image:
-    name: ghcr.io/magekwik/fitcheck:1
-    entrypoint: [""]
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-  variables:
-    GIT_DEPTH: 0
-  script:
-    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
-    - magekwik-fitcheck check --base-ref="origin/$CI_MERGE_REQUEST_TARGET_BRANCH_NAME" --reporter=text --reporter=json:fitcheck.json
-  artifacts:
-    when: always
-    paths: [fitcheck.json]
+include:
+  - component: $CI_SERVER_FQDN/magekwik/fitcheck/check@1
+    inputs:
+      fail-on: blocked
 ```
+
+A Code Quality report in the merge request widget, and with `MAGEKWIK_GITLAB_TOKEN` (project access token, `api` scope) one merge request note. GitLab before 15.11 has a plain template. Details: [wrappers/gitlab/README.md](wrappers/gitlab/README.md).
 
 ### Bitbucket Pipelines
 
@@ -120,14 +113,24 @@ pipelines:
     '**':
       - step:
           name: Magekwik FitCheck
-          image: composer:2
           script:
-            - git fetch origin "$BITBUCKET_PR_DESTINATION_BRANCH"
-            - curl -fsSLO https://github.com/magekwik/fitcheck/releases/latest/download/magekwik-fitcheck.phar
-            - php magekwik-fitcheck.phar check --base-ref="origin/$BITBUCKET_PR_DESTINATION_BRANCH"
+            - pipe: docker://magekwik/fitcheck-pipe:1
 ```
 
-When no base is given, `check` uses `GITHUB_BASE_REF`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME` or `BITBUCKET_PR_DESTINATION_BRANCH` (as `origin/<branch>`).
+A Code Insights report with annotations on the commit (no credentials needed), and with `BITBUCKET_ACCESS_TOKEN` (`pullrequest:write`) one pull request comment. Details: [wrappers/bitbucket/README.md](wrappers/bitbucket/README.md).
+
+### Any other CI
+
+Run the image or the PHAR with `--reporter=auto` (it picks `github`, `gitlab` or `bitbucket` from the environment, else `text`), after fetching the base branch:
+
+```bash
+git fetch origin main
+docker run --rm -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 check --base-ref=origin/main
+```
+
+### Keep the bots in line
+
+Renovate: `"extends": ["github>magekwik/fitcheck//presets/renovate/magento"]`. Dependabot: copy the ignore rules from [presets/dependabot/magento.yml](presets/dependabot/magento.yml). See [MK010](docs/checks/MK010.md).
 
 ## Commands
 
@@ -145,7 +148,7 @@ When no base is given, `check` uses `GITHUB_BASE_REF`, `CI_MERGE_REQUEST_TARGET_
 | Option | Meaning |
 | --- | --- |
 | `-d, --working-dir=DIR` | The store repository (default: current directory) |
-| `-r, --reporter=NAME` | `text` (default), `markdown` or `json`. Repeat for several. `NAME:FILE` writes that one to a file |
+| `-r, --reporter=NAME` | `text` (default), `markdown`, `json`, `github`, `gitlab`, `bitbucket` or `auto`. Repeat for several. `text`, `markdown` and `json` take `NAME:FILE` to write to a file |
 | `-o, --output=FILE` | Write the last reporter without a file of its own to `FILE` |
 | `--fail-on=blocked\|review\|never` | When to exit 1 (default `blocked`) |
 | `--strict` | In `check`, count problems already on the base branch in full |
@@ -200,7 +203,7 @@ The compatibility matrix (`data/matrix.json`) is generated from the Markdown sou
 
 ## Privacy
 
-All checks run in your runner. The only network calls are: `data:update`; Packagist (and the Mage-OS mirror) metadata for `readiness`; and Packagist's advisories API with `--advisories`. They send package names only, and `--offline` turns all of them off. Nothing is uploaded. Reports never contain file contents, secrets or environment variables.
+All checks run in your runner. The only network calls are: `data:update`; Packagist (and the Mage-OS mirror) metadata for `readiness`; Packagist's advisories API with `--advisories`; and, with a platform reporter, the CI platform's own API for comments and reports. They send package names only, and `--offline` turns all of them off. Nothing is uploaded. Reports never contain file contents, secrets or environment variables.
 
 ## Development
 
