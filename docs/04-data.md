@@ -6,13 +6,13 @@ The matrix is the product. A wrong value produces a wrong verdict, so data has i
 
 | Data | Source | Notes |
 | --- | --- | --- |
-| System requirements per patch release | Adobe's page `experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements` | No machine-readable feed. The page's Markdown source is `help/installation/system-requirements.md` in the public `AdobeDocs/commerce-operations.en` GitHub repo. One pair of tables per release line (cloud and on-premises), latest and previous patch shown, older patches in collapsed tabs |
-| Lifecycle dates | `experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy` and the "Released versions" page | Published for Adobe Commerce |
+| System requirements per patch release | Adobe's page `experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements` | No machine-readable feed. The page's Markdown source is `help/installation/system-requirements.md` in the public `AdobeDocs/commerce-operations.en` GitHub repo. The tables themselves are HTML in included files: `help/_includes/templated/system-requirements-table.md`, `-old-releases.md`, `-alpha.md` (on-premises) and `cloud-requirements-table*.md` (Cloud) |
+| Lifecycle dates | `experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy`; source table `help/_includes/templated/release/end-of-support-dates.md` | Published for Adobe Commerce |
 | Metapackage requirements (exact `magento/*` versions and third-party constraints per release) | The store's own `composer.lock` for the current version; `https://mirror.mage-os.org` for other versions (Open Source, no Composer auth needed) | Commerce-only packages need the customer's keys; out of scope for v1 |
 | Third-party module releases | `https://repo.packagist.org/p2/<vendor>/<package>.json` | Minified metadata; expand per Packagist's API docs. Use `If-Modified-Since` |
 | Security advisories | Packagist security advisories API (`/api/security-advisories/`) | Optional |
-| Mage-OS to upstream mapping | Mage-OS release notes ("Upstream: Magento Open Source x.y.z") | 3.x tracks 2.4.9; 2.2.0 is 2.4.8-p4; 2.3.0 is 2.4.8-p5 |
-| PHP end-of-life dates | php.net supported versions | Verify at sync time |
+| Mage-OS to upstream mapping | `extra.magento_version` on each `mage-os/product-community-edition` release in `https://repo.mage-os.org/p2/mage-os/product-community-edition.json` | 3.x tracks 2.4.9; 2.2.0 is 2.4.8-p4; 2.3.0 is 2.4.8-p5 |
+| PHP end-of-life dates | `https://www.php.net/releases/states.php` (`security_support_end`) | Read at every sync |
 | Prior art to cross-check | graycoreio/github-actions-magento2 `supported-version` data | Use to compare results, not as a source. Check its licence before reusing any data |
 
 ## `data/matrix.json`
@@ -43,6 +43,7 @@ Schema in `data/matrix.schema.json`. Shape:
         "nginx": ["1.30"],
         "composer": ["2.10"]
       },
+      "cloud": { "supported": { "php": ["8.4", "8.3"] } },
       "installable": { "php": null },
       "verified": false
     }
@@ -58,16 +59,19 @@ Rules:
 - Keys in `supported` are service ids used across the codebase. An empty array means Adobe states "not supported". A missing key means Adobe's table does not list the service for that release; checks stay silent.
 - Values are strings as Adobe prints them (`"10.11"`, `"3"`, `"2.2.26+"`, `"7.17"`). Matching rules are in `03-checks.md` MK001.
 - `verified: true` only after a human has compared the entry with Adobe's page. Unverified entries still work but add an info note to the report.
-- The on-premises table is the default. Cloud values go in an optional `cloud` block with the same shape, used when the repo has `.magento.app.yaml`.
+- The on-premises table is the default. Cloud values go in an optional `cloud.supported` block with the same shape, used when the repo has `.magento.app.yaml`.
+- `lines[*]` also carries `security_only_ends` when Adobe publishes it. `TBD` and `N/A` are `null`.
+- A `--` cell in Adobe's table means the service is not listed for that release, so the key is left out. Only "Not supported" becomes `[]`.
+- Pre-release columns (for example `2.4.10-alpha`) are parsed but not shipped.
 
 `data/matrix.seed.json` in this pack was read from Adobe's page on 1 Dec 2026 through a summariser, for the latest and previous patch of 2.4.6 to 2.4.9. Treat it as a test aid and a cross-check for the sync tool, not as shipped data.
 
 ## `tools/sync-matrix.php`
 
-1. Download the raw Markdown source of the requirements page from GitHub.
-2. Parse each release line's on-premises and cloud tables, including the collapsed "earlier releases" tabs. The format is Adobe-flavoured Markdown with tab and table extensions; write the parser against the real file and keep a copy of the file as a test fixture.
+1. Download the raw Markdown source of the requirements page and its table includes from GitHub (`--save-sources=DIR` keeps a copy; `--source-dir=DIR` reads a saved copy with no network; `--dry-run` writes nothing).
+2. Parse each release line's on-premises and cloud tables, including the collapsed "earlier releases" tabs. The format is Adobe-flavoured Markdown with tab markers and HTML tables; the copies in `tests/fixtures/sources/` are the parser's test fixtures.
 3. Build `versions` entries, merge with the existing file (never drop a version that was there), keep `verified` flags where values did not change, reset to `false` where they did.
-4. Fetch lifecycle dates the same way.
+4. Fetch lifecycle dates the same way, the Mage-OS mapping from repo.mage-os.org, and PHP end of life dates from php.net. Fill `installable.php` from `data/metapackages/<version>.json` when present.
 5. Validate against the schema. Fail loudly on any table the parser does not understand: a silent partial parse is the worst outcome.
 6. Print a human diff. The output is committed through a PR that a person reviews against the live page.
 
@@ -76,7 +80,7 @@ A scheduled GitHub Action runs the sync daily in the data repo and opens a PR wh
 ## Other data files
 
 - `data/images.json`: Docker image name to service id.
-- `data/eol.json`: PHP and service end-of-life dates.
+- `data/eol.json` (schema `data/eol.schema.json`): PHP security support end dates from php.net, and service end of support notes from Adobe's requirements page (service, version, date, release lines). Written by `tools/sync-matrix.php`.
 - `data/metapackages/<version>.json` (Phase 1, for `readiness`): for each known Open Source release, the `require` map of the product metapackage and the `php` constraint of `magento/framework`, generated by `tools/sync-metapackages.php` from mirror.mage-os.org. This also fills `installable.php`.
 
 ## Freshness

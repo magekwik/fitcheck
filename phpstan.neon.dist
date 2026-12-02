@@ -3,7 +3,4 @@ parameters:
     phpVersion: 80100
     paths:
         - src
-        - tests
         - tools
-    excludePaths:
-        - tests/fixtures/*

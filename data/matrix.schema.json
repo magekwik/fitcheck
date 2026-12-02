@@ -1,0 +1,102 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://magekwik.com/fitcheck/schema/matrix-1.json",
+  "title": "Magekwik FitCheck compatibility matrix",
+  "description": "Adobe's tested service versions per Magento release, keyed by exact patch version. Values are strings as Adobe prints them. An empty list means Adobe states 'Not supported'. A missing service means Adobe's table does not list it.",
+  "type": "object",
+  "required": ["schema", "generated", "lines", "versions", "distributions"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": { "const": 1 },
+    "generated": { "$ref": "#/definitions/date" },
+    "_note": { "type": "string" },
+    "_sources": { "type": "array", "items": { "type": "string" } },
+    "lines": {
+      "type": "object",
+      "propertyNames": { "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["ga", "standard_support_ends", "extended_support_ends"],
+        "additionalProperties": false,
+        "properties": {
+          "ga": { "$ref": "#/definitions/nullableDate" },
+          "standard_support_ends": { "$ref": "#/definitions/nullableDate" },
+          "extended_support_ends": { "$ref": "#/definitions/nullableDate" },
+          "security_only_ends": { "$ref": "#/definitions/nullableDate" }
+        }
+      }
+    },
+    "versions": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "pattern": "^\\d+\\.\\d+\\.\\d+(-p\\d+)?$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["line", "supported", "installable", "verified"],
+        "additionalProperties": false,
+        "properties": {
+          "line": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "released": { "$ref": "#/definitions/date" },
+          "supported": { "$ref": "#/definitions/services" },
+          "cloud": {
+            "type": "object",
+            "required": ["supported"],
+            "additionalProperties": false,
+            "properties": { "supported": { "$ref": "#/definitions/services" } }
+          },
+          "installable": {
+            "type": "object",
+            "required": ["php"],
+            "additionalProperties": false,
+            "properties": { "php": { "type": ["string", "null"], "minLength": 1 } }
+          },
+          "verified": { "type": "boolean" }
+        }
+      }
+    },
+    "distributions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mage-os": {
+          "type": "object",
+          "propertyNames": { "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "additionalProperties": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(-p\\d+)?$" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "nullableDate": {
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      ]
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "php": { "$ref": "#/definitions/values" },
+        "composer": { "$ref": "#/definitions/values" },
+        "mariadb": { "$ref": "#/definitions/values" },
+        "mysql": { "$ref": "#/definitions/values" },
+        "opensearch": { "$ref": "#/definitions/values" },
+        "elasticsearch": { "$ref": "#/definitions/values" },
+        "redis": { "$ref": "#/definitions/values" },
+        "valkey": { "$ref": "#/definitions/values" },
+        "rabbitmq": { "$ref": "#/definitions/values" },
+        "activemq-artemis": { "$ref": "#/definitions/values" },
+        "varnish": { "$ref": "#/definitions/values" },
+        "nginx": { "$ref": "#/definitions/values" },
+        "apache": { "$ref": "#/definitions/values" }
+      }
+    },
+    "values": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^\\d+(\\.\\d+)*\\+?$" }
+    }
+  }
+}
