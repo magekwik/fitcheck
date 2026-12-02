@@ -15,6 +15,14 @@ On GitLab.com `$CI_SERVER_FQDN` is `gitlab.com`. Components need GitLab 17.0 or 
 
 The job runs in merge request pipelines and on the default branch. The default-branch run gives the Code Quality widget the baseline it compares with.
 
+Or let `init` add it for you, with the config your store needs, from the repository root:
+
+```bash
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init
+```
+
+See [docs/setup.md](https://github.com/magekwik/fitcheck/blob/main/docs/setup.md).
+
 ## What you get
 
 - The text report in the job log.

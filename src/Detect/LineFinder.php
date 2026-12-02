@@ -20,6 +20,18 @@ final class LineFinder
         $this->lines = preg_split('/\R/', $content) ?: [];
     }
 
+    /** First line (1-based) after line $after (1-based; 0 searches from the top) that contains $needle and $mustAlsoContain. */
+    public function findAfter(int $after, string $needle, ?string $mustAlsoContain = null): ?int
+    {
+        foreach ($this->lines as $i => $line) {
+            if ($i >= $after && str_contains($line, $needle) && ($mustAlsoContain === null || str_contains($line, $mustAlsoContain))) {
+                return $i + 1;
+            }
+        }
+
+        return null;
+    }
+
     /** First line (1-based) at or after the previous match for the same needle that contains it. */
     public function find(string $needle, ?string $mustAlsoContain = null): ?int
     {

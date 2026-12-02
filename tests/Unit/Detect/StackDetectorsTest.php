@@ -200,4 +200,13 @@ final class StackDetectorsTest extends TestCase
             ['php', '8.2', '.magekwik-fitcheck.yml', 6, 'local'],
         ], $this->detect(new ConfigDetector($config), []));
     }
+
+    public function testTheSameVersionInTwoEnvironmentsPointsAtEachBlock(): void
+    {
+        $config = (new ConfigLoader())->load("environments:\n  production:\n    opensearch: \"2.12.0\"\n  # local value below\n  local:\n    opensearch: \"2.12\"\n");
+        self::assertSame([
+            ['opensearch', '2.12.0', '.magekwik-fitcheck.yml', 3, 'production'],
+            ['opensearch', '2.12', '.magekwik-fitcheck.yml', 6, 'local'],
+        ], $this->detect(new ConfigDetector($config), []));
+    }
 }

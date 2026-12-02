@@ -18,6 +18,14 @@ jobs:
           fail-on: blocked
 ```
 
+Or let `init` add it for you, with the config your store needs, from the repository root:
+
+```bash
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init
+```
+
+See [docs/setup.md](https://github.com/magekwik/fitcheck/blob/main/docs/setup.md).
+
 The action fetches the base branch itself when it is missing, so `fetch-depth: 0` is not needed.
 
 ## What you get

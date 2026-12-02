@@ -7,8 +7,20 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Added
+
+- `init` is now the one-time setup ([docs/setup.md](docs/setup.md)). In one run it writes `.magekwik-fitcheck.yml`, adds the CI step for the platform it detects, and adds the Magento preset to a plain JSON Renovate config. Run it with Docker, no PHP needed: `docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init`.
+- `init` copies the local stack from files Git ignores (Warden's `.env`, which often holds tokens) into `environments.local`, version keys only, so CI can judge it. Before, such stores got "No PHP runtime found" and Review on every pull request.
+- `init` options `--dry-run` and `--no-ci`; `-d` may point at a Magento folder inside the repository (config there, CI file at the root with `working-directory`).
+- `init` detects the platform from the `origin` remote when the repository has no CI file yet, and uses the plain GitLab template on GitLab hosts other than gitlab.com.
+
 ### Changed
 
+- `init` writes the CI file instead of printing a snippet, and its snippets are the published wrappers (the Action, the GitLab component, the Bitbucket pipe) instead of raw image steps.
+- `init` asks for production versions only when stdin is a terminal. Before, `docker run` without `-it` reached end of input and took every offered value as production.
+- `init` offers the local value when production has none, naming the file it came from; `-` skips a service.
+- The `MK001.no-stack` fix names the `init` command.
+- A service declared in two environments of the config now points at the line in each block.
 - Workflows, the README examples and the GitHub demo use `actions/checkout@v7` (Node.js 24). v4 ran on Node.js 20, which GitHub now flags as deprecated.
 - The Renovate preset moved to its own repository, `github>magekwik/renovate-config-magento`, and MK010's fix text names it. `github>magekwik/fitcheck//presets/renovate/magento` still works: it now extends the new preset.
 

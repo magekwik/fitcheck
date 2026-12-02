@@ -6,7 +6,17 @@ It reads your `composer.lock`, your Dockerfiles, Compose files, CI config and ho
 
 It works with Magento Open Source, Adobe Commerce and Mage-OS. It runs inside your own CI runner or on your machine. Your code never leaves your pipeline.
 
-> Status: pre-release (Phase 2 of `ROADMAP.md`). The CLI, PHAR, Docker image, GitHub Action, GitLab component and Bitbucket Pipe are built; they are published with the first tagged release.
+## Quick start
+
+From your store's repository, once:
+
+```bash
+docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init
+```
+
+It writes the config (with your local Warden or DDEV stack, which CI cannot see), adds the step to your GitHub, GitLab or Bitbucket CI, and points Renovate at the Magento rules. Commit what it wrote and every pull request gets a verdict. It runs on your machine and sends nothing. Details: [docs/setup.md](docs/setup.md).
+
+Try it first on the demo pull requests: [GitHub](https://github.com/magekwik/fitcheck-demo-github/pull/1), [GitLab](https://gitlab.com/magekwik/fitcheck-demo/-/merge_requests/1), [Bitbucket](https://bitbucket.org/magekwik-hq/fitcheck-demo/pull-requests/1).
 
 ## Why
 
@@ -72,7 +82,7 @@ bin/magekwik-fitcheck scan --working-dir=/path/to/store
 
 ## CI
 
-Each wrapper fetches the base branch itself, runs `check` on pull requests (and `scan` elsewhere), and reports on the platform. Reporter problems (a read-only token, an API that is down) never change the verdict or the exit code.
+`init` adds the right one of these for you ([docs/setup.md](docs/setup.md)). Each wrapper fetches the base branch itself, runs `check` on pull requests (and `scan` elsewhere), and reports on the platform. Reporter problems (a read-only token, an API that is down) never change the verdict or the exit code.
 
 ### GitHub Actions
 
@@ -141,7 +151,7 @@ Renovate: `"extends": ["github>magekwik/renovate-config-magento"]` ([magekwik/re
 | `readiness --target=2.4.9` | How far the store is from a target Magento version: stack, third-party modules, support status |
 | `matrix:show [version]` | Print the requirements the tool knows for a version (`--cloud` for the Cloud table); no version lists them all |
 | `data:update` | Fetch the latest matrix data into the cache (`--url` to use another source, `--offline` to do nothing) |
-| `init` | Write `.magekwik-fitcheck.yml` and print the CI snippet for the platform it detects (`--platform`, `--force`) |
+| `init` | One-time setup: write `.magekwik-fitcheck.yml`, add the CI step, point Renovate at the Magento rules (`-d`, `--platform`, `--dry-run`, `--no-ci`, `--force`). See [docs/setup.md](docs/setup.md) |
 
 ## Options for check, scan and readiness
 
@@ -176,6 +186,9 @@ environments:
     mariadb: "10.11"
     opensearch: "2.19"
     valkey: "8.1"
+  local:                    # your dev stack, when it lives in a file Git ignores (init copies it)
+    php: "8.4"              # names local, dev, development, ci, test and testing are judged as such;
+    mariadb: "11.4"         # any other name counts as production
 ignore:
   - check: MK001
     service: nginx
@@ -195,7 +208,7 @@ Command line flags win over the file.
 
 ## Where versions are read from
 
-`composer.lock` (Magento version and edition, all packages), `composer.json`, `Dockerfile`s, `docker-compose*.yml` and `compose*.yml`, `.github/workflows/*.yml`, `.gitlab-ci.yml` and its local includes, `bitbucket-pipelines.yml`, `.magento.app.yaml` and `.magento/services.yaml` (Adobe Commerce on Cloud), `.ddev/config.yaml`, Warden's `.env`, `.php-version`, `.tool-versions`, and `environments:` in the config file. Files in `docker-compose.override.yml`, `.ddev/`, Warden and version files count as local development and are judged one severity level lower.
+`composer.lock` (Magento version and edition, all packages), `composer.json`, `Dockerfile`s, `docker-compose*.yml` and `compose*.yml`, `.github/workflows/*.yml`, `.gitlab-ci.yml` and its local includes, `bitbucket-pipelines.yml`, `.magento.app.yaml` and `.magento/services.yaml` (Adobe Commerce on Cloud), `.ddev/config.yaml`, Warden's `.env`, `.php-version`, `.tool-versions`, and `environments:` in the config file (production, or local for `local`/`dev`/`development`). Files in `docker-compose.override.yml`, `.ddev/`, Warden and version files count as local development and are judged one severity level lower.
 
 ## Data
 

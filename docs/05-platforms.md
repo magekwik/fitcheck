@@ -172,7 +172,7 @@ php magekwik-fitcheck.phar scan
 composer require --dev magekwik/fitcheck   # optional; the PHAR is preferred to avoid dependency clashes
 ```
 
-`init` detects the platform (`.github/`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml`), prints the snippet for it, and offers to write `.magekwik-fitcheck.yml` with an `environments.production` block.
+`init` is the one-time setup (full guide: [setup.md](setup.md)). It detects the platform from the CI files (`.github/workflows/`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml`), else from the `origin` remote's host, and adds the wrapper step: a new file when there is none, a text edit that keeps comments when there is one, or the snippet to paste when the file cannot be edited safely. It also writes `.magekwik-fitcheck.yml`, copying the local stack from files Git ignores (version keys only) and asking for production versions in a terminal, and adds the Magento preset to a plain JSON Renovate config. On GitLab hosts other than gitlab.com it includes the plain template, because components cannot be included across instances.
 
 ## Platform detection in the CLI
 

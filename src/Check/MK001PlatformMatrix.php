@@ -187,7 +187,7 @@ final class MK001PlatformMatrix implements CheckInterface
             ),
             ['type' => 'stack', 'name' => 'php'],
             null,
-            "Declare what production runs in .magekwik-fitcheck.yml, for example:\nenvironments:\n  production:\n    php: \"8.3\"\n    mariadb: \"10.11\"\n    opensearch: \"2.19\"",
+            "Run init once, from the repository root on a machine with your local stack (Warden or DDEV), and commit what it writes: docker run --rm -it -u \"$(id -u):$(id -g)\" -v \"\$PWD:/app\" ghcr.io/magekwik/fitcheck:1 init. Or declare what production runs in .magekwik-fitcheck.yml yourself:\nenvironments:\n  production:\n    php: \"8.3\"\n    mariadb: \"10.11\"\n    opensearch: \"2.19\"",
         );
     }
 

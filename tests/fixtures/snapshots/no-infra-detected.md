@@ -10,7 +10,7 @@ Magento Open Source 2.4.7-p3 · 0 errors, 1 warning, 2 notes · matrix data 2026
 
 <details><summary>How to fix</summary>
 
-**MK001** No PHP runtime found in the repo. Declare what production runs in .magekwik-fitcheck.yml, for example:
+**MK001** No PHP runtime found in the repo. Run init once, from the repository root on a machine with your local stack (Warden or DDEV), and commit what it writes: docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init. Or declare what production runs in .magekwik-fitcheck.yml yourself:
 
 ```yaml
 environments:

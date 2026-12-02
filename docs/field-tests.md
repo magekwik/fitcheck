@@ -30,7 +30,7 @@ The same run gives an `MK001` warning that PHP 8.4 is not supported by 2.4.9. Ch
 
 **Lessons**
 
-1. With the stack only in a gitignored Warden `.env`, every PR is Review. That is rule 1 working, but it is noise until the store commits `.magekwik-fitcheck.yml`. `init` cannot prefill it here because it reads only files in Git. Candidate: let `init`, which runs on a developer's machine, read the version keys (never other values) from a local, ignored Warden or DDEV config and write them into the config it creates.
+1. With the stack only in a gitignored Warden `.env`, every PR is Review. That is rule 1 working, but it is noise until the store commits `.magekwik-fitcheck.yml`. `init` cannot prefill it here because it reads only files in Git. Built in 1.1.0: `init` copies the version keys (never other values) from an ignored Warden or DDEV config into `environments.local`, and writes the CI step ([setup.md](setup.md)).
 2. Stores kept in a subdirectory work with `--working-dir`, and all three wrappers already take it (`working-directory`, or `WORKING_DIR` on Bitbucket). Nothing to change.
 
 ## 2. magekwik.com (2026-12-02, CLI at 3fbcd2c)
@@ -70,6 +70,6 @@ Bitbucket repository, `master`, fresh clone. Name withheld: client code. Warden 
 ## Lessons from stores 2 to 5
 
 3. **Services Adobe dropped are silent.** 2.4.9's table lists Valkey and no Redis. A store on Redis 7.2 gets no message, because the 2026-12-02 decision treats a service missing from a release as "not listed". That is right for services a release predates (Valkey before 2.4.8), but not for one a newer release removed. Candidate: an `info` finding, "Adobe no longer lists Redis for 2.4.9; it lists Valkey 9".
-4. **Lesson 1 again.** Three of five stores keep the stack only in a gitignored Warden `.env`, so every PR is Review until they commit `.magekwik-fitcheck.yml`. The `init` candidate in lesson 1 is the most useful change before launch.
+4. **Lesson 1 again.** Three of five stores keep the stack only in a gitignored Warden `.env`, so every PR is Review until they commit `.magekwik-fitcheck.yml`. Addressed by `init` in 1.1.0 (lesson 1).
 
 Storyline for ads and videos: [video-stories.md](video-stories.md).

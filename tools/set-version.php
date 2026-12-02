@@ -5,7 +5,8 @@ declare(strict_types=1);
 
 /*
  * Sets the release version in the wrapper files that pin one (the Bitbucket pipe image and base
- * image, the GitLab legacy include URLs), or checks that they already match.
+ * image, the GitLab legacy include URLs, and the template URL init writes), or checks that they
+ * already match.
  *
  * Usage: php tools/set-version.php 1.2.3 [--check]
  * Run it before tagging v1.2.3; the release workflow runs it with --check.
@@ -26,6 +27,7 @@ $rules = [
     'wrappers/bitbucket/Dockerfile' => ["#(ARG FITCHECK_IMAGE=ghcr\\.io/magekwik/fitcheck:)$v#"],
     'wrappers/gitlab/README.md' => ["#(/-/raw/)$v(/legacy/)#"],
     'wrappers/gitlab/legacy/magekwik-fitcheck.gitlab-ci.yml' => ["#(/-/raw/)$v(/legacy/)#", "#(ref: ')$v(')#"],
+    'src/Init/CiSetup.php' => ["#(/-/raw/)$v(/legacy/)#"],
 ];
 
 $wrong = [];

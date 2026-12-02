@@ -30,6 +30,7 @@ src/
   Report/                    reporters: text, markdown, json, github, gitlab, bitbucket
   Verdict/                   verdict engine
   Config/                    .magekwik-fitcheck.yml loader
+  Init/                      init's setup steps: platform detection, CI files, bot configs
 data/matrix.json             bundled matrix (generated, reviewed)
 data/matrix.schema.json      JSON Schema for the matrix
 tools/sync-matrix.php        builds matrix.json from Adobe's docs source

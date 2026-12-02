@@ -27,8 +27,10 @@ final class ConfigDetector implements StackDetector
                 'ci', 'test', 'testing' => StackFact::ENV_CI,
                 default => StackFact::ENV_PRODUCTION,
             };
+            // Search inside this environment's block, so a service in both production and local points at the right line.
+            $block = $finder->findAfter(0, '  ' . $name . ':') ?? 0;
             foreach ($services as $service => $version) {
-                $line = $finder->find($service . ':', $version);
+                $line = $finder->findAfter($block, $service . ':', $version);
                 $facts[] = new StackFact($service, $version, $name . ': ' . $service . ' ' . $version, Config::FILE, $line, $environment, true);
             }
         }

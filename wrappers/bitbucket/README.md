@@ -43,6 +43,8 @@ Everything runs inside your pipeline. No code leaves it.
 - A Magento 2 repository with `composer.lock` committed.
 - For the pull request comment only: a repository access token with the `pullrequest:write` scope, stored as a secured repository variable.
 
+Fastest setup: from the repository root, `docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init` adds this step to `bitbucket-pipelines.yml` and writes the config your store needs. See [docs/setup.md](https://github.com/magekwik/fitcheck/blob/main/docs/setup.md).
+
 ## Examples
 
 Basic example, in a pull request pipeline:

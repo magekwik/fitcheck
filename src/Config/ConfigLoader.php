@@ -18,7 +18,7 @@ final class ConfigLoader
     private const FAIL_ON = ['blocked', 'review', 'never'];
     private const EDITIONS = ['open-source', 'commerce', 'mage-os'];
     private const SEVERITIES = ['error', 'warning', 'info'];
-    private const SERVICES = ['php', 'composer', 'mariadb', 'mysql', 'opensearch', 'elasticsearch', 'redis', 'valkey', 'rabbitmq', 'activemq-artemis', 'varnish', 'nginx', 'apache'];
+    public const SERVICES = ['php', 'composer', 'mariadb', 'mysql', 'opensearch', 'elasticsearch', 'redis', 'valkey', 'rabbitmq', 'activemq-artemis', 'varnish', 'nginx', 'apache'];
     private const IGNORE_KEYS = ['check', 'rule', 'service', 'package', 'file', 'reason', 'until'];
 
     public function load(?string $content): Config
