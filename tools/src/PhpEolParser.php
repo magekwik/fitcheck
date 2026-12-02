@@ -36,7 +36,7 @@ final class PhpEolParser
         if (!isset($result['8.1'])) {
             throw new SyncException('php.net states data does not list PHP 8.1.');
         }
-        uksort($result, static fn(string $a, string $b): int => version_compare($b, $a));
+        uksort($result, [\Magekwik\FitCheck\Support\Versions::class, 'compareDesc']);
 
         return $result;
     }

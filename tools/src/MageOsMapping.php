@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Magekwik\FitCheck\Tools;
 
 use Magekwik\FitCheck\Support\Json;
+use Magekwik\FitCheck\Support\Versions;
 
 /**
  * Reads Mage-OS's own metapackage metadata (https://repo.mage-os.org/p2/mage-os/product-community-edition.json).
@@ -43,7 +44,7 @@ final class MageOsMapping
         if ($map === []) {
             throw new SyncException('No Mage-OS release declares extra.magento_version.');
         }
-        uksort($map, [Json::class, 'versionSort']);
+        uksort($map, [Versions::class, 'compare']);
 
         return $map;
     }

@@ -100,13 +100,4 @@ final class Json
         return $out;
     }
 
-    public static function versionSort(string $a, string $b): int
-    {
-        return version_compare($a, $b);
-    }
-
-    public static function versionSortDesc(string $a, string $b): int
-    {
-        return version_compare($b, $a);
-    }
 }

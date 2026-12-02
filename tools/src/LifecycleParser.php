@@ -45,7 +45,7 @@ final class LifecycleParser
         if ($lines === []) {
             throw new SyncException('The end of support table has no rows.');
         }
-        uksort($lines, static fn(string $a, string $b): int => version_compare($b, $a));
+        uksort($lines, [\Magekwik\FitCheck\Support\Versions::class, 'compareDesc']);
 
         return $lines;
     }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Magekwik\FitCheck\Tools;
 
 use Magekwik\FitCheck\Support\Json;
+use Magekwik\FitCheck\Support\Versions;
 
 /**
  * Builds data/matrix.json from parsed sources, merged with the existing file:
@@ -69,7 +70,7 @@ final class MatrixBuilder
                 $this->changes[] = sprintf('kept %s (no longer on Adobe\'s page)', $version);
             }
         }
-        uksort($versions, [Json::class, 'versionSortDesc']);
+        uksort($versions, [Versions::class, 'compareDesc']);
 
         $mergedLines = $oldLines;
         foreach ($lines as $line => $dates) {
@@ -78,7 +79,7 @@ final class MatrixBuilder
             }
             $mergedLines[$line] = $dates;
         }
-        uksort($mergedLines, [Json::class, 'versionSortDesc']);
+        uksort($mergedLines, [Versions::class, 'compareDesc']);
 
         $mergedMageOs = $oldMageOs + $mageOs;
         foreach ($mageOs as $version => $upstream) {
@@ -87,7 +88,7 @@ final class MatrixBuilder
                 $this->changes[] = sprintf('mage-os %s maps to %s', $version, $upstream);
             }
         }
-        uksort($mergedMageOs, [Json::class, 'versionSort']);
+        uksort($mergedMageOs, [Versions::class, 'compare']);
 
         return [
             'schema' => 1,
