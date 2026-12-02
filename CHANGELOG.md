@@ -7,6 +7,10 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Changed
+
+- Workflows, the README examples and the GitHub demo use `actions/checkout@v7` (Node.js 24). v4 ran on Node.js 20, which GitHub now flags as deprecated.
+
 ## [1.0.2] - 2026-12-02
 
 ### Fixed
