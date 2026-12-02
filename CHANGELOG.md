@@ -7,6 +7,8 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-02
+
 ### Added
 
 - `init` is now the one-time setup ([docs/setup.md](docs/setup.md)). In one run it writes `.magekwik-fitcheck.yml`, adds the CI step for the platform it detects, and adds the Magento preset to a plain JSON Renovate config. Run it with Docker, no PHP needed: `docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init`.
@@ -55,7 +57,8 @@ flags are the public API.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
 
-[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/magekwik/fitcheck/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/magekwik/fitcheck/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/magekwik/fitcheck/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/magekwik/fitcheck/releases/tag/v1.0.0
