@@ -34,6 +34,9 @@ Newest first. One entry per decision: date, decision, reason, source if it rests
 - **Only local GitLab includes are read.** Remote, project and template includes need the network or credentials.
 - **Directories that never hold stack config are skipped:** `.git`, `vendor`, `node_modules`, `var`, `generated`, `pub`, `app`, `lib`, `setup`, `update`, and anything deeper than five levels. `paths.exclude` adds more.
 - **PHPStan skips `tools/build-fixture-locks.php`.** It is a one-off dev script over loosely shaped metadata; the rest of `tools/` stays at level max.
+- **`--base-lock` without Git compares the lock only.** The base stack is assumed to be the head stack, so stack findings count as already present (Review at most) rather than as introduced (which could block on something the PR did not touch). The report says that only the lock was compared.
+- **`check` falls back to the CI target branch** when no base is given: `GITHUB_BASE_REF`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME` or `BITBUCKET_PR_DESTINATION_BRANCH`, as `origin/<branch>`. Sources: https://docs.github.com/en/actions/reference/workflows-and-actions/variables, https://docs.gitlab.com/ci/variables/predefined_variables/, https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
+- **A missing base ref is a usage error (exit 2)** with the `git fetch` command to run, never a silent scan.
 - **Generated matrix against `data/matrix.seed.json`** (seed read 2026-12-01; generated 2026-12-02 from Adobe's source). Adobe's source wins:
   - `2.4.7-p10` `elasticsearch`: seed `["7.17", "8"]`, Adobe `["8"]`.
   - `2.4.9` `installable.php`: seed `~8.3.0||~8.4.0||~8.5.0`; generated from `data/metapackages/2.4.9.json` (mirror.mage-os.org) once that file exists, otherwise null.
