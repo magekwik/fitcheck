@@ -15,7 +15,7 @@ All three platform reporters are in the CLI (`--reporter=github|gitlab|bitbucket
 
 ## GitHub
 
-**Wrapper:** `action.yml` at the repo root, a Docker container action that uses the prebuilt image (faster than building a Dockerfile on every run).
+**Wrapper:** `wrappers/github/action.yml`, copied to the repo root for the Marketplace: a Docker container action that uses the prebuilt image (faster than building a Dockerfile on every run) with the `fitcheck-ci` entrypoint. The YAML below was the plan; the shipped file adds `command`, `comment`, `base-ref`, `args` and outputs.
 
 ```yaml
 name: Magekwik FitCheck
@@ -61,7 +61,7 @@ runs:
 
 ## GitLab
 
-**Wrapper:** a CI/CD component in `templates/check.yml`, published to the CI/CD Catalog (project set as a catalog resource, then a release).
+**Wrapper:** a CI/CD component in `templates/check.yml`, published to the CI/CD Catalog (project set as a catalog resource, then a release). `wrappers/gitlab/` in this repo is the whole component project; the template below was the plan, the shipped one is `wrappers/gitlab/templates/check.yml` (it runs the image's `fitcheck-ci` entrypoint and also runs on the default branch for the Code Quality baseline).
 
 ```yaml
 spec:
@@ -102,11 +102,11 @@ include:
 
 **Comment path:** the CI job token can only read merge request notes, not create them. Posting needs a project or group access token with `api` scope, supplied as a masked CI/CD variable `MAGEKWIK_GITLAB_TOKEN`. API: `POST /projects/:id/merge_requests/:iid/notes`, update with `PUT .../notes/:note_id`, using `CI_API_V4_URL`, `CI_PROJECT_ID`, `CI_MERGE_REQUEST_IID`. Without the token, skip silently after one notice line.
 
-**Self-managed GitLab:** works as long as the runner can pull the image. Components need GitLab 16.x or later; for older instances document a plain `include: remote` job template with the same content.
+**Self-managed GitLab:** works as long as the runner can pull the image. Components are generally available from GitLab 17.0 (`$CI_SERVER_FQDN` from 16.10). For instances before 15.11, `wrappers/gitlab/legacy/magekwik-fitcheck.gitlab-ci.yml` is a plain template configured with CI/CD variables.
 
 ## Bitbucket Cloud
 
-**Wrapper:** a Pipe: a public Docker image whose entrypoint is `pipe.sh`, plus `pipe.yml` metadata and a README in Atlassian's required layout (name, description, YAML Definition, Variables, Details, Prerequisites, Examples, Support).
+**Wrapper:** a Pipe: a public Docker image whose entrypoint is `pipe.sh`, plus `pipe.yml` metadata and a README in Atlassian's required layout (name, description, YAML Definition, Variables, Details, Prerequisites, Examples, Support). `wrappers/bitbucket/` is the whole pipe repository; the sketches below were the plan, the shipped `pipe.sh` is POSIX `sh` and calls `fitcheck-ci`.
 
 `pipe.yml`:
 

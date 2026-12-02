@@ -1,0 +1,37 @@
+# Magekwik FitCheck for GitLab instances without CI/CD components or inputs (before 15.11).
+# GitLab 16.0 and later should use the component: include: component: .../check@1
+#
+# Usage in .gitlab-ci.yml:
+#   include:
+#     - remote: 'https://gitlab.com/magekwik/fitcheck/-/raw/1.0.0/legacy/magekwik-fitcheck.gitlab-ci.yml'
+# or, from a mirror on your own instance:
+#   include:
+#     - project: 'tools/magekwik-fitcheck'
+#       ref: '1.0.0'
+#       file: '/legacy/magekwik-fitcheck.gitlab-ci.yml'
+#
+# Settings are CI/CD variables; override them in your own variables: block.
+variables:
+  FITCHECK_STAGE: test
+  FITCHECK_IMAGE: ghcr.io/magekwik/fitcheck:1
+  FITCHECK_COMMAND: check
+  FITCHECK_WORKING_DIR: '.'
+  FITCHECK_FAIL_ON: blocked
+  FITCHECK_ARGS: ''
+
+magekwik-fitcheck:
+  stage: test
+  image:
+    name: $FITCHECK_IMAGE
+    entrypoint: ['']
+  variables:
+    FITCHECK_REPORTER: gitlab
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - fitcheck-ci
+  artifacts:
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json

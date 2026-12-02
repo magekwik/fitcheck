@@ -1,0 +1,46 @@
+spec:
+  inputs:
+    stage:
+      description: Stage the job runs in.
+      default: test
+    fail-on:
+      description: When the job fails.
+      options: [blocked, review, never]
+      default: blocked
+    working-directory:
+      description: The Magento project directory inside the repository.
+      default: '.'
+    command:
+      description: check compares a merge request with its base (and scans on the default branch); scan always reports the repository as it stands.
+      options: [check, scan]
+      default: check
+    args:
+      description: Extra flags, for example "--strict --advisories".
+      default: ''
+    image:
+      description: Magekwik FitCheck image.
+      default: ghcr.io/magekwik/fitcheck:1
+---
+# Runs in merge request pipelines, and on the default branch so the Code Quality widget has a
+# baseline to compare with. For the merge request note, add MAGEKWIK_GITLAB_TOKEN (a project access
+# token with the api scope) as a masked CI/CD variable.
+magekwik-fitcheck:
+  stage: $[[ inputs.stage ]]
+  image:
+    name: $[[ inputs.image ]]
+    entrypoint: ['']
+  variables:
+    FITCHECK_COMMAND: $[[ inputs.command ]]
+    FITCHECK_WORKING_DIR: $[[ inputs.working-directory ]]
+    FITCHECK_FAIL_ON: $[[ inputs.fail-on ]]
+    FITCHECK_ARGS: $[[ inputs.args ]]
+    FITCHECK_REPORTER: gitlab
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - fitcheck-ci
+  artifacts:
+    when: always
+    reports:
+      codequality: gl-code-quality-report.json

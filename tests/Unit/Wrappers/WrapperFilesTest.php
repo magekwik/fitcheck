@@ -80,4 +80,42 @@ final class WrapperFilesTest extends TestCase
         self::assertStringContainsString('ENTRYPOINT ["/pipe.sh"]', $dockerfile);
         self::assertStringStartsWith('#!/bin/sh', (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/pipe.sh'));
     }
+
+    public function testGitLabComponent(): void
+    {
+        [$header, $body] = explode("\n---\n", (string) file_get_contents(self::ROOT . '/wrappers/gitlab/templates/check.yml'), 2);
+        $spec = Yaml::parse($header);
+        $job = Yaml::parse($body, Yaml::PARSE_CUSTOM_TAGS);
+        self::assertIsArray($spec);
+        self::assertIsArray($job);
+        foreach (array_keys($spec['spec']['inputs']) as $input) {
+            self::assertStringContainsString('$[[ inputs.' . $input . ' ]]', $body, "input $input is used");
+            self::assertArrayHasKey('description', $spec['spec']['inputs'][$input]);
+        }
+        $fitcheck = $job['magekwik-fitcheck'];
+        self::assertSame([''], $fitcheck['image']['entrypoint']);
+        self::assertSame(['fitcheck-ci'], $fitcheck['script']);
+        self::assertSame('gitlab', $fitcheck['variables']['FITCHECK_REPORTER']);
+        self::assertSame(\Magekwik\FitCheck\Report\Platform\GitLabReporter::REPORT_FILE, $fitcheck['artifacts']['reports']['codequality']);
+        self::assertFileExists(self::ROOT . '/wrappers/gitlab/README.md');
+    }
+
+    public function testLegacyGitLabTemplateMatchesTheComponent(): void
+    {
+        $legacy = Yaml::parseFile(self::ROOT . '/wrappers/gitlab/legacy/magekwik-fitcheck.gitlab-ci.yml');
+        self::assertIsArray($legacy);
+        self::assertSame(['fitcheck-ci'], $legacy['magekwik-fitcheck']['script']);
+        self::assertSame(\Magekwik\FitCheck\Report\Platform\GitLabReporter::REPORT_FILE, $legacy['magekwik-fitcheck']['artifacts']['reports']['codequality']);
+        foreach (['FITCHECK_COMMAND', 'FITCHECK_WORKING_DIR', 'FITCHECK_FAIL_ON', 'FITCHECK_ARGS'] as $name) {
+            self::assertArrayHasKey($name, $legacy['variables']);
+        }
+        self::assertStringNotContainsString('$[[', (string) file_get_contents(self::ROOT . '/wrappers/gitlab/legacy/magekwik-fitcheck.gitlab-ci.yml'), 'no inputs before 15.11');
+    }
+
+    public function testComponentProjectPipelineParses(): void
+    {
+        $pipeline = Yaml::parseFile(self::ROOT . '/wrappers/gitlab/.gitlab-ci.yml');
+        self::assertIsArray($pipeline);
+        self::assertArrayHasKey('release', $pipeline['create-release'], 'catalog releases must use the release keyword');
+    }
 }

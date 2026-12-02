@@ -1,0 +1,39 @@
+# Pipeline for the component project (gitlab.com/magekwik/fitcheck, whose contents are wrappers/gitlab
+# from github.com/magekwik/fitcheck). It runs the component from this commit against a store whose
+# verdict is Blocked, and on a semver tag (1.2.3) publishes the release to the CI/CD Catalog.
+stages: [test, release]
+
+include:
+  - component: $CI_SERVER_FQDN/$CI_PROJECT_PATH/check@$CI_COMMIT_SHA
+    inputs:
+      command: scan
+      working-directory: test/store
+      fail-on: never
+      args: --offline
+
+magekwik-fitcheck:
+  rules:
+    - when: always
+
+verify-component:
+  stage: test
+  image: alpine:3.20
+  needs:
+    - job: magekwik-fitcheck
+      artifacts: true
+  script:
+    - |
+      test -s gl-code-quality-report.json
+      grep -q '"check_name": "MK001.unsupported"' gl-code-quality-report.json
+      grep -q '"severity": "critical"' gl-code-quality-report.json
+      grep -q '"path": "test/store/docker-compose.yml"' gl-code-quality-report.json
+
+create-release:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/cli:latest
+  rules:
+    - if: $CI_COMMIT_TAG =~ /^\d+\.\d+\.\d+$/
+  script: echo "Creating release $CI_COMMIT_TAG"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    description: "Magekwik FitCheck $CI_COMMIT_TAG. See https://github.com/magekwik/fitcheck/releases/tag/v$CI_COMMIT_TAG"
