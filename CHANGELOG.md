@@ -7,6 +7,8 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-02
+
 ### Added
 
 - Project scaffold: Composer package, `bin/magekwik-fitcheck` (alias `bin/fitcheck`), PHPUnit, PHPStan and PHP-CS-Fixer setup, CI on PHP 8.1 to 8.5.
@@ -23,3 +25,6 @@ flags are the public API.
 - GitHub Action (`wrappers/github`, root `action.yml`), Bitbucket Pipe (`wrappers/bitbucket`), GitLab CI/CD component and legacy template (`wrappers/gitlab`), and a dogfood workflow.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
+
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/magekwik/fitcheck/releases/tag/v1.0.0
