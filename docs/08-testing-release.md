@@ -52,15 +52,15 @@ Minimum set:
 - PHPStan at the highest level that passes cleanly; never lower it to make a change pass.
 - PHP-CS-Fixer (PER-CS).
 - `composer audit`.
-- Build the PHAR and run the integration suite against the PHAR, not only against source.
+- Build the PHAR and run the integration suite against the PHAR, not only against source (`composer test:phar`; CI also runs it on PHP 8.1).
 - Build the Docker image and run one fixture through it.
 - Dogfood: the repo runs its own GitHub Action on a fixture.
 
 ## Release
 
 1. Tag `vX.Y.Z` (semver; the JSON schema and CLI flags are the public API).
-2. CI builds and attaches `magekwik-fitcheck.phar` plus a SHA-256 file to the GitHub release.
-3. CI pushes `ghcr.io/magekwik/fitcheck:X.Y.Z`, `:X.Y`, `:X` and the same tags for `magekwik/fitcheck-pipe` on Docker Hub.
+2. CI (`.github/workflows/release.yml`) runs the tests, builds the PHAR, runs the integration suite against it, and attaches `magekwik-fitcheck.phar` plus a SHA-256 file to the GitHub release.
+3. CI pushes `ghcr.io/magekwik/fitcheck:X.Y.Z`, `:X.Y`, `:X` and, when the `DOCKERHUB_IMAGE` variable is set, the same tags for `magekwik/fitcheck-pipe` on Docker Hub. Registry names are repository variables (`IMAGE_NAME`, `DOCKERHUB_IMAGE`).
 4. Move the `v1` Git tag for the GitHub Action.
 5. Publish a GitLab release in the component project (mirror the repo to GitLab; the component must live there to appear in the CI/CD Catalog).
 6. Update the pipe repo on Bitbucket (`pipe.yml` image tag).
