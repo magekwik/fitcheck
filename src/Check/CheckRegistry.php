@@ -15,6 +15,7 @@ final class CheckRegistry
             new MK001PlatformMatrix(),
             new MK003LockIntegrity(),
             new MK002PhpRuntime(),
+            new MK004MagentoVersionChange(),
         ];
     }
 
