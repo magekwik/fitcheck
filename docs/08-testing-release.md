@@ -7,7 +7,7 @@
 | Unit | Each detector, each check, version matching, verdict engine, config loader, reporters (snapshot) | `tests/Unit` |
 | Integration | Whole CLI against fixture stores, asserting verdict, exit code and finding rule ids | `tests/Integration` |
 | Contract | JSON output validates against `docs/report.schema.json`; matrix validates against its schema | `tests/Contract` |
-| Wrapper | Each wrapper runs in its own platform against a demo repo with a known bad PR | `magekwik/fitcheck-demo-*` repos, Phase 2 |
+| Wrapper | Each wrapper runs in its own platform against a demo repo with a known bad PR | `docs/demo-repos.md`; reporters and wrapper files are also tested here |
 | Field | Real store repos, results logged by hand | `docs/field-tests.md` |
 
 No test may use the network. Packagist and mirror responses are recorded fixtures.
@@ -58,15 +58,21 @@ Minimum set:
 
 ## Release
 
-1. Tag `vX.Y.Z` (semver; the JSON schema and CLI flags are the public API).
-2. CI (`.github/workflows/release.yml`) runs the tests, builds the PHAR, runs the integration suite against it, and attaches `magekwik-fitcheck.phar` plus a SHA-256 file to the GitHub release.
-3. CI pushes `ghcr.io/magekwik/fitcheck:X.Y.Z`, `:X.Y`, `:X` and, when the `DOCKERHUB_IMAGE` variable is set, the same tags for `magekwik/fitcheck-pipe` on Docker Hub. Registry names are repository variables (`IMAGE_NAME`, `DOCKERHUB_IMAGE`).
-4. Move the `v1` Git tag for the GitHub Action.
-5. Publish a GitLab release in the component project (mirror the repo to GitLab; the component must live there to appear in the CI/CD Catalog).
-6. Update the pipe repo on Bitbucket (`pipe.yml` image tag).
-7. Changelog entry in `CHANGELOG.md` (Keep a Changelog format).
+1. Run `php tools/set-version.php X.Y.Z`, review the diff (the Bitbucket pipe image and base image, the GitLab legacy include URLs), add a `CHANGELOG.md` entry (Keep a Changelog format) and commit.
+2. Tag `vX.Y.Z` (semver; the JSON schema, the CLI flags and the wrapper inputs are the public API) and push the tag.
+3. `.github/workflows/release.yml` then:
+   1. checks that the wrapper files name X.Y.Z (`tools/set-version.php --check`);
+   2. runs the tests, builds the PHAR, runs the integration suite against it, checks `--version`, and attaches `magekwik-fitcheck.phar` plus a SHA-256 file to the GitHub release;
+   3. pushes `ghcr.io/magekwik/fitcheck:X.Y.Z`, `:X.Y` and `:X` for `linux/amd64` and `linux/arm64`, and smoke tests the pushed image (registry name: the `IMAGE_NAME` variable);
+   4. moves the `vX` tag of this repository to the release, so `uses: magekwik/fitcheck@vX` picks it up (the root `action.yml` is the Marketplace listing);
+   5. when `GITLAB_COMPONENT_REPO` is set, pushes `wrappers/gitlab` (with `git subtree split`) to the GitLab component project's `main` and tags it `X.Y.Z`; that project's pipeline tests the component and creates the CI/CD Catalog release with the `release` keyword;
+   6. when `BITBUCKET_PIPE_REPO` is set, pushes `wrappers/bitbucket` the same way to the pipe repository and tags it `X.Y.Z`; that repository's pipeline tests the pipe and pushes `magekwik/fitcheck-pipe:X.Y.Z`, `:X.Y` and `:X` to Docker Hub.
+4. On GitHub, publish the release to the Marketplace from the release page (the first time: tick "Publish this Action to the GitHub Marketplace").
+5. After the release, the Dogfood workflow runs the action against a Blocked fixture; re-run the demo repositories' pull request pipelines (`docs/demo-repos.md`).
 
 Data releases are separate and more frequent: the data repo tags `data-YYYY.MM.DD`, and `data:update` reads the latest.
+
+Wrapper tests in this repository: recorded API exchanges for each platform reporter (`tests/Unit/Report/Platform`), the `fitcheck-ci` entrypoint with a stub CLI (`tests/Integration/FitcheckCiScriptTest.php`), the wrapper files (`tests/Unit/Wrappers`), CI running the GitHub Action's entrypoint and the Bitbucket pipe's smoke test through freshly built images, the component project's own pipeline on GitLab, and the demo repositories.
 
 ## Field test log
 

@@ -6,12 +6,31 @@ on:
 
 # Registry names are repository variables so forks and the final org can set their own:
 #   IMAGE_NAME            main image (default ghcr.io/<owner>/fitcheck)
+#   GITLAB_COMPONENT_REPO GitLab component project, for example gitlab.com/magekwik/fitcheck.git
+#                         (with secret GITLAB_PUSH_TOKEN: project access token, write_repository)
+#   BITBUCKET_PIPE_REPO   Bitbucket pipe repository, for example bitbucket.org/magekwik/fitcheck-pipe.git
+#                         (with secret BITBUCKET_PUSH_TOKEN: repository access token, repository:write)
+# Before tagging vX.Y.Z run: php tools/set-version.php X.Y.Z (and commit), so the wrappers name it.
 env:
   IMAGE_NAME: ${{ vars.IMAGE_NAME || format('ghcr.io/{0}/fitcheck', github.repository_owner) }}
 
 jobs:
+  wrapper-versions:
+    name: Wrapper files name the tag's version
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - run: php tools/set-version.php "${GITHUB_REF_NAME#v}" --check
+
   phar:
     name: PHAR
+    needs: wrapper-versions
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -99,3 +118,64 @@ jobs:
           set -e
           test "$code" = "1"
           grep -q '"verdict": "blocked"' report.json
+
+  action-major-tag:
+    name: Move the GitHub Action's major tag
+    needs: image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Point vX at this release
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          MAJOR="v${VERSION%%.*}"
+          git tag -f "$MAJOR" "$GITHUB_SHA"
+          git push -f origin "refs/tags/$MAJOR"
+
+  gitlab-component:
+    name: Publish the GitLab component
+    needs: image
+    if: vars.GITLAB_COMPONENT_REPO != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push wrappers/gitlab as the component project and tag it
+        env:
+          TOKEN: ${{ secrets.GITLAB_PUSH_TOKEN }}
+          REPO: ${{ vars.GITLAB_COMPONENT_REPO }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          AUTH="Authorization: Basic $(printf 'release:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git subtree split --prefix=wrappers/gitlab -b gitlab-component
+          git -c http.extraHeader="$AUTH" push "https://$REPO" gitlab-component:refs/heads/main
+          git -c http.extraHeader="$AUTH" push "https://$REPO" "gitlab-component:refs/tags/$VERSION"
+
+  bitbucket-pipe:
+    name: Publish the Bitbucket pipe
+    needs: image
+    if: vars.BITBUCKET_PIPE_REPO != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Push wrappers/bitbucket as the pipe repository and tag it
+        env:
+          TOKEN: ${{ secrets.BITBUCKET_PUSH_TOKEN }}
+          REPO: ${{ vars.BITBUCKET_PIPE_REPO }}
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          AUTH="Authorization: Basic $(printf 'x-token-auth:%s' "$TOKEN" | base64 -w0)"
+          echo "::add-mask::$AUTH"
+          git subtree split --prefix=wrappers/bitbucket -b bitbucket-pipe
+          git -c http.extraHeader="$AUTH" push "https://$REPO" bitbucket-pipe:refs/heads/main
+          git -c http.extraHeader="$AUTH" push "https://$REPO" "bitbucket-pipe:refs/tags/$VERSION"

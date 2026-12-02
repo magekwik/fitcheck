@@ -18,3 +18,8 @@ flags are the public API.
 - Reporters: text, Markdown and JSON, with `docs/report.schema.json`.
 - Commands: `check`, `scan`, `readiness`, `matrix:show`, `data:update`, `init`.
 - PHAR build (Box), Docker image, release workflow.
+- Platform reporters `github` (annotations, job summary, step outputs, sticky PR comment with a read-only token fallback), `gitlab` (Code Quality report, optional MR note) and `bitbucket` (Code Insights report and annotations through the Pipelines proxy, optional PR comment), and `--reporter=auto`.
+- `fitcheck-ci` entrypoint in the image, shared by all wrappers: makes the base ref available and runs `check` (or `scan` outside a PR).
+- GitHub Action (`wrappers/github`, root `action.yml`), Bitbucket Pipe (`wrappers/bitbucket`), GitLab CI/CD component and legacy template (`wrappers/gitlab`), and a dogfood workflow.
+- Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
+- Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).

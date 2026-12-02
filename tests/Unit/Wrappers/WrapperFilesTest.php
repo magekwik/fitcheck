@@ -118,4 +118,31 @@ final class WrapperFilesTest extends TestCase
         self::assertIsArray($pipeline);
         self::assertArrayHasKey('release', $pipeline['create-release'], 'catalog releases must use the release keyword');
     }
+
+    public function testReleaseWorkflowPublishesEveryWrapper(): void
+    {
+        $release = Yaml::parseFile(self::ROOT . '/.github/workflows/release.yml');
+        self::assertIsArray($release);
+        $jobs = $release['jobs'];
+        self::assertSame('wrapper-versions', $jobs['phar']['needs'], 'versions are checked before anything is built');
+        foreach (['action-major-tag', 'gitlab-component', 'bitbucket-pipe'] as $job) {
+            self::assertSame('image', $jobs[$job]['needs'], "$job runs after the image is pushed");
+        }
+        $text = (string) file_get_contents(self::ROOT . '/.github/workflows/release.yml');
+        self::assertStringContainsString('git subtree split --prefix=wrappers/gitlab', $text);
+        self::assertStringContainsString('git subtree split --prefix=wrappers/bitbucket', $text);
+        self::assertStringNotContainsString('https://x-token-auth:', $text, 'tokens never go in URLs');
+        self::assertStringContainsString('::add-mask::', $text);
+    }
+
+    public function testWrapperVersionsAgree(): void
+    {
+        exec(PHP_BINARY . ' ' . escapeshellarg(self::ROOT . '/tools/set-version.php') . ' 0.0.0 --check 2>&1', $out, $code);
+        self::assertSame(1, $code, 'a wrong version is caught');
+        $pipe = Yaml::parseFile(self::ROOT . '/wrappers/bitbucket/pipe.yml');
+        self::assertIsArray($pipe);
+        $version = explode(':', $pipe['image'])[1];
+        exec(PHP_BINARY . ' ' . escapeshellarg(self::ROOT . '/tools/set-version.php') . ' ' . escapeshellarg($version) . ' --check 2>&1', $out2, $code2);
+        self::assertSame(0, $code2, implode("\n", $out2));
+    }
 }
