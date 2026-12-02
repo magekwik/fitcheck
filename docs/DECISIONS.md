@@ -100,8 +100,11 @@ Newest first. One entry per decision: date, decision, reason, source if it rests
 
 ## Open
 
-- Exact port of Composer's content-hash algorithm, or the fallback rule (MK003).
-- Whether Mage-OS locks carry `extra.magento_version`.
+- ~~Exact port of Composer's content-hash algorithm, or the fallback rule (MK003).~~ Resolved 2026-12-02: exact port, no fallback (see above).
+- ~~Whether Mage-OS locks carry `extra.magento_version`.~~ Resolved 2026-12-02: they do (see above).
+- A person still has to compare `data/matrix.json` with Adobe's live page and set `verified: true` (Gate 0).
+- Field tests on five real stores for Gate 1 (`docs/field-tests.md`).
+- GitLab and Bitbucket comment size limits; whether Bitbucket honours an image's ENTRYPOINT (Phase 2 wrappers).
 - Bitbucket pipe `category` value; Code Insights field limits.
 - GitLab Code Quality report format details.
 - Licence terms of graycoreio's supported-version data (cross-check only until known).
