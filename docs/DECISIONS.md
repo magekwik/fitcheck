@@ -42,6 +42,9 @@ Newest first. One entry per decision: date, decision, reason, source if it rests
 - **`replace: self.version` resolves to the replacing package's version;** other replace and provide constraints are compared with Composer's constraint intersection.
 - **A PHP version written as major.minor stands for the whole minor line.** MK002 (and MK001's installable test) treat "8.3" as allowed when 8.3.0 or a late 8.3 patch satisfies the constraint, so `>=8.3.4` does not fail a stack declared as `php:8.3`.
 - **MK002 severity:** error when any runtime that is not local (production, ci, a Dockerfile or compose file, a declared environment) uses the failing PHP; warning when only local files or `config.platform.php` do. `config.platform.php` is tested as the spec asks but never blocks on its own.
+- **MK005.framework-mismatch runs on every in-scope package, in check mode too.** The spec applies check-mode rules to added or changed packages; running on all of them and letting the base run decide `introduced` gives the same blocking result and also lists a mismatch that already existed under "Already present on the base branch" instead of hiding it.
+- **MK005.no-constraint is one grouped info finding** (all in-scope packages in scan, added or changed ones in check), so a store with many undeclared modules gets one line, not thirty.
+- **DATA and CONFIG findings stay in the main table in check mode.** They describe the run, not the branch, so they never appear under "Already present on the base branch".
 - **Generated matrix against `data/matrix.seed.json`** (seed read 2026-12-01; generated 2026-12-02 from Adobe's source). Adobe's source wins:
   - `2.4.7-p10` `elasticsearch`: seed `["7.17", "8"]`, Adobe `["8"]`.
   - `2.4.9` `installable.php`: seed `~8.3.0||~8.4.0||~8.5.0`; generated from `data/metapackages/2.4.9.json` (mirror.mage-os.org) once that file exists, otherwise null.

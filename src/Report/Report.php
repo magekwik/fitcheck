@@ -64,7 +64,13 @@ final class Report
             return $this->findings;
         }
 
-        return array_values(array_filter($this->findings, static fn(Finding $f): bool => $f->introduced));
+        return array_values(array_filter($this->findings, static fn(Finding $f): bool => $f->introduced || !self::isCheckFinding($f)));
+    }
+
+    /** DATA and CONFIG notes are about the run, not the branch, so they never go under "already present". */
+    private static function isCheckFinding(Finding $finding): bool
+    {
+        return str_starts_with($finding->check, 'MK');
     }
 
     /**
@@ -76,7 +82,7 @@ final class Report
             return [];
         }
 
-        return array_values(array_filter($this->findings, static fn(Finding $f): bool => !$f->introduced));
+        return array_values(array_filter($this->findings, static fn(Finding $f): bool => !$f->introduced && self::isCheckFinding($f)));
     }
 
     /** "Blocked · Magento Open Source 2.4.7-p3 · 2 errors, 1 warning · matrix data 2026-11-20" without the verdict. */
