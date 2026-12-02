@@ -1,0 +1,28 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+if (PHP_VERSION_ID < 80100) {
+    fwrite(STDERR, 'magekwik-fitcheck needs PHP 8.1 or newer. This is PHP ' . PHP_VERSION . ".\n");
+    exit(2);
+}
+
+$autoloaders = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+$loaded = false;
+foreach ($autoloaders as $autoloader) {
+    if (is_file($autoloader)) {
+        require $autoloader;
+        $loaded = true;
+        break;
+    }
+}
+if (!$loaded) {
+    fwrite(STDERR, "Cannot find vendor/autoload.php. Run composer install first.\n");
+    exit(3);
+}
+
+exit((new Magekwik\FitCheck\Application())->run());

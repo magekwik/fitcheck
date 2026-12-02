@@ -1,0 +1,61 @@
+{
+    "name": "magekwik/fitcheck",
+    "description": "Checks a Magento 2 store repository against Adobe's compatibility matrix and gives one verdict: Safe, Review or Blocked.",
+    "type": "project",
+    "license": "MIT",
+    "keywords": ["magento", "magento2", "adobe-commerce", "mage-os", "ci", "compatibility"],
+    "homepage": "https://magekwik.com/fitcheck",
+    "require": {
+        "php": ">=8.1",
+        "ext-json": "*",
+        "composer/semver": "^3.4",
+        "justinrainbow/json-schema": "^6.4",
+        "symfony/console": "^6.4",
+        "symfony/yaml": "^6.4"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^10.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Magekwik\\FitCheck\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Magekwik\\FitCheck\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/magekwik-fitcheck",
+        "bin/fitcheck"
+    ],
+    "config": {
+        "platform": {
+            "php": "8.1.0"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite unit",
+        "test:integration": "phpunit --testsuite integration",
+        "test:phar": "@putenv FITCHECK_BIN=build/magekwik-fitcheck.phar && phpunit --testsuite integration",
+        "stan": "phpstan analyse --memory-limit=1G --no-progress",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs:fix": "php-cs-fixer fix",
+        "build:phar": "sh tools/box.sh compile",
+        "build:docker": "docker build -t magekwik/fitcheck:dev ."
+    },
+    "scripts-descriptions": {
+        "test": "Run all PHPUnit suites",
+        "test:phar": "Run the integration suite against build/magekwik-fitcheck.phar",
+        "stan": "Run PHPStan",
+        "cs": "Check code style (dry run)",
+        "cs:fix": "Fix code style",
+        "build:phar": "Build build/magekwik-fitcheck.phar with Box",
+        "build:docker": "Build the Docker image magekwik/fitcheck:dev"
+    }
+}

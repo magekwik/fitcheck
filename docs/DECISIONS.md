@@ -2,6 +2,12 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-02
+
+- **Box is not a Composer dev dependency.** `humbug/box` 4.x needs PHP 8.2 or newer, which clashes with the 8.1 floor and `config.platform.php: 8.1.0` (needed so the lock only holds packages that run on 8.1). `composer build:phar` runs `tools/box.sh`, which downloads a pinned `box.phar` (4.7.1) and checks its SHA-256 from the GitHub release. Source: https://github.com/box-project/box/releases/tag/4.7.1
+- **Dependency: `justinrainbow/json-schema` ^6.4.** Needed to validate `data/matrix.json` and `docs/report.schema.json` (hard requirement in `docs/04-data.md` and `docs/08-testing-release.md`). Composer itself uses it, it supports PHP 7.2 to 8.x, and writing a JSON Schema validator by hand is riskier than one dependency.
+- **PHPUnit 10.5.** The newest major that runs on PHP 8.1 (11 needs 8.2, 12 needs 8.3).
+
 ## 2026-12-01
 
 - **Build now, validate in parallel.** Worst case the free tool is a lead generator for Magekwik. The paid layer waits for Gate 2.
