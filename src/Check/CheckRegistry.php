@@ -18,6 +18,7 @@ final class CheckRegistry
             new MK004MagentoVersionChange(),
             new MK005ExtensionRequirements(),
             new MK006SupportStatus(),
+            new MK007PatchesAtRisk(),
         ];
     }
 
