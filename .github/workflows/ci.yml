@@ -98,6 +98,10 @@ jobs:
             -e FITCHECK_WORKING_DIR=tests/fixtures/stores/os-2.4.7-bad-mariadb -e FITCHECK_ARGS=--offline -e GITHUB_WORKSPACE=/github/workspace \
             -v "$PWD:/github/workspace" -w /github/workspace magekwik/fitcheck:dev \
             | grep -q '^::error file=tests/fixtures/stores/os-2.4.7-bad-mariadb/docker-compose.yml,line=7,' || exit 1
+      - name: Bitbucket pipe image on top of this build
+        run: |
+          docker build --build-arg FITCHECK_IMAGE=magekwik/fitcheck:dev -t fitcheck-pipe:test wrappers/bitbucket
+          wrappers/bitbucket/test/test.sh fitcheck-pipe:test
       - uses: actions/upload-artifact@v4
         with:
           name: phar

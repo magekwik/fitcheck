@@ -1,0 +1,38 @@
+# Pipeline for the pipe repository (bitbucket.org/magekwik/fitcheck-pipe, whose contents are
+# wrappers/bitbucket from github.com/magekwik/fitcheck). Every push is linted and tested; a semver
+# tag (1.2.3) builds and pushes magekwik/fitcheck-pipe:1.2.3, :1.2 and :1 to Docker Hub.
+# Repository variables: DOCKERHUB_USERNAME, DOCKERHUB_TOKEN (secured), optional DOCKERHUB_IMAGE.
+# The default runtime builds linux/amd64 only (no buildx); Bitbucket Pipelines runs on amd64.
+image: atlassian/default-image:4
+
+definitions:
+  steps:
+    - step: &test
+        name: Lint and test
+        services:
+          - docker
+        script:
+          - docker run --rm -v "$BITBUCKET_CLONE_DIR:/mnt" koalaman/shellcheck-alpine:v0.10.0 shellcheck /mnt/pipe.sh /mnt/test/test.sh
+          - VERSION="$(sed -n 's/^image: .*:\(.*\)$/\1/p' pipe.yml)"
+          - docker build --build-arg FITCHECK_IMAGE="ghcr.io/magekwik/fitcheck:$VERSION" -t fitcheck-pipe:test .
+          - test/test.sh fitcheck-pipe:test
+
+pipelines:
+  default:
+    - step: *test
+  tags:
+    '*.*.*':
+      - step: *test
+      - step:
+          name: Build and push
+          services:
+            - docker
+          script:
+            - IMAGE="${DOCKERHUB_IMAGE:-magekwik/fitcheck-pipe}"
+            - VERSION="$BITBUCKET_TAG"
+            - grep -q "^image: .*:$VERSION\$" pipe.yml || { echo "pipe.yml image tag does not match $VERSION"; exit 1; }
+            - MINOR="${VERSION%.*}"
+            - MAJOR="${VERSION%%.*}"
+            - docker build --build-arg FITCHECK_IMAGE="ghcr.io/magekwik/fitcheck:$VERSION" -t "$IMAGE:$VERSION" .
+            - echo "$DOCKERHUB_TOKEN" | docker login --username "$DOCKERHUB_USERNAME" --password-stdin
+            - for TAG in "$VERSION" "$MINOR" "$MAJOR"; do docker tag "$IMAGE:$VERSION" "$IMAGE:$TAG"; docker push "$IMAGE:$TAG"; done

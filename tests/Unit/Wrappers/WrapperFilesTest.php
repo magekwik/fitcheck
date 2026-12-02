@@ -42,4 +42,42 @@ final class WrapperFilesTest extends TestCase
         exec('sh -n ' . escapeshellarg(self::ROOT . '/docker/fitcheck-ci') . ' 2>&1', $out, $code);
         self::assertSame(0, $code, implode("\n", $out));
     }
+
+    public function testPipeMetadata(): void
+    {
+        $pipe = Yaml::parseFile(self::ROOT . '/wrappers/bitbucket/pipe.yml');
+        self::assertIsArray($pipe);
+        foreach (['name', 'image', 'category', 'description', 'repository', 'maintainer', 'vendor', 'tags', 'variables'] as $key) {
+            self::assertArrayHasKey($key, $pipe);
+        }
+        self::assertContains($pipe['category'], ['Alerting', 'Artifact management', 'Code quality', 'Deployment', 'Feature flagging', 'Monitoring', 'Notifications', 'Security', 'Testing', 'Utilities', 'Workflow automation']);
+        self::assertMatchesRegularExpression('#^magekwik/fitcheck-pipe:\d+\.\d+\.\d+$#', $pipe['image']);
+        $script = (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/pipe.sh');
+        $readme = (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/README.md');
+        foreach ($pipe['variables'] as $variable) {
+            // BITBUCKET_ACCESS_TOKEN goes straight to the CLI's Bitbucket reporter through the environment.
+            if ($variable['name'] !== 'BITBUCKET_ACCESS_TOKEN') {
+                self::assertStringContainsString('${' . $variable['name'], $script, "pipe.sh reads {$variable['name']}");
+            }
+            self::assertStringContainsString('| ' . $variable['name'] . ' |', $readme, "README documents {$variable['name']}");
+        }
+        self::assertStringContainsString(':' . explode(':', $pipe['image'])[1], $readme, 'README uses the current version');
+    }
+
+    public function testPipeReadmeFollowsAtlassiansLayout(): void
+    {
+        $readme = (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/README.md');
+        self::assertStringStartsWith('# Bitbucket Pipelines Pipe:  Magekwik FitCheck', $readme);
+        preg_match_all('/^## (.+)$/m', $readme, $m);
+        self::assertSame(['YAML Definition', 'Variables', 'Details', 'Prerequisites', 'Examples', 'Support'], $m[1]);
+        self::assertStringContainsString('Add the following snippet to the script section of your `bitbucket-pipelines.yml` file:', $readme);
+    }
+
+    public function testPipeImageUsesThePipeEntrypointOnAPinnedBase(): void
+    {
+        $dockerfile = (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/Dockerfile');
+        self::assertMatchesRegularExpression('#ARG FITCHECK_IMAGE=ghcr\.io/magekwik/fitcheck:\d+\.\d+\.\d+#', $dockerfile);
+        self::assertStringContainsString('ENTRYPOINT ["/pipe.sh"]', $dockerfile);
+        self::assertStringStartsWith('#!/bin/sh', (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/pipe.sh'));
+    }
 }
