@@ -76,7 +76,10 @@ Environment hints: files under `.github`, `.gitlab-ci.yml` (and its local includ
 
 - Base lock and base versions of every detected file come from Git: `git show <base-ref>:<path>`. The wrapper is responsible for making the base ref available (fetch depth).
 - Output: `LockDiff` (added, removed, changed packages with from and to versions) and `StackDiff` (per fact: added, removed, changed).
-- `--base-lock=<file>` allows diffing without Git.
+- `--base-lock=<file>` allows diffing without Git (the lock only; the base stack is taken to equal head).
+- `--base-dir=<dir>` (test only) reads the base from a directory.
+- With no base flag, `check` uses the CI target branch variable (`GITHUB_BASE_REF`, `CI_MERGE_REQUEST_TARGET_BRANCH_NAME`, `BITBUCKET_PR_DESTINATION_BRANCH`) as `origin/<branch>`. A base ref that cannot be found is a usage error (exit 2) that names the `git fetch` to run.
+- `introduced` is decided by running the same checks on the base and comparing finding fingerprints: a head finding whose fingerprint is not on the base is introduced.
 - A finding carries `introduced: true` when the PR caused it and `false` when it existed on base. Only introduced findings can make a PR Blocked by default; existing ones are listed under "Already present on the base branch" and count toward Review. `--strict` makes them count in full. `scan` treats everything as present state.
 
 ### 3. Check
@@ -92,7 +95,9 @@ interface CheckInterface
 }
 ```
 
-Checks never touch the filesystem or network directly; they get everything from `Context`. That keeps them unit-testable.
+Checks never touch the filesystem or network directly; they get everything from `Context` (file access goes through the `FileSource` in the detected state, which is in-memory in tests; network-backed sources for readiness and advisories are injected). That keeps them unit-testable.
+
+Code layout beyond `CONTRIBUTING.md`: `src/Repo/` (file sources for the working tree, a Git ref or a directory, and base resolution), `src/Composer/` (lock and `composer.json` models, the content-hash port, the metadata minifier), `src/Engine/` (the run: detect, diff, check, ignores, verdict), `src/Support/` (typed JSON access, `composer/semver` helpers, the clock).
 
 ### 4. Verdict
 
@@ -112,7 +117,7 @@ Reporters are selected with `--reporter` (repeatable). `text` is the default on 
 
 ## Data
 
-`data/matrix.json` is bundled in the PHAR and image. `data:update` replaces it in a cache directory (`$XDG_CACHE_HOME/magekwik-fitcheck` or `.magekwik-fitcheck-cache/`). Loader order: cache if newer and valid against the schema, else bundled. See `04-data.md`.
+`data/matrix.json`, `data/eol.json`, `data/images.json` and `data/metapackages/` are bundled in the PHAR and image. `data:update` stores a newer `matrix.json` in a cache directory (`$XDG_CACHE_HOME/magekwik-fitcheck` or `.magekwik-fitcheck-cache/`). Loader order: cache if newer and valid against the schema, else bundled. See `04-data.md`.
 
 ## Configuration
 

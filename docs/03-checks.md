@@ -4,7 +4,7 @@ Severity levels: `error` (can block), `warning` (review), `info` (shown, no effe
 
 Every finding has: check id, rule id, severity, title, message, subject, location (file and line when known), fix, docs URL, and `introduced` (true when the PR caused it).
 
-Every check needs at least one passing and one failing fixture (`08-testing-release.md`).
+Every check needs at least one passing and one failing fixture (`08-testing-release.md`). Each check has a user-facing page in `docs/checks/` (what it means, why it matters, how to fix).
 
 ---
 
@@ -21,6 +21,9 @@ Every check needs at least one passing and one failing fixture (`08-testing-rele
 3. If the service has an empty supported list for this version (Adobe says "not supported"), any use is a mismatch.
 4. If the service is absent from the matrix entry, emit nothing for that fact.
 5. If the Magento version has no matrix entry, emit one `warning` (`MK001.unknown-version`) and stop.
+6. If no PHP runtime is found anywhere, emit `MK001.no-stack` (warning) with the hint to add `environments:`. A file that cannot be parsed is `MK001.unreadable` (warning).
+7. A floating tag less precise than the listed value (`opensearch:2` against `2.12`) is `MK001.imprecise` (warning): it cannot be verified.
+8. Adobe Commerce on Cloud repos (`.magento.app.yaml`) are judged against the `cloud` table when the matrix has one.
 
 **Severity defaults:**
 
@@ -31,7 +34,7 @@ Every check needs at least one passing and one failing fixture (`08-testing-rele
 | Any service with environment hint `local` | one level lower (error becomes warning, warning becomes info) |
 | Unpinned or `latest` tag | warning (`MK001.unpinned`) |
 
-**Supported against installable.** For PHP, the matrix can also carry `installable.php` (the Composer constraint of `magento/framework` for that release). When the declared PHP satisfies `installable` but is not in `supported`, severity is `warning` with the message "Composer will install on this PHP version, but Adobe does not list it as supported".
+**Supported against installable.** For PHP, the matrix can also carry `installable.php` (the Composer constraint of `magento/framework` for that release, from `data/metapackages/`). When it is null, the `php` requirement of `magento/framework` in the store's own lock is used. When the declared PHP satisfies `installable` but is not in `supported`, severity is `warning` with the message "Composer will install on this PHP version, but Adobe does not list it as supported".
 
 **Message template:**
 
@@ -45,7 +48,9 @@ Every check needs at least one passing and one failing fixture (`08-testing-rele
 
 **Logic:** for each distinct PHP version from stack facts (and `config.platform.php`), test every locked package's `require.php` constraint with `composer/semver`. Also test `ext-*` requirements against `config.platform` entries when present; do not guess installed extensions.
 
-**Severity:** error when a `production` or `ci` PHP version fails; warning for `local`. Group findings by PHP version: "12 packages do not allow PHP 8.4" with the first 5 listed and the rest in JSON.
+Rule ids: `MK002.php-unsupported`, `MK002.ext-unsatisfied` (warning), `MK002.platform-drift`.
+
+**Severity:** error when a `production`, `ci` or `unknown` (Dockerfile, base compose file) PHP version fails; warning when only `local` files or `config.platform.php` use it. A version written as `8.3` stands for any 8.3 release. Group findings by PHP version: "12 packages do not allow PHP 8.4" with the first 5 listed and the rest in JSON.
 
 **Special case:** `config.platform.php` set to a version different from every detected runtime is a warning (`MK002.platform-drift`): the lock was resolved for a PHP the repo does not run.
 
@@ -99,6 +104,8 @@ Every check needs at least one passing and one failing fixture (`08-testing-rele
 - Needs the target's `magento/*` package versions. Source order: bundled `data/metapackages/<version>.json` (generated from mirror.mage-os.org, Open Source only), else network fetch from the mirror, else skip with a warning.
 - For each package: does the installed version's constraints allow the target? If not, query Packagist `https://repo.packagist.org/p2/<vendor>/<package>.json` for a newer version that does. Results: `ready`, `ready-after-update (to x.y.z)`, `blocked (no compatible release)`, `unknown (private repository or no constraints)`.
 - Packages not on Packagist (vendor Composer repositories that need credentials) are `unknown`. Never treat unknown as ready.
+- Rule ids: `MK005.readiness-update` (warning), `MK005.readiness-blocked` (error), `MK005.readiness-unknown` (warning, grouped), `MK005.readiness-no-target-data` (warning). Readiness runs MK001, MK005 and MK006 against the target.
+- Target requirements that are ranges (`magento/magento-composer-installer: >=0.4.0`) are intersected with the module's constraint, not compared as versions.
 
 ---
 
@@ -144,6 +151,9 @@ Custom plugins, preferences and template or layout overrides that target core fi
 
 - `MK009.abandoned` (info): lock entries with an `abandoned` field, only for packages added or changed by the PR.
 - `MK009.advisory` (warning): `--advisories` queries Packagist's security advisories API for changed packages. Skipped with `--offline`. Composer's own `composer audit` already covers this, so keep it small.
+- `MK009.unavailable` (info): the advisories API could not be reached.
+
+Built in Phase 1 behind `--advisories`; without the flag MK009 does not run.
 
 ---
 
@@ -160,6 +170,10 @@ Custom plugins, preferences and template or layout overrides that target core fi
 **Fix text** links to the Magekwik preset and prints a snippet. This check is the growth loop: it is the one finding almost every repo gets on first run, and it is helpful, not annoying. Keep it `info` so it never changes a verdict.
 
 ---
+
+## DATA and CONFIG findings
+
+Not checks, but findings about the run itself (`docs/checks/DATA.md`, `docs/checks/CONFIG.md`): `DATA.stale` (warning), `DATA.unverified` (info), `DATA.note` (info), `DATA.lock-only-base` (info), `CONFIG.ignore-expired` (warning).
 
 ## Output order
 
