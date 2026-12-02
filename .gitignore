@@ -1,0 +1,10 @@
+/vendor/
+/build/
+/tools/bin/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/.magekwik-fitcheck-cache/
+*.phar
+!tests/**/*.phar
+.DS_Store
+/coverage/

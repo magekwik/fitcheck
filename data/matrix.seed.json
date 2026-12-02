@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "generated": "2026-12-01",
+  "_note": "SEED ONLY. Read from Adobe's system requirements page (on-premises tables) on 2026-12-01 through a summariser. Use as a test aid and a cross-check for tools/sync-matrix.php. Regenerate from Adobe's source and review by hand before shipping. Every entry is verified:false.",
+  "_sources": [
+    "https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements",
+    "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy"
+  ],
+  "lines": {
+    "2.4.9": { "ga": "2026-05-12", "standard_support_ends": "2029-05-31", "extended_support_ends": null },
+    "2.4.8": { "ga": "2025-04-08", "standard_support_ends": "2028-05-31", "extended_support_ends": null },
+    "2.4.7": { "ga": "2024-04-09", "standard_support_ends": "2027-05-31", "extended_support_ends": "2028-05-31" },
+    "2.4.6": { "ga": "2023-03-14", "standard_support_ends": "2026-08-11", "extended_support_ends": "2027-08-31" },
+    "2.4.5": { "ga": "2022-08-09", "standard_support_ends": "2025-08-12", "extended_support_ends": "2026-08-11" },
+    "2.4.4": { "ga": "2022-04-12", "standard_support_ends": "2025-04-12", "extended_support_ends": "2026-04-14" }
+  },
+  "versions": {
+    "2.4.9": {
+      "line": "2.4.9",
+      "supported": {
+        "php": ["8.5"],
+        "mariadb": ["12.3"],
+        "mysql": ["8.4"],
+        "opensearch": ["3"],
+        "valkey": ["9"],
+        "rabbitmq": ["4.3"],
+        "activemq-artemis": ["2"],
+        "varnish": ["8"],
+        "nginx": ["1.30"],
+        "composer": ["2.10"]
+      },
+      "installable": { "php": "~8.3.0||~8.4.0||~8.5.0" },
+      "verified": false
+    },
+    "2.4.8-p5": {
+      "line": "2.4.8",
+      "supported": {
+        "php": ["8.4", "8.3"],
+        "mariadb": ["11.4", "11.8"],
+        "mysql": ["8.4"],
+        "opensearch": ["3"],
+        "elasticsearch": ["8"],
+        "valkey": ["8.1"],
+        "rabbitmq": ["4.3"],
+        "activemq-artemis": ["2"],
+        "varnish": ["8"],
+        "nginx": ["1.30"],
+        "composer": ["2.10"]
+      },
+      "installable": { "php": null },
+      "verified": false
+    },
+    "2.4.8-p4": {
+      "line": "2.4.8",
+      "supported": {
+        "php": ["8.4", "8.3"],
+        "mariadb": ["11.4"],
+        "mysql": ["8.4"],
+        "opensearch": ["3"],
+        "elasticsearch": ["8"],
+        "valkey": ["8"],
+        "rabbitmq": ["4.1"],
+        "activemq-artemis": ["2"],
+        "varnish": ["7.7"],
+        "nginx": ["1.28"],
+        "composer": ["2.9.3+"]
+      },
+      "installable": { "php": null },
+      "verified": false
+    },
+    "2.4.7-p10": {
+      "line": "2.4.7",
+      "supported": {
+        "php": ["8.3", "8.2"],
+        "mariadb": ["10.11", "11.8"],
+        "mysql": [],
+        "opensearch": ["2.19", "3"],
+        "elasticsearch": ["7.17", "8"],
+        "redis": [],
+        "valkey": ["8.1"],
+        "rabbitmq": ["4.3"],
+        "activemq-artemis": ["2"],
+        "varnish": ["8"],
+        "nginx": ["1.30"],
+        "composer": ["2.10"]
+      },
+      "installable": { "php": null },
+      "verified": false
+    },
+    "2.4.7-p9": {
+      "line": "2.4.7",
+      "supported": {
+        "php": ["8.3", "8.2"],
+        "mariadb": ["10.11"],
+        "mysql": ["8.0"],
+        "opensearch": ["2.19"],
+        "elasticsearch": ["7.17", "8"],
+        "redis": ["7.2"],
+        "valkey": ["8"],
+        "rabbitmq": ["4.1"],
+        "activemq-artemis": ["2"],
+        "varnish": ["7.7"],
+        "nginx": ["1.28"],
+        "composer": ["2.9.3+"]
+      },
+      "installable": { "php": null },
+      "verified": false
+    },
+    "2.4.6-p15": {
+      "line": "2.4.6",
+      "supported": {
+        "php": ["8.2", "8.1"],
+        "mariadb": ["10.11"],
+        "mysql": [],
+        "opensearch": ["2.19", "3"],
+        "elasticsearch": [],
+        "redis": [],
+        "valkey": ["8.1"],
+        "rabbitmq": ["4.3"],
+        "activemq-artemis": ["2"],
+        "varnish": ["8"],
+        "nginx": ["1.30"],
+        "composer": ["2.2.26+"]
+      },
+      "installable": { "php": null },
+      "verified": false
+    },
+    "2.4.6-p14": {
+      "line": "2.4.6",
+      "supported": {
+        "php": ["8.2", "8.1"],
+        "mariadb": ["10.11"],
+        "mysql": ["8.0"],
+        "opensearch": ["2.19"],
+        "elasticsearch": ["7.17"],
+        "redis": ["7.2"],
+        "valkey": ["8"],
+        "rabbitmq": ["4.1"],
+        "activemq-artemis": ["2"],
+        "varnish": ["7.7"],
+        "nginx": ["1.28"],
+        "composer": ["2.2.26+"]
+      },
+      "installable": { "php": null },
+      "verified": false
+    }
+  },
+  "distributions": {
+    "mage-os": {
+      "_note": "From Mage-OS release notes. Verify and complete at sync time.",
+      "2.0.0": "2.4.8-p3",
+      "2.2.0": "2.4.8-p4",
+      "2.3.0": "2.4.8-p5",
+      "3.0.0": "2.4.9",
+      "3.1.0": "2.4.9",
+      "3.2.0": "2.4.9",
+      "3.3.0": "2.4.9",
+      "3.4.0": "2.4.9",
+      "3.5.0": "2.4.9"
+    }
+  }
+}
