@@ -17,6 +17,8 @@ final class Application extends ConsoleApplication
     {
         parent::__construct('Magekwik FitCheck', self::version());
         $this->addCommands([
+            new Command\CheckCommand(),
+            new Command\ScanCommand(),
             new Command\MatrixShowCommand(),
         ]);
     }
