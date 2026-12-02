@@ -25,6 +25,8 @@ final class Application extends ConsoleApplication
             new Command\ScanCommand(),
             new Command\ReadinessCommand(),
             new Command\MatrixShowCommand(),
+            new Command\DataUpdateCommand(),
+            new Command\InitCommand(),
         ]);
     }
 

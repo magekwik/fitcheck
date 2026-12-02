@@ -23,10 +23,6 @@ final class CheckCommand extends AbstractRunCommand
             ->addOption('base-ref', null, InputOption::VALUE_REQUIRED, 'Git ref of the base branch, for example origin/main (defaults to the CI target branch)')
             ->addOption('base-lock', null, InputOption::VALUE_REQUIRED, 'composer.lock of the base, to compare without Git')
             ->addOption('base-dir', null, InputOption::VALUE_REQUIRED, 'Test only: read the base from a directory instead of Git');
-        $baseDir = $this->getDefinition()->getOption('base-dir');
-        if (method_exists($baseDir, 'setHidden')) {
-            $baseDir->setHidden(true);
-        }
     }
 
     protected function produce(Engine $engine, RunSetup $setup, InputInterface $input, OutputInterface $output): Report

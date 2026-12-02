@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Magekwik\FitCheck\Command;
 
+use Magekwik\FitCheck\Check\Advisories\PackagistAdvisorySource;
+use Magekwik\FitCheck\Check\CheckInterface;
+use Magekwik\FitCheck\Check\CheckRegistry;
+use Magekwik\FitCheck\Check\MK009Advisories;
 use Magekwik\FitCheck\Config\Config;
 use Magekwik\FitCheck\Config\ConfigException;
 use Magekwik\FitCheck\Config\ConfigLoader;
@@ -45,7 +49,8 @@ abstract class AbstractRunCommand extends Command
             ->addOption('output', 'o', InputOption::VALUE_REQUIRED, 'Write the last reporter\'s output to this file instead of the terminal')
             ->addOption('fail-on', null, InputOption::VALUE_REQUIRED, 'When to exit 1: blocked (default), review or never')
             ->addOption('strict', null, InputOption::VALUE_NONE, 'Count problems already on the base branch in full')
-            ->addOption('offline', null, InputOption::VALUE_NONE, 'Make no network calls');
+            ->addOption('offline', null, InputOption::VALUE_NONE, 'Make no network calls')
+            ->addOption('advisories', null, InputOption::VALUE_NONE, 'Also run MK009: abandoned packages, and Packagist security advisories unless --offline');
     }
 
     abstract protected function produce(Engine $engine, RunSetup $setup, InputInterface $input, OutputInterface $output): Report;
@@ -64,6 +69,7 @@ abstract class AbstractRunCommand extends Command
                 $setup->today,
                 $setup->strict,
                 $setup->dataNotes,
+                $this->checks($input, $setup),
             );
             $report = $this->produce($engine, $setup, $input, $output);
             foreach ($reporters as [$reporter, $file]) {
@@ -84,6 +90,19 @@ abstract class AbstractRunCommand extends Command
 
             return self::EXIT_INTERNAL;
         }
+    }
+
+    /**
+     * @return list<CheckInterface>
+     */
+    private function checks(InputInterface $input, RunSetup $setup): array
+    {
+        $checks = CheckRegistry::all();
+        if ((bool) $input->getOption('advisories')) {
+            $checks[] = new MK009Advisories($setup->offline ? null : new PackagistAdvisorySource());
+        }
+
+        return $checks;
     }
 
     private function setup(InputInterface $input): RunSetup

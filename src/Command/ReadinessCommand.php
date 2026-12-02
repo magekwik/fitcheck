@@ -26,10 +26,6 @@ final class ReadinessCommand extends AbstractRunCommand
         $this
             ->addOption('target', 't', InputOption::VALUE_REQUIRED, 'Target Magento version, for example 2.4.9 or 2.4.8-p5')
             ->addOption('packagist-fixtures', null, InputOption::VALUE_REQUIRED, 'Test only: read recorded Packagist responses from a directory');
-        $fixtures = $this->getDefinition()->getOption('packagist-fixtures');
-        if (method_exists($fixtures, 'setHidden')) {
-            $fixtures->setHidden(true);
-        }
     }
 
     protected function produce(Engine $engine, RunSetup $setup, InputInterface $input, OutputInterface $output): Report
