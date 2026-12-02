@@ -19,6 +19,57 @@ final class WrapperFilesTest extends TestCase
         self::assertFileEquals(self::ROOT . '/wrappers/github/action.yml', self::ROOT . '/action.yml');
     }
 
+    /**
+     * An unquoted script line that contains ": " parses as a map, and Bitbucket then rejects the whole file
+     * ("Missing or empty command string"). Every script entry must be a command string or a pipe.
+     *
+     * @return iterable<string, array{string}>
+     */
+    public static function ciFiles(): iterable
+    {
+        yield 'bitbucket pipe pipeline' => ['wrappers/bitbucket/bitbucket-pipelines.yml'];
+        yield 'gitlab component project pipeline' => ['wrappers/gitlab/.gitlab-ci.yml'];
+        yield 'gitlab component template' => ['wrappers/gitlab/templates/check.yml'];
+        yield 'gitlab legacy template' => ['wrappers/gitlab/legacy/magekwik-fitcheck.gitlab-ci.yml'];
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('ciFiles')]
+    public function testEveryScriptEntryIsACommand(string $file): void
+    {
+        $content = (string) file_get_contents(self::ROOT . '/' . $file);
+        // GitLab templates start with a spec document; check every document.
+        $count = 0;
+        foreach (preg_split('/^---\s*$/m', $content) ?: [] as $document) {
+            $parsed = Yaml::parse($document, Yaml::PARSE_CUSTOM_TAGS);
+            if (is_array($parsed)) {
+                $count += $this->assertScripts($parsed, $file);
+            }
+        }
+        self::assertGreaterThan(0, $count, "$file has script entries");
+    }
+
+    /**
+     * @param array<mixed> $node
+     */
+    private function assertScripts(array $node, string $file, string $path = ''): int
+    {
+        $count = 0;
+        foreach ($node as $key => $value) {
+            $here = $path . '/' . $key;
+            if (in_array($key, ['script', 'before_script', 'after_script'], true) && is_array($value)) {
+                foreach ($value as $i => $entry) {
+                    $isPipe = is_array($entry) && isset($entry['pipe']);
+                    self::assertTrue(is_string($entry) && trim($entry) !== '' || $isPipe, "$file $here/$i is a command string or a pipe, got " . json_encode($entry));
+                    $count++;
+                }
+            } elseif (is_array($value)) {
+                $count += $this->assertScripts($value, $file, $here);
+            }
+        }
+
+        return $count;
+    }
+
     public function testActionMetadata(): void
     {
         $action = Yaml::parseFile(self::ROOT . '/wrappers/github/action.yml');

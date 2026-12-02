@@ -7,6 +7,12 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-02
+
+### Fixed
+
+- The Bitbucket pipe repository's `bitbucket-pipelines.yml` is valid again: two script lines contained `: ` and were read as YAML maps, so Bitbucket refused to run the pipeline and the pipe image was never pushed to Docker Hub. A test now checks every script entry in the shipped CI files.
+
 ## [1.0.1] - 2026-12-02
 
 ### Fixed
@@ -32,6 +38,7 @@ flags are the public API.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
 
-[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/magekwik/fitcheck/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/magekwik/fitcheck/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/magekwik/fitcheck/releases/tag/v1.0.0

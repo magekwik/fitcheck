@@ -13,7 +13,8 @@ definitions:
           - docker
         script:
           - docker run --rm -v "$BITBUCKET_CLONE_DIR:/mnt" koalaman/shellcheck-alpine:v0.10.0 shellcheck /mnt/pipe.sh /mnt/test/test.sh
-          - VERSION="$(sed -n 's/^image: .*:\(.*\)$/\1/p' pipe.yml)"
+          - |
+            VERSION="$(sed -n 's/^image: .*:\(.*\)$/\1/p' pipe.yml)"
           - docker build --build-arg FITCHECK_IMAGE="ghcr.io/magekwik/fitcheck:$VERSION" -t fitcheck-pipe:test .
           - test/test.sh fitcheck-pipe:test
 
@@ -30,7 +31,8 @@ pipelines:
           script:
             - IMAGE="${DOCKERHUB_IMAGE:-magekwik/fitcheck-pipe}"
             - VERSION="$BITBUCKET_TAG"
-            - grep -q "^image: .*:$VERSION\$" pipe.yml || { echo "pipe.yml image tag does not match $VERSION"; exit 1; }
+            - |
+              grep -q "^image: .*:$VERSION\$" pipe.yml || { echo "pipe.yml image tag does not match $VERSION"; exit 1; }
             - MINOR="${VERSION%.*}"
             - MAJOR="${VERSION%%.*}"
             - docker build --build-arg FITCHECK_IMAGE="ghcr.io/magekwik/fitcheck:$VERSION" -t "$IMAGE:$VERSION" .
