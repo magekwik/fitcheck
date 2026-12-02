@@ -49,7 +49,7 @@ final class MK006SupportStatus implements CheckInterface
             return null;
         }
         $extended = $dates['extended_support_ends'] ?? null;
-        $whose = $context->state->magento->edition === MagentoInfo::COMMERCE ? 'Adobe\'s' : 'Adobe\'s lifecycle for this release line (published for Adobe Commerce)';
+        $whose = $context->state->magento->edition === MagentoInfo::COMMERCE ? 'Adobe\'s lifecycle policy' : 'Adobe\'s lifecycle for this release line (published for Adobe Commerce)';
         $extendedText = $extended !== null && $extended >= $context->today->format('Y-m-d')
             ? sprintf(' Extended support, for Adobe Commerce customers only, runs until %s.', Labels::date($extended))
             : ($extended !== null ? sprintf(' Extended support ended on %s.', Labels::date($extended)) : ' No extended support has been announced.');

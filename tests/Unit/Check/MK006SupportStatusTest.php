@@ -24,6 +24,13 @@ final class MK006SupportStatusTest extends CheckTestCase
         self::assertStringContainsString('Extended support, for Adobe Commerce customers only, runs until 31 Aug 2027', $finding->message);
     }
 
+    public function testCommerceWording(): void
+    {
+        $state = self::state('2.4.6-p13', [], [self::fact('php', '8.2')], edition: 'commerce');
+        $finding = self::findings(new MK006SupportStatus(), self::context($state), 'MK006.magento-eol')[0];
+        self::assertStringStartsWith('Under Adobe\'s lifecycle policy, standard support for 2.4.6 ended', $finding->message);
+    }
+
     public function testEndingWithin180DaysIsInfo(): void
     {
         $state = self::state('2.4.7-p3', [], [self::fact('php', '8.3')]);

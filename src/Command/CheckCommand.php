@@ -7,6 +7,7 @@ namespace Magekwik\FitCheck\Command;
 use Magekwik\FitCheck\Engine\Engine;
 use Magekwik\FitCheck\Repo\BaseResolver;
 use Magekwik\FitCheck\Repo\DirectorySource;
+use Magekwik\FitCheck\Repo\GitSource;
 use Magekwik\FitCheck\Report\Report;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Input\InputInterface;
@@ -43,6 +44,8 @@ final class CheckCommand extends AbstractRunCommand
             $env,
         );
 
-        return $engine->check(new DirectorySource($setup->workingDir, $setup->filter), $base);
+        $visible = $base->files instanceof GitSource ? GitSource::visibleFiles($setup->workingDir) : null;
+
+        return $engine->check(new DirectorySource($setup->workingDir, $setup->filter, $visible), $base);
     }
 }

@@ -64,6 +64,26 @@ final class GitCheckTest extends TestCase
         self::assertSame(['type' => 'changed', 'from' => '10.6'], $mariadb['change']);
     }
 
+    public function testGitIgnoredFilesAreNotPartOfTheHead(): void
+    {
+        $dir = $this->repo('os-2.4.7-existing-problem');
+        file_put_contents($dir . '/.gitignore', ".env\n");
+        file_put_contents($dir . '/.env', "WARDEN_ENV_TYPE=magento2\nMYSQL_DISTRIBUTION=mariadb\nMYSQL_DISTRIBUTION_VERSION=11.8\n");
+        GitSource::git($dir, ['add', '.gitignore']);
+        GitSource::git($dir, ['-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-qm', 'ignore']);
+
+        $bin = getenv('FITCHECK_BIN') ?: __DIR__ . '/../../bin/magekwik-fitcheck';
+        $process = proc_open([PHP_BINARY, $bin, 'check', '--working-dir=' . $dir, '--base-ref=main', '--reporter=json', '--offline'], [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null, ['FITCHECK_TODAY' => '2026-12-02', 'PATH' => (string) getenv('PATH'), 'HOME' => (string) getenv('HOME')]);
+        self::assertIsResource($process);
+        $report = json_decode((string) stream_get_contents($pipes[1]), true);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        proc_close($process);
+        self::assertIsArray($report);
+        self::assertSame([], array_values(array_filter($report['stack'], static fn(array $f): bool => $f['source_file'] === '.env')), 'the ignored .env is not read');
+        self::assertSame(0, $report['summary']['introduced_errors']);
+    }
+
     public function testMissingBaseRefIsAUsageError(): void
     {
         $dir = $this->repo('os-2.4.7-renovate-mariadb-bump');

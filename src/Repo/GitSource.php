@@ -38,6 +38,22 @@ final class GitSource implements FileSource
         }
     }
 
+    /**
+     * Files in the working tree that Git can see: tracked, or untracked and not ignored. A git-ignored
+     * file (a local .env) never reaches CI, so it must not count as part of the head of a PR.
+     *
+     * @return list<string>|null null when the directory is not a Git work tree
+     */
+    public static function visibleFiles(string $workingDir): ?array
+    {
+        [$code, $out] = self::git($workingDir, ['ls-files', '--cached', '--others', '--exclude-standard']);
+        if ($code !== 0) {
+            return null;
+        }
+
+        return array_values(array_filter(preg_split('/\R/', trim($out)) ?: [], static fn(string $l): bool => $l !== ''));
+    }
+
     public function read(string $path): ?string
     {
         $path = ltrim($path, '/');

@@ -18,6 +18,8 @@ use Magekwik\FitCheck\Support\Versions;
  */
 final class MK005ExtensionRequirements implements CheckInterface
 {
+    private const LISTED = 10;
+
     public const TYPES = ['magento2-module', 'magento2-theme', 'magento2-language', 'magento2-library', 'magento2-component'];
 
     public function id(): string
@@ -124,10 +126,18 @@ final class MK005ExtensionRequirements implements CheckInterface
             count($packages) === 1
                 ? sprintf('%s does not declare which Magento versions it supports', $names[0])
                 : sprintf('%d modules do not declare which Magento versions they support', count($packages)),
-            sprintf('%s %s no requirement on any magento/* package, so Composer cannot tell whether %s with your Magento version.', implode(', ', $labels), count($packages) === 1 ? 'has' : 'have', count($packages) === 1 ? 'it works' : 'they work'),
+            sprintf(
+                '%s%s %s no requirement on any magento/* package, so Composer cannot tell whether %s with your Magento version.',
+                implode(', ', array_slice($labels, 0, self::LISTED)),
+                count($labels) > self::LISTED ? sprintf(' and %d more (see the JSON report)', count($labels) - self::LISTED) : '',
+                count($packages) === 1 ? 'has' : 'have',
+                count($packages) === 1 ? 'it works' : 'they work',
+            ),
             ['type' => 'package', 'name' => count($packages) === 1 ? $names[0] : 'modules', 'packages' => $names],
             Finding::location('composer.lock'),
             'Check each vendor\'s compatibility notes for your Magento version, and test these modules before you upgrade.',
+            false,
+            ['packages' => $labels],
         );
     }
 }

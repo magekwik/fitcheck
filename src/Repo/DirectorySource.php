@@ -11,14 +11,25 @@ final class DirectorySource implements FileSource
 
     private readonly string $root;
 
-    public function __construct(string $root, private readonly PathFilter $filter = new PathFilter())
+    /** @var array<string, true>|null */
+    private readonly ?array $visible;
+
+    /**
+     * @param list<string>|null $visible when set, only these paths exist (for example the files Git can see)
+     */
+    public function __construct(string $root, private readonly PathFilter $filter = new PathFilter(), ?array $visible = null)
     {
         $this->root = rtrim($root, '/');
+        $this->visible = $visible === null ? null : array_fill_keys($visible, true);
     }
 
     public function read(string $path): ?string
     {
-        $file = $this->root . '/' . ltrim($path, '/');
+        $path = ltrim($path, '/');
+        if ($this->visible !== null && !isset($this->visible[$path])) {
+            return null;
+        }
+        $file = $this->root . '/' . $path;
         if (!is_file($file) || !is_readable($file)) {
             return null;
         }
@@ -62,7 +73,7 @@ final class DirectorySource implements FileSource
                 if (!$this->filter->skipsDirectory($relative)) {
                     $this->walk($relative, $found);
                 }
-            } elseif ($this->filter->accepts($relative)) {
+            } elseif ($this->filter->accepts($relative) && ($this->visible === null || isset($this->visible[$relative]))) {
                 $found[] = $relative;
             }
         }

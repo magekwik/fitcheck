@@ -39,6 +39,17 @@ final class MK005ExtensionRequirementsTest extends CheckTestCase
         self::assertSame(['acme/module-a', 'acme/module-b'], $scan[0]->subject['packages']);
     }
 
+    public function testLongListsAreShortenedInTheMessage(): void
+    {
+        $packages = [self::FRAMEWORK];
+        for ($i = 1; $i <= 12; $i++) {
+            $packages[] = ['name' => "acme/module-$i", 'version' => '1.0.0', 'type' => 'magento2-module'];
+        }
+        $finding = self::findings(new MK005ExtensionRequirements(), self::context(self::state('2.4.7-p3', $packages)), 'MK005.no-constraint')[0];
+        self::assertStringContainsString('and 2 more (see the JSON report)', $finding->message);
+        self::assertCount(12, $finding->subject['packages']);
+    }
+
     public function testMagentoAndLibrariesAreOutOfScope(): void
     {
         $state = self::state('2.4.7-p3', [
