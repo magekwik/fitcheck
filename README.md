@@ -103,7 +103,7 @@ include:
       fail-on: blocked
 ```
 
-A Code Quality report in the merge request widget, and with `MAGEKWIK_GITLAB_TOKEN` (project access token, `api` scope) one merge request note. GitLab before 15.11 has a plain template. Details: [wrappers/gitlab/README.md](wrappers/gitlab/README.md).
+A Code Quality report in the merge request widget, and with `MAGEKWIK_GITLAB_TOKEN` (an access token with `api` scope; a personal access token on GitLab.com Free) one merge request note. GitLab before 15.11 has a plain template. Details: [wrappers/gitlab/README.md](wrappers/gitlab/README.md).
 
 ### Bitbucket Pipelines
 

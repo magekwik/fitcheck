@@ -22,7 +22,7 @@ $root = dirname(__DIR__);
 $v = '\d+\.\d+\.\d+';
 $rules = [
     'wrappers/bitbucket/pipe.yml' => ["#(image: magekwik/fitcheck-pipe:)$v#"],
-    'wrappers/bitbucket/README.md' => ["#(magekwik/fitcheck-pipe:)$v#"],
+    'wrappers/bitbucket/README.md' => ["#(magekwik(?:-hq)?/fitcheck-pipe:)$v#"],
     'wrappers/bitbucket/Dockerfile' => ["#(ARG FITCHECK_IMAGE=ghcr\\.io/magekwik/fitcheck:)$v#"],
     'wrappers/gitlab/README.md' => ["#(/-/raw/)$v(/legacy/)#"],
     'wrappers/gitlab/legacy/magekwik-fitcheck.gitlab-ci.yml' => ["#(/-/raw/)$v(/legacy/)#", "#(ref: ')$v(')#"],

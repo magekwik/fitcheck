@@ -19,7 +19,7 @@ The job runs in merge request pipelines and on the default branch. The default-b
 
 - The text report in the job log.
 - A Code Quality report (`gl-code-quality-report.json`) in the merge request widget. Available on every tier.
-- With `MAGEKWIK_GITLAB_TOKEN` set: one merge request note, updated on every push. The CI job token cannot post notes, so this needs a project access token with the `api` scope, added as a masked CI/CD variable. Safe merge requests without an earlier note get none.
+- With `MAGEKWIK_GITLAB_TOKEN` set: one merge request note, updated on every push. The CI job token cannot post notes, so this needs an access token with the `api` scope, added as a masked CI/CD variable. On GitLab.com, project and group access tokens need Premium or Ultimate; on Free, use a personal access token (ideally of a bot account that is a Reporter on the project). Safe merge requests without an earlier note get none.
 
 ## Inputs
 

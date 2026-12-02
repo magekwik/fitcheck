@@ -115,7 +115,7 @@ name: Magekwik FitCheck
 image: magekwik/fitcheck-pipe:1.0.0
 category: Code quality
 description: Checks Magento 2 dependency and stack changes against Adobe's compatibility matrix.
-repository: https://bitbucket.org/magekwik/fitcheck-pipe
+repository: https://bitbucket.org/magekwik-hq/fitcheck-pipe
 maintainer:
   name: Magekwik
   website: https://magekwik.com
@@ -150,7 +150,7 @@ fi
 exec magekwik-fitcheck scan --reporter=bitbucket --fail-on="${FAIL_ON:-blocked}" --working-dir="${WORKING_DIR:-.}"
 ```
 
-Usage, two ways (both supported by Bitbucket): `pipe: docker://magekwik/fitcheck-pipe:1` or, with the pipe repo hosted on Bitbucket, `pipe: magekwik/fitcheck-pipe:1.0.0`.
+Usage, two ways (both supported by Bitbucket): `pipe: docker://magekwik/fitcheck-pipe:1` or, with the pipe repo hosted on Bitbucket, `pipe: magekwik-hq/fitcheck-pipe:1.0.0`.
 
 **Variables used** (checked against Bitbucket's variables reference on 2 Dec 2026): `BITBUCKET_WORKSPACE`, `BITBUCKET_REPO_SLUG`, `BITBUCKET_COMMIT`, `BITBUCKET_PR_ID`, `BITBUCKET_PR_DESTINATION_BRANCH`, `BITBUCKET_CLONE_DIR`. Pull request variables exist only in `pull-requests:` pipelines.
 

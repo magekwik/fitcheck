@@ -1,4 +1,4 @@
-# Pipeline for the pipe repository (bitbucket.org/magekwik/fitcheck-pipe, whose contents are
+# Pipeline for the pipe repository (bitbucket.org/magekwik-hq/fitcheck-pipe, whose contents are
 # wrappers/bitbucket from github.com/magekwik/fitcheck). Every push is linted and tested; a semver
 # tag (1.2.3) builds and pushes magekwik/fitcheck-pipe:1.2.3, :1.2 and :1 to Docker Hub.
 # Repository variables: DOCKERHUB_USERNAME, DOCKERHUB_TOKEN (secured), optional DOCKERHUB_IMAGE.

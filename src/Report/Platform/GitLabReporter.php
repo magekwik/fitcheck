@@ -86,7 +86,7 @@ final class GitLabReporter implements PlatformReporter
         }
         $token = $context->env('MAGEKWIK_GITLAB_TOKEN');
         if ($token === null) {
-            $context->notice('Set MAGEKWIK_GITLAB_TOKEN (a project access token with api scope) to get a merge request note. The Code Quality report is in the merge request widget.');
+            $context->notice('Set MAGEKWIK_GITLAB_TOKEN (an access token with api scope: project or group token, or a personal token on GitLab.com Free) to get a merge request note. The Code Quality report is in the merge request widget.');
 
             return;
         }

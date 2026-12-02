@@ -7,8 +7,8 @@ on:
 # Registry names are repository variables so forks and the final org can set their own:
 #   IMAGE_NAME            main image (default ghcr.io/<owner>/fitcheck)
 #   GITLAB_COMPONENT_REPO GitLab component project, for example gitlab.com/magekwik/fitcheck.git
-#                         (with secret GITLAB_PUSH_TOKEN: project access token, write_repository)
-#   BITBUCKET_PIPE_REPO   Bitbucket pipe repository, for example bitbucket.org/magekwik/fitcheck-pipe.git
+#                         (with secret GITLAB_PUSH_TOKEN: access token with write_repository; a personal one on GitLab.com Free)
+#   BITBUCKET_PIPE_REPO   Bitbucket pipe repository, for example bitbucket.org/magekwik-hq/fitcheck-pipe.git
 #                         (with secret BITBUCKET_PUSH_TOKEN: repository access token, repository:write)
 # Before tagging vX.Y.Z run: php tools/set-version.php X.Y.Z (and commit), so the wrappers name it.
 env:
