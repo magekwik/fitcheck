@@ -26,3 +26,40 @@ Storylines for ads and short videos, one per real store in `docs/field-tests.md`
 2. Open a PR that pins `endroid/qr-code` to 6.1.3, record the check passing and the comment showing Review with the MK001 warning.
 
 **Claims to keep true:** "found by hand" and "three days later" (first lock 2026-11-23, fixed 2026-11-26); Blocked before the fix and Review after, with PHP 8.4 declared; the versions above. The failure was at install, not in production: do not say the store went down. FitCheck was not running on this store then; this is a replay, so say "would have" in any written copy.
+
+## 2. The upgrade that left the database behind (magekwik.com)
+
+**Length:** 30 to 45 seconds. **Source:** field test 2.
+
+**What really happened:** the store's Magento 2.4.8-p3 to 2.4.9 upgrade changed the code and the lock, but the Warden stack stayed on MariaDB 11.4 and PHP 8.4. Adobe lists MariaDB 12.3 and PHP 8.5 only for 2.4.9. Run on that upgrade commit, FitCheck says **Review** and names both as introduced by the change, with the line in `.env`.
+
+| # | Time | On screen | Caption / voice-over |
+|---|---|---|---|
+| 1 | 0 to 5 s | A PR: "Upgrade Magento 2.4.8-p3 to 2.4.9", diff of `composer.json` and `composer.lock` | "Magento upgraded. Tests pass." |
+| 2 | 5 to 12 s | The `.env` file, unchanged: `MYSQL_DISTRIBUTION_VERSION=11.4`, `PHP_VERSION=8.4` | "But nobody touched the stack." |
+| 3 | 12 to 25 s | The FitCheck comment: Review; "Introduced by this change": MariaDB 11.4 and PHP 8.4 not supported by 2.4.9, the line numbers | "FitCheck knows 2.4.9 wants MariaDB 12.3 and PHP 8.5. It points at the line." |
+| 4 | 25 to 32 s | Black card | "The code moved. The database did not. Now you know before production does." |
+| 5 | 32 to 38 s | Install snippet, logo | "Magekwik FitCheck. Free, in your CI." |
+
+**Claims to keep true:** the verdict is Review, not Blocked (the stack file is a local Warden file, so severity is one level lower). Say "flags", not "blocks". The upgrade happened; whether production ran on the old stack is not known, so do not claim an outage.
+
+## 5. The lock nobody updated (a client store)
+
+**Length:** 30 to 40 seconds. **Source:** field test 5.
+
+**What really happened:** during a 2.4.6 patch upgrade on a client's B2B store, a commit changed `composer.json` and committed a `composer.lock` that no longer matched it. `composer validate` on that commit says the lock is not up to date. FitCheck gives **Blocked** (`MK003.stale-hash`). The next commits put it right.
+
+| # | Time | On screen | Caption / voice-over |
+|---|---|---|---|
+| 1 | 0 to 5 s | A PR: "Apply the 2.4.6-p13 patch", composer.json and a large composer.lock diff | "A security patch. A thousand lines of lock file." |
+| 2 | 5 to 12 s | Terminal: `composer install` printing "The lock file is not up to date with the latest changes in composer.json" | "Composer warns, then installs the old versions anyway." |
+| 3 | 12 to 24 s | FitCheck: red check, "Blocked: composer.lock is out of date with composer.json", the fix line | "FitCheck blocks it: the lock does not match what you asked for." |
+| 4 | 24 to 32 s | The fix commit, check turns green | "Re-run the update, commit the lock, merge." |
+| 5 | 32 to 38 s | Install snippet, logo | "Magekwik FitCheck." |
+
+**Before using it:** this is a client's store. Do not name or show the client, its repository or its commit messages; record on a public replay (any fixture with a `composer.json` change and the old lock). Ask the client before saying "a client store" in public copy, or say "a real Magento store".
+
+## Not used for a story
+
+- **Field test 3 (d89 demo):** six routine module updates, nothing introduced. Good for a "stays quiet" line in a longer cut, not a story on its own.
+- **Field test 4 (local instance):** the same finding as story 2 (stack behind 2.4.9), with no change to show it on.
