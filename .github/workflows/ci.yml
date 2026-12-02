@@ -79,6 +79,25 @@ jobs:
           set -e
           test "$code" = "1"
           grep -q '"verdict": "blocked"' docker-report.json
+      - name: Run the GitHub Action entrypoint through the image
+        run: |
+          out="$RUNNER_TEMP/fitcheck"
+          mkdir -p "$out"
+          set +e
+          docker run --rm --entrypoint /usr/local/bin/fitcheck-ci \
+            -e GITHUB_ACTIONS=true -e FITCHECK_REPORTER=github -e FITCHECK_COMMAND=scan \
+            -e FITCHECK_WORKING_DIR=tests/fixtures/stores/os-2.4.7-bad-mariadb -e FITCHECK_ARGS=--offline \
+            -e GITHUB_OUTPUT=/out/output -e GITHUB_STEP_SUMMARY=/out/summary.md -e GITHUB_WORKSPACE=/github/workspace \
+            -v "$PWD:/github/workspace" -w /github/workspace -v "$out:/out" magekwik/fitcheck:dev
+          code=$?
+          set -e
+          test "$code" = "1"
+          grep -q '^verdict=blocked$' "$out/output"
+          grep -q 'Magekwik FitCheck: Blocked' "$out/summary.md"
+          docker run --rm --entrypoint /usr/local/bin/fitcheck-ci -e GITHUB_ACTIONS=true -e FITCHECK_REPORTER=github -e FITCHECK_COMMAND=scan \
+            -e FITCHECK_WORKING_DIR=tests/fixtures/stores/os-2.4.7-bad-mariadb -e FITCHECK_ARGS=--offline -e GITHUB_WORKSPACE=/github/workspace \
+            -v "$PWD:/github/workspace" -w /github/workspace magekwik/fitcheck:dev \
+            | grep -q '^::error file=tests/fixtures/stores/os-2.4.7-bad-mariadb/docker-compose.yml,line=7,' || exit 1
       - uses: actions/upload-artifact@v4
         with:
           name: phar

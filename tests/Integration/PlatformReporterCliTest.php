@@ -47,7 +47,7 @@ final class PlatformReporterCliTest extends TestCase
             'GITHUB_TOKEN' => self::TOKEN,
         ]);
         self::assertSame(1, $code, $err);
-        self::assertStringContainsString('::error file=docker-compose.yml', $out);
+        self::assertStringContainsString('::error file=tests/fixtures/stores/os-2.4.7-bad-mariadb/docker-compose.yml,line=7', $out);
         self::assertStringContainsString('Could not read the PR comments (no response)', $err);
         self::assertStringNotContainsString(self::TOKEN, $out . $err);
         self::assertStringContainsString('Magekwik FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));

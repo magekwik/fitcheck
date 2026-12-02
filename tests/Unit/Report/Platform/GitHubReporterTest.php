@@ -46,6 +46,7 @@ final class GitHubReporterTest extends TestCase
     private function publish(string $fixture, array $env, ReplayHttpClient $http): array
     {
         $output = new BufferedOutput();
+        $env += ['GITHUB_WORKSPACE' => ReportFactory::dir($fixture)];
         $context = new PlatformContext($env, $http, ReportFactory::dir($fixture));
         (new GitHubReporter())->publish(ReportFactory::fixture($fixture), $context, $output);
 

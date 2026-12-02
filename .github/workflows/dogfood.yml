@@ -1,0 +1,41 @@
+name: Dogfood
+
+# Runs this repo's own GitHub Action (wrappers/github) against a fixture whose verdict is Blocked.
+# The action uses the published image, so this runs after a release, on demand, and weekly.
+# Every CI run tests the same entrypoint and reporter through the locally built image (ci.yml).
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run the action on a Blocked fixture
+        id: fitcheck
+        uses: ./wrappers/github
+        continue-on-error: true
+        with:
+          command: scan
+          working-directory: tests/fixtures/stores/os-2.4.7-bad-mariadb
+          comment: 'false'
+          args: --offline
+      - name: The step failed with verdict blocked
+        env:
+          OUTCOME: ${{ steps.fitcheck.outcome }}
+          VERDICT: ${{ steps.fitcheck.outputs.verdict }}
+          ERRORS: ${{ steps.fitcheck.outputs.errors }}
+        run: |
+          echo "outcome=$OUTCOME verdict=$VERDICT errors=$ERRORS"
+          test "$OUTCOME" = failure
+          test "$VERDICT" = blocked
+          test "$ERRORS" -ge 1

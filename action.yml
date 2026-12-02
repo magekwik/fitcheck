@@ -1,0 +1,60 @@
+# Magekwik FitCheck GitHub Action. Source of truth: wrappers/github/action.yml.
+# The root action.yml is an identical copy (GitHub Marketplace lists only a root action.yml);
+# tests/Unit/Wrappers/WrapperFilesTest.php keeps them equal.
+name: Magekwik FitCheck
+description: Checks Magento 2 dependency and stack changes against Adobe's compatibility matrix. Safe, Review or Blocked on every PR.
+author: Magekwik
+branding:
+  icon: shield
+  color: orange
+inputs:
+  fail-on:
+    description: When the step fails. blocked, review or never.
+    required: false
+    default: blocked
+  working-directory:
+    description: The Magento project directory, relative to the repository root.
+    required: false
+    default: .
+  command:
+    description: check (compare the PR with its base; scans outside a PR) or scan.
+    required: false
+    default: check
+  comment:
+    description: Post or update one sticky PR comment. Needs permissions pull-requests write. true or false.
+    required: false
+    default: 'true'
+  base-ref:
+    description: Base to compare with. Defaults to the pull request's base branch.
+    required: false
+    default: ''
+  args:
+    description: Extra flags, for example "--strict --advisories".
+    required: false
+    default: ''
+  github-token:
+    description: Token for the PR comment. The default works; Dependabot and fork PRs get a read-only token and fall back to the job summary.
+    required: false
+    default: ${{ github.token }}
+outputs:
+  verdict:
+    description: safe, review or blocked
+  errors:
+    description: Number of errors
+  warnings:
+    description: Number of warnings
+  introduced-errors:
+    description: Number of errors this PR introduced
+runs:
+  using: docker
+  image: docker://ghcr.io/magekwik/fitcheck:1
+  entrypoint: /usr/local/bin/fitcheck-ci
+  env:
+    FITCHECK_COMMAND: ${{ inputs.command }}
+    FITCHECK_WORKING_DIR: ${{ inputs.working-directory }}
+    FITCHECK_FAIL_ON: ${{ inputs.fail-on }}
+    FITCHECK_REPORTER: github
+    FITCHECK_BASE_REF: ${{ inputs.base-ref }}
+    FITCHECK_ARGS: ${{ inputs.args }}
+    FITCHECK_COMMENT: ${{ inputs.comment }}
+    GITHUB_TOKEN: ${{ inputs.github-token }}

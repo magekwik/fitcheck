@@ -32,6 +32,7 @@ final class BitbucketReporterTest extends TestCase
     private function publish(string $fixture, array $env, ReplayHttpClient $http): PlatformContext
     {
         $output = new BufferedOutput();
+        $env += ['BITBUCKET_CLONE_DIR' => ReportFactory::dir($fixture)];
         $context = new PlatformContext($env, $http, ReportFactory::dir($fixture));
         (new BitbucketReporter())->publish(ReportFactory::fixture($fixture), $context, $output);
         self::assertStringNotContainsString(self::TOKEN, $output->fetch());

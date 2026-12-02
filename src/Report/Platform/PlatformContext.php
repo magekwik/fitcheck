@@ -50,6 +50,8 @@ final class PlatformContext
      */
     public function repoPath(string $file, ?string $repoRoot): string
     {
+        // CI jobs start in the checkout root, so the current directory is the best fallback.
+        $repoRoot ??= getcwd() ?: null;
         if ($repoRoot === null) {
             return $file;
         }
