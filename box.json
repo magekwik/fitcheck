@@ -1,0 +1,9 @@
+{
+    "$schema": "https://raw.githubusercontent.com/box-project/box/main/res/schema.json",
+    "output": "build/magekwik-fitcheck.phar",
+    "force-autodiscovery": true,
+    "directories": ["data"],
+    "files": ["LICENSE"],
+    "compression": "GZ",
+    "git-version": "git_version"
+}

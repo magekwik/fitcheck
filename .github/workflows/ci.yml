@@ -50,3 +50,56 @@ jobs:
         run: composer cs
       - name: Composer audit
         run: composer audit
+
+  phar:
+    name: Build PHAR and Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: Build PHAR
+        run: composer build:phar
+      - name: Integration suite against the PHAR
+        run: composer test:phar
+      - name: Build Docker image
+        run: composer build:docker
+      - name: Run one fixture through the image
+        run: |
+          set +e
+          docker run --rm -e FITCHECK_TODAY=2026-12-02 -v "$PWD/tests/fixtures/stores/os-2.4.7-bad-mariadb:/app" magekwik/fitcheck:dev scan --offline --reporter=json > docker-report.json
+          code=$?
+          set -e
+          test "$code" = "1"
+          grep -q '"verdict": "blocked"' docker-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phar
+          path: build/magekwik-fitcheck.phar
+
+  phar-php81:
+    name: PHAR on PHP 8.1
+    needs: phar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - uses: actions/download-artifact@v4
+        with:
+          name: phar
+          path: build
+      - name: Integration suite against the PHAR
+        run: composer test:phar
