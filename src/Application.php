@@ -19,6 +19,7 @@ final class Application extends ConsoleApplication
         $this->addCommands([
             new Command\CheckCommand(),
             new Command\ScanCommand(),
+            new Command\ReadinessCommand(),
             new Command\MatrixShowCommand(),
         ]);
     }

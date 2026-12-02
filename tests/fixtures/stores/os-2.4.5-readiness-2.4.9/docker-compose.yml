@@ -1,0 +1,9 @@
+services:
+  php:
+    image: php:8.1-fpm
+  db:
+    image: mariadb:10.6
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+  redis:
+    image: redis:7.2-alpine

@@ -1,0 +1,9 @@
+{
+  "mode": "readiness",
+  "verdict": "blocked",
+  "exit_code": 1,
+  "args": ["--target=2.4.9", "--packagist-fixtures={packagist}"],
+  "rules": ["MK001.unsupported", "MK005.readiness-update", "MK005.readiness-unknown", "MK006.php-eol"],
+  "absent": ["MK005.readiness-blocked", "MK005.readiness-no-target-data"],
+  "readiness": {"ready": 1, "ready-after-update": 1, "blocked": 0, "unknown": 2}
+}

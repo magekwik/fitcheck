@@ -62,7 +62,7 @@ final class MK001PlatformMatrix implements CheckInterface
             if ($listed === null) {
                 continue;
             }
-            $finding = $this->judge($fact, $listed, $version, $installable, $table);
+            $finding = $this->judge($fact, $listed, $version, $installable, $table, $context->targetVersion !== null);
             if ($finding !== null) {
                 $findings[] = $finding;
             }
@@ -74,7 +74,7 @@ final class MK001PlatformMatrix implements CheckInterface
     /**
      * @param list<string> $listed
      */
-    private function judge(StackFact $fact, array $listed, string $version, ?string $installable, string $table): ?Finding
+    private function judge(StackFact $fact, array $listed, string $version, ?string $installable, string $table, bool $readiness = false): ?Finding
     {
         $label = Labels::service($fact->service);
         $where = Labels::where($fact->sourceFile, $fact->line);
@@ -126,6 +126,11 @@ final class MK001PlatformMatrix implements CheckInterface
             $fix = $fact->service === 'php'
                 ? sprintf('Run PHP %s, or upgrade Magento to a release that supports PHP %s.', implode(' or ', $listed), $fact->version)
                 : 'Pin the image to a supported version, or upgrade Magento first.';
+        }
+        if ($readiness) {
+            $fix = $listed === []
+                ? sprintf('Move off %s before upgrading to Magento %s.', $label, $version)
+                : sprintf('Move %s to %s as part of the upgrade to Magento %s.', $label, implode(' or ', $listed), $version);
         }
 
         return new Finding(

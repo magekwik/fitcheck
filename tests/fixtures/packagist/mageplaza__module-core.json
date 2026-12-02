@@ -1,0 +1,259 @@
+{
+    "packages": {
+        "mageplaza/module-core": [
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.6.2",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.6.1",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.6.0",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.19",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.18",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.17",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.16",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.15",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.14",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.13",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.12",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.11",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.10",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.9",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.8",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.7",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.6",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.5",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.4",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.3",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.2",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.1",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.5.0",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.12",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.11",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.10",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.9",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.8",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.7",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.6",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.5",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.4",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.3",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.2",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.1",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.4.0",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.13",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.12",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.11",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.10",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.9",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.8",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.7",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.6",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.5",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.4",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.3",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.2",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.1",
+                "type": "magento2-module"
+            },
+            {
+                "name": "mageplaza/module-core",
+                "version": "1.3.0",
+                "type": "magento2-module",
+                "require": {
+                    "php": "~5.6.5|7.0.2|7.0.4|~7.0.6"
+                }
+            }
+        ]
+    }
+}

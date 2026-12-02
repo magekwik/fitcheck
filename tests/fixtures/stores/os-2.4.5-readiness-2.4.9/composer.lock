@@ -1,0 +1,1129 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "f39e909cf17171c507ec9d192eb4a937",
+    "packages": [
+        {
+            "name": "acme/module-erp-sync",
+            "version": "3.2.0",
+            "require": {
+                "magento/framework": ">=103.0.5 <103.0.7",
+                "php": "~7.4.0||~8.1.0"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "fooman/emailattachments-implementation-m2",
+            "version": "107.5.2",
+            "require": {
+                "magento/framework": "^102.0.5 || ^103.0.0",
+                "magento/module-backend": "^101.0.0 || ^102.0.0",
+                "magento/module-checkout-agreements": "^100.0.2",
+                "magento/module-email": "^101.0.3",
+                "magento/module-sales": "^102.0.0 || ^103.0.0",
+                "php": "~7.1.0||~7.2.0||~7.3.0||~7.4.0||~8.0.0||~8.1.0||~8.2.0||~8.3.0||~8.4.0"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "guzzlehttp/guzzle",
+            "version": "7.17.2",
+            "require": {
+                "ext-json": "*",
+                "guzzlehttp/promises": "^2.6.2",
+                "guzzlehttp/psr7": "^2.13.6",
+                "php": "^7.2.5 || ^8.0",
+                "psr/http-client": "^1.0",
+                "symfony/deprecation-contracts": "^2.5 || ^3.0",
+                "symfony/polyfill-php80": "^1.25"
+            },
+            "provide": {
+                "psr/http-client-implementation": "1.0"
+            },
+            "type": "library",
+            "extra": {
+                "bamarni-bin": {
+                    "bin-links": true,
+                    "forward-command": false
+                }
+            }
+        },
+        {
+            "name": "laminas/laminas-code",
+            "version": "4.5.2",
+            "require": {
+                "php": ">=7.4, <8.2"
+            },
+            "type": "library"
+        },
+        {
+            "name": "magento/framework",
+            "version": "103.0.5-p14",
+            "require": {
+                "colinmollenhour/php-redis-session-abstract": "~1.4.5",
+                "composer/composer": "~1.9.0 || ~2.2.0",
+                "ext-bcmath": "*",
+                "ext-curl": "*",
+                "ext-dom": "*",
+                "ext-gd": "*",
+                "ext-hash": "*",
+                "ext-iconv": "*",
+                "ext-intl": "*",
+                "ext-openssl": "*",
+                "ext-simplexml": "*",
+                "ext-sodium": "*",
+                "ext-xsl": "*",
+                "ezyang/htmlpurifier": "^4.14",
+                "guzzlehttp/guzzle": "^7.4.2",
+                "laminas/laminas-code": "~4.5.0",
+                "laminas/laminas-escaper": "~2.10.0",
+                "laminas/laminas-http": "^2.15.0",
+                "laminas/laminas-mail": "^2.16.0",
+                "laminas/laminas-mime": "^2.9.1",
+                "laminas/laminas-stdlib": "^3.7.1",
+                "laminas/laminas-uri": "^2.9.1",
+                "laminas/laminas-validator": "^2.17.0",
+                "lib-libxml": "*",
+                "magento/composer-dependency-version-audit-plugin": "~0.1",
+                "magento/zendframework1": "~1.15.0",
+                "monolog/monolog": "^2.7",
+                "php": "~7.4.0||~8.1.0",
+                "ramsey/uuid": "~4.2.0",
+                "symfony/console": "~5.4.0",
+                "symfony/process": "~5.4.0",
+                "tedivm/jshrink": "~1.4.0",
+                "webonyx/graphql-php": "~14.11.6",
+                "wikimedia/less.php": "^3.0.0"
+            },
+            "type": "magento2-library"
+        },
+        {
+            "name": "magento/magento2-base",
+            "version": "2.4.5-p14",
+            "require": {
+                "composer/composer": "~1.9.0 || ~2.2.0",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "laminas/laminas-code": "~4.5.0",
+                "laminas/laminas-di": "^3.7.0",
+                "laminas/laminas-eventmanager": "^3.5.0",
+                "laminas/laminas-http": "^2.15.0",
+                "laminas/laminas-modulemanager": "^2.11.0",
+                "laminas/laminas-mvc": "^3.3.3",
+                "laminas/laminas-servicemanager": "^3.11.0",
+                "laminas/laminas-soap": "^2.10.0",
+                "laminas/laminas-stdlib": "^3.7.1",
+                "laminas/laminas-uri": "^2.9.1",
+                "laminas/laminas-validator": "^2.17.0",
+                "magento/composer": "~1.9.0",
+                "magento/magento-composer-installer": "*",
+                "magento/zendframework1": "~1.15.0",
+                "monolog/monolog": "^2.7",
+                "pelago/emogrifier": "^6.0.0",
+                "php": "~7.4.0||~8.1.0",
+                "phpseclib/phpseclib": "~3.0.13",
+                "symfony/console": "~5.4.0",
+                "tedivm/jshrink": "~1.4.0",
+                "tubalmartin/cssmin": "4.1.1"
+            },
+            "conflict": {
+                "gene/bluefoot": "*"
+            },
+            "replace": {
+                "blueimp/jquery-file-upload": "5.6.14",
+                "components/jquery": "1.11.0",
+                "components/jqueryui": "1.10.4",
+                "tinymce/tinymce": "3.4.7",
+                "trentrichardson/jquery-timepicker-addon": "1.4.3",
+                "twbs/bootstrap": "3.1.0"
+            },
+            "type": "magento2-component",
+            "extra": {
+                "chmod": [
+                    {
+                        "mask": "0755",
+                        "path": "bin/magento"
+                    }
+                ],
+                "component_paths": {
+                    "blueimp/jquery-file-upload": "lib/web/jquery/fileUploader",
+                    "components/jquery": [
+                        "lib/web/jquery.js",
+                        "lib/web/jquery/jquery.min.js",
+                        "lib/web/jquery/jquery-migrate.js"
+                    ],
+                    "components/jqueryui": "lib/web/jquery/jquery-ui.js",
+                    "tinymce/tinymce": "lib/web/tiny_mce_5",
+                    "trentrichardson/jquery-timepicker-addon": "lib/web/jquery/jquery-ui-timepicker-addon.js",
+                    "twbs/bootstrap": "lib/web/jquery/jquery.tabs.js"
+                },
+                "map": [
+                    [
+                        ".editorconfig",
+                        ".editorconfig"
+                    ],
+                    [
+                        ".htaccess",
+                        ".htaccess"
+                    ],
+                    [
+                        ".htaccess.sample",
+                        ".htaccess.sample"
+                    ],
+                    [
+                        ".php-cs-fixer.dist.php",
+                        ".php-cs-fixer.dist.php"
+                    ],
+                    [
+                        ".user.ini",
+                        ".user.ini"
+                    ],
+                    [
+                        "CHANGELOG.md",
+                        "CHANGELOG.md"
+                    ],
+                    [
+                        "COPYING.txt",
+                        "COPYING.txt"
+                    ],
+                    [
+                        "Gruntfile.js.sample",
+                        "Gruntfile.js.sample"
+                    ],
+                    [
+                        "LICENSE.txt",
+                        "LICENSE.txt"
+                    ],
+                    [
+                        "LICENSE_AFL.txt",
+                        "LICENSE_AFL.txt"
+                    ],
+                    [
+                        "SECURITY.md",
+                        "SECURITY.md"
+                    ],
+                    [
+                        "app/.htaccess",
+                        "app/.htaccess"
+                    ],
+                    [
+                        "app/autoload.php",
+                        "app/autoload.php"
+                    ],
+                    [
+                        "app/bootstrap.php",
+                        "app/bootstrap.php"
+                    ],
+                    [
+                        "app/design/adminhtml/Magento",
+                        "app/design/adminhtml/Magento"
+                    ],
+                    [
+                        "app/design/frontend/Magento",
+                        "app/design/frontend/Magento"
+                    ],
+                    [
+                        "app/etc/NonComposerComponentRegistration.php",
+                        "app/etc/NonComposerComponentRegistration.php"
+                    ],
+                    [
+                        "app/etc/db_schema.xml",
+                        "app/etc/db_schema.xml"
+                    ],
+                    [
+                        "app/etc/di.xml",
+                        "app/etc/di.xml"
+                    ],
+                    [
+                        "app/etc/registration_globlist.php",
+                        "app/etc/registration_globlist.php"
+                    ],
+                    [
+                        "auth.json.sample",
+                        "auth.json.sample"
+                    ],
+                    [
+                        "bin/.htaccess",
+                        "bin/.htaccess"
+                    ],
+                    [
+                        "bin/magento",
+                        "bin/magento"
+                    ],
+                    [
+                        "dev/.htaccess",
+                        "dev/.htaccess"
+                    ],
+                    [
+                        "dev/tests/.gitignore",
+                        "dev/tests/.gitignore"
+                    ],
+                    [
+                        "dev/tests/acceptance",
+                        "dev/tests/acceptance"
+                    ],
+                    [
+                        "dev/tests/api-functional/.gitignore",
+                        "dev/tests/api-functional/.gitignore"
+                    ],
+                    [
+                        "dev/tests/api-functional/_files",
+                        "dev/tests/api-functional/_files"
+                    ],
+                    [
+                        "dev/tests/api-functional/config",
+                        "dev/tests/api-functional/config"
+                    ],
+                    [
+                        "dev/tests/api-functional/framework",
+                        "dev/tests/api-functional/framework"
+                    ],
+                    [
+                        "dev/tests/api-functional/isolate_gql.txt",
+                        "dev/tests/api-functional/isolate_gql.txt"
+                    ],
+                    [
+                        "dev/tests/api-functional/isolate_rest.txt",
+                        "dev/tests/api-functional/isolate_rest.txt"
+                    ],
+                    [
+                        "dev/tests/api-functional/phpunit_graphql.xml.dist",
+                        "dev/tests/api-functional/phpunit_graphql.xml.dist"
+                    ],
+                    [
+                        "dev/tests/api-functional/phpunit_rest.xml.dist",
+                        "dev/tests/api-functional/phpunit_rest.xml.dist"
+                    ],
+                    [
+                        "dev/tests/api-functional/phpunit_soap.xml.dist",
+                        "dev/tests/api-functional/phpunit_soap.xml.dist"
+                    ],
+                    [
+                        "dev/tests/api-functional/testsuite/Magento",
+                        "dev/tests/api-functional/testsuite/Magento"
+                    ],
+                    [
+                        "dev/tests/error_handler.php",
+                        "dev/tests/error_handler.php"
+                    ],
+                    [
+                        "dev/tests/integration/.gitignore",
+                        "dev/tests/integration/.gitignore"
+                    ],
+                    [
+                        "dev/tests/integration/_files",
+                        "dev/tests/integration/_files"
+                    ],
+                    [
+                        "dev/tests/integration/bin",
+                        "dev/tests/integration/bin"
+                    ],
+                    [
+                        "dev/tests/integration/etc",
+                        "dev/tests/integration/etc"
+                    ],
+                    [
+                        "dev/tests/integration/framework",
+                        "dev/tests/integration/framework"
+                    ],
+                    [
+                        "dev/tests/integration/isolate.txt",
+                        "dev/tests/integration/isolate.txt"
+                    ],
+                    [
+                        "dev/tests/integration/phpunit.xml.dist",
+                        "dev/tests/integration/phpunit.xml.dist"
+                    ],
+                    [
+                        "dev/tests/integration/testsuite/Magento",
+                        "dev/tests/integration/testsuite/Magento"
+                    ],
+                    [
+                        "dev/tests/integration/tmp",
+                        "dev/tests/integration/tmp"
+                    ],
+                    [
+                        "dev/tests/js",
+                        "dev/tests/js"
+                    ],
+                    [
+                        "dev/tests/setup-integration",
+                        "dev/tests/setup-integration"
+                    ],
+                    [
+                        "dev/tests/static/.gitignore",
+                        "dev/tests/static/.gitignore"
+                    ],
+                    [
+                        "dev/tests/static/framework",
+                        "dev/tests/static/framework"
+                    ],
+                    [
+                        "dev/tests/static/get_github_changes.php",
+                        "dev/tests/static/get_github_changes.php"
+                    ],
+                    [
+                        "dev/tests/static/phpunit-all.xml.dist",
+                        "dev/tests/static/phpunit-all.xml.dist"
+                    ],
+                    [
+                        "dev/tests/static/phpunit.xml.dist",
+                        "dev/tests/static/phpunit.xml.dist"
+                    ],
+                    [
+                        "dev/tests/static/testsuite/Magento",
+                        "dev/tests/static/testsuite/Magento"
+                    ],
+                    [
+                        "dev/tests/static/tmp",
+                        "dev/tests/static/tmp"
+                    ],
+                    [
+                        "dev/tests/unit/.gitignore",
+                        "dev/tests/unit/.gitignore"
+                    ],
+                    [
+                        "dev/tests/unit/framework",
+                        "dev/tests/unit/framework"
+                    ],
+                    [
+                        "dev/tests/unit/phpunit.xml.dist",
+                        "dev/tests/unit/phpunit.xml.dist"
+                    ],
+                    [
+                        "dev/tests/unit/tmp",
+                        "dev/tests/unit/tmp"
+                    ],
+                    [
+                        "dev/tests/utils",
+                        "dev/tests/utils"
+                    ],
+                    [
+                        "dev/tools",
+                        "dev/tools"
+                    ],
+                    [
+                        "generated",
+                        "generated"
+                    ],
+                    [
+                        "grunt-config.json.sample",
+                        "grunt-config.json.sample"
+                    ],
+                    [
+                        "lib/.htaccess",
+                        "lib/.htaccess"
+                    ],
+                    [
+                        "lib/internal/GnuFreeFont",
+                        "lib/internal/GnuFreeFont"
+                    ],
+                    [
+                        "lib/internal/LinLibertineFont",
+                        "lib/internal/LinLibertineFont"
+                    ],
+                    [
+                        "lib/web/blank.html",
+                        "lib/web/blank.html"
+                    ],
+                    [
+                        "lib/web/chartjs",
+                        "lib/web/chartjs"
+                    ],
+                    [
+                        "lib/web/css",
+                        "lib/web/css"
+                    ],
+                    [
+                        "lib/web/extjs",
+                        "lib/web/extjs"
+                    ],
+                    [
+                        "lib/web/fonts",
+                        "lib/web/fonts"
+                    ],
+                    [
+                        "lib/web/fotorama",
+                        "lib/web/fotorama"
+                    ],
+                    [
+                        "lib/web/i18n",
+                        "lib/web/i18n"
+                    ],
+                    [
+                        "lib/web/images",
+                        "lib/web/images"
+                    ],
+                    [
+                        "lib/web/jquery",
+                        "lib/web/jquery"
+                    ],
+                    [
+                        "lib/web/jquery.js",
+                        "lib/web/jquery.js"
+                    ],
+                    [
+                        "lib/web/js-cookie",
+                        "lib/web/js-cookie"
+                    ],
+                    [
+                        "lib/web/js-storage",
+                        "lib/web/js-storage"
+                    ],
+                    [
+                        "lib/web/knockoutjs",
+                        "lib/web/knockoutjs"
+                    ],
+                    [
+                        "lib/web/legacy-build.min.js",
+                        "lib/web/legacy-build.min.js"
+                    ],
+                    [
+                        "lib/web/less",
+                        "lib/web/less"
+                    ],
+                    [
+                        "lib/web/lib",
+                        "lib/web/lib"
+                    ],
+                    [
+                        "lib/web/mage",
+                        "lib/web/mage"
+                    ],
+                    [
+                        "lib/web/magnifier",
+                        "lib/web/magnifier"
+                    ],
+                    [
+                        "lib/web/matchMedia.js",
+                        "lib/web/matchMedia.js"
+                    ],
+                    [
+                        "lib/web/moment-timezone-with-data.js",
+                        "lib/web/moment-timezone-with-data.js"
+                    ],
+                    [
+                        "lib/web/moment.js",
+                        "lib/web/moment.js"
+                    ],
+                    [
+                        "lib/web/prototype",
+                        "lib/web/prototype"
+                    ],
+                    [
+                        "lib/web/requirejs",
+                        "lib/web/requirejs"
+                    ],
+                    [
+                        "lib/web/scriptaculous",
+                        "lib/web/scriptaculous"
+                    ],
+                    [
+                        "lib/web/spacer.gif",
+                        "lib/web/spacer.gif"
+                    ],
+                    [
+                        "lib/web/tiny_mce_5",
+                        "lib/web/tiny_mce_5"
+                    ],
+                    [
+                        "lib/web/tiny_mce_6",
+                        "lib/web/tiny_mce_6"
+                    ],
+                    [
+                        "lib/web/underscore.js",
+                        "lib/web/underscore.js"
+                    ],
+                    [
+                        "lib/web/varien",
+                        "lib/web/varien"
+                    ],
+                    [
+                        "lib/web/vimeo",
+                        "lib/web/vimeo"
+                    ],
+                    [
+                        "nginx.conf.sample",
+                        "nginx.conf.sample"
+                    ],
+                    [
+                        "package.json.sample",
+                        "package.json.sample"
+                    ],
+                    [
+                        "phpserver",
+                        "phpserver"
+                    ],
+                    [
+                        "pub/.htaccess",
+                        "pub/.htaccess"
+                    ],
+                    [
+                        "pub/.user.ini",
+                        "pub/.user.ini"
+                    ],
+                    [
+                        "pub/cron.php",
+                        "pub/cron.php"
+                    ],
+                    [
+                        "pub/errors",
+                        "pub/errors"
+                    ],
+                    [
+                        "pub/get.php",
+                        "pub/get.php"
+                    ],
+                    [
+                        "pub/health_check.php",
+                        "pub/health_check.php"
+                    ],
+                    [
+                        "pub/index.php",
+                        "pub/index.php"
+                    ],
+                    [
+                        "pub/media/.htaccess",
+                        "pub/media/.htaccess"
+                    ],
+                    [
+                        "pub/media/custom_options",
+                        "pub/media/custom_options"
+                    ],
+                    [
+                        "pub/media/customer/.htaccess",
+                        "pub/media/customer/.htaccess"
+                    ],
+                    [
+                        "pub/media/customer_address",
+                        "pub/media/customer_address"
+                    ],
+                    [
+                        "pub/media/downloadable/.htaccess",
+                        "pub/media/downloadable/.htaccess"
+                    ],
+                    [
+                        "pub/media/import",
+                        "pub/media/import"
+                    ],
+                    [
+                        "pub/media/sitemap",
+                        "pub/media/sitemap"
+                    ],
+                    [
+                        "pub/media/theme_customization/.htaccess",
+                        "pub/media/theme_customization/.htaccess"
+                    ],
+                    [
+                        "pub/opt",
+                        "pub/opt"
+                    ],
+                    [
+                        "pub/static/.htaccess",
+                        "pub/static/.htaccess"
+                    ],
+                    [
+                        "pub/static.php",
+                        "pub/static.php"
+                    ],
+                    [
+                        "setup",
+                        "setup"
+                    ],
+                    [
+                        "var/.htaccess",
+                        "var/.htaccess"
+                    ],
+                    [
+                        "vendor/.htaccess",
+                        "vendor/.htaccess"
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "magento/module-catalog",
+            "version": "104.0.5-p14",
+            "require": {
+                "magento/framework": "103.0.*",
+                "magento/module-asynchronous-operations": "100.4.*",
+                "magento/module-authorization": "100.4.*",
+                "magento/module-backend": "102.0.*",
+                "magento/module-catalog-inventory": "100.4.*",
+                "magento/module-catalog-rule": "101.2.*",
+                "magento/module-catalog-url-rewrite": "100.4.*",
+                "magento/module-checkout": "100.4.*",
+                "magento/module-cms": "104.0.*",
+                "magento/module-config": "101.2.*",
+                "magento/module-customer": "103.0.*",
+                "magento/module-directory": "100.4.*",
+                "magento/module-eav": "102.1.*",
+                "magento/module-indexer": "100.4.*",
+                "magento/module-media-storage": "100.4.*",
+                "magento/module-msrp": "100.4.*",
+                "magento/module-page-cache": "100.4.*",
+                "magento/module-product-alert": "100.4.*",
+                "magento/module-quote": "101.2.*",
+                "magento/module-store": "101.1.*",
+                "magento/module-tax": "100.4.*",
+                "magento/module-theme": "101.1.*",
+                "magento/module-ui": "101.2.*",
+                "magento/module-url-rewrite": "102.0.*",
+                "magento/module-widget": "101.2.*",
+                "magento/module-wishlist": "101.2.*",
+                "php": "~7.4.0||~8.1.0"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "magento/module-checkout",
+            "version": "100.4.5-p13",
+            "require": {
+                "magento/framework": "103.0.*",
+                "magento/module-authorization": "100.4.*",
+                "magento/module-captcha": "100.4.*",
+                "magento/module-catalog": "104.0.*",
+                "magento/module-catalog-inventory": "100.4.*",
+                "magento/module-config": "101.2.*",
+                "magento/module-csp": "100.4.*",
+                "magento/module-customer": "103.0.*",
+                "magento/module-directory": "100.4.*",
+                "magento/module-eav": "102.1.*",
+                "magento/module-msrp": "100.4.*",
+                "magento/module-page-cache": "100.4.*",
+                "magento/module-payment": "100.4.*",
+                "magento/module-quote": "101.2.*",
+                "magento/module-sales": "103.0.*",
+                "magento/module-sales-rule": "101.2.*",
+                "magento/module-security": "100.4.*",
+                "magento/module-shipping": "100.4.*",
+                "magento/module-store": "101.1.*",
+                "magento/module-tax": "100.4.*",
+                "magento/module-theme": "101.1.*",
+                "magento/module-ui": "101.2.*",
+                "php": "~7.4.0||~8.1.0"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "magento/module-quote",
+            "version": "101.2.5-p14",
+            "require": {
+                "magento/framework": "103.0.*",
+                "magento/module-authorization": "100.4.*",
+                "magento/module-backend": "102.0.*",
+                "magento/module-catalog": "104.0.*",
+                "magento/module-catalog-inventory": "100.4.*",
+                "magento/module-checkout": "100.4.*",
+                "magento/module-customer": "103.0.*",
+                "magento/module-directory": "100.4.*",
+                "magento/module-eav": "102.1.*",
+                "magento/module-payment": "100.4.*",
+                "magento/module-sales": "103.0.*",
+                "magento/module-sales-sequence": "100.4.*",
+                "magento/module-shipping": "100.4.*",
+                "magento/module-store": "101.1.*",
+                "magento/module-tax": "100.4.*",
+                "php": "~7.4.0||~8.1.0"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "magento/module-store",
+            "version": "101.1.5-p14",
+            "require": {
+                "magento/framework": "103.0.*",
+                "magento/module-authorization": "100.4.*",
+                "magento/module-backend": "102.0.*",
+                "magento/module-catalog": "104.0.*",
+                "magento/module-config": "101.2.*",
+                "magento/module-customer": "103.0.*",
+                "magento/module-directory": "100.4.*",
+                "magento/module-media-storage": "100.4.*",
+                "magento/module-ui": "101.2.*",
+                "php": "~7.4.0||~8.1.0"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "magento/product-community-edition",
+            "version": "2.4.5-p14",
+            "require": {
+                "behat/gherkin": "<=4.12.0",
+                "colinmollenhour/cache-backend-file": "~1.4.1",
+                "colinmollenhour/cache-backend-redis": "1.14.2",
+                "colinmollenhour/credis": "1.13.0",
+                "colinmollenhour/php-redis-session-abstract": "~1.4.5",
+                "composer/composer": "~1.9.0 || ~2.2.0",
+                "elasticsearch/elasticsearch": "~7.17.0",
+                "ext-bcmath": "*",
+                "ext-ctype": "*",
+                "ext-curl": "*",
+                "ext-dom": "*",
+                "ext-gd": "*",
+                "ext-hash": "*",
+                "ext-iconv": "*",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "ext-openssl": "*",
+                "ext-pdo_mysql": "*",
+                "ext-simplexml": "*",
+                "ext-soap": "*",
+                "ext-sodium": "*",
+                "ext-xsl": "*",
+                "ext-zip": "*",
+                "ezyang/htmlpurifier": "^4.14",
+                "guzzlehttp/guzzle": "^7.4.2",
+                "laminas/laminas-captcha": "^2.12",
+                "laminas/laminas-code": "~4.5.0",
+                "laminas/laminas-db": "^2.15.0",
+                "laminas/laminas-di": "^3.7.0",
+                "laminas/laminas-escaper": "~2.10.0",
+                "laminas/laminas-eventmanager": "^3.5.0",
+                "laminas/laminas-feed": "^2.17.0",
+                "laminas/laminas-http": "^2.15.0",
+                "laminas/laminas-mail": "^2.16.0",
+                "laminas/laminas-mime": "^2.9.1",
+                "laminas/laminas-modulemanager": "^2.11.0",
+                "laminas/laminas-mvc": "^3.3.3",
+                "laminas/laminas-servicemanager": "^3.11.0",
+                "laminas/laminas-soap": "^2.10.0",
+                "laminas/laminas-stdlib": "^3.7.1",
+                "laminas/laminas-uri": "^2.9.1",
+                "laminas/laminas-validator": "^2.17.0",
+                "league/flysystem": "~2.4.5",
+                "league/flysystem-aws-s3-v3": "^2.4.3",
+                "lib-libxml": "*",
+                "magento/adobe-stock-integration": "2.1.4-p14",
+                "magento/composer": "~1.9.0",
+                "magento/composer-dependency-version-audit-plugin": "~0.1",
+                "magento/framework": "103.0.5-p14",
+                "magento/framework-amqp": "100.4.3",
+                "magento/framework-bulk": "101.0.1",
+                "magento/framework-message-queue": "100.4.5",
+                "magento/google-shopping-ads": "4.0.1",
+                "magento/inventory-metapackage": "1.2.5-p14",
+                "magento/language-de_de": "100.4.0",
+                "magento/language-en_us": "100.4.0",
+                "magento/language-es_es": "100.4.0",
+                "magento/language-fr_fr": "100.4.0",
+                "magento/language-nl_nl": "100.4.0",
+                "magento/language-pt_br": "100.4.0",
+                "magento/language-zh_hans_cn": "100.4.0",
+                "magento/magento-composer-installer": ">=0.3.0",
+                "magento/magento2-base": "2.4.5-p14",
+                "magento/module-admin-adobe-ims": "100.4.0-p2",
+                "magento/module-admin-analytics": "100.4.4-p8",
+                "magento/module-admin-notification": "100.4.4-p10",
+                "magento/module-adobe-ims": "2.1.4-p2",
+                "magento/module-adobe-ims-api": "2.1.2-p2",
+                "magento/module-advanced-pricing-import-export": "100.4.5",
+                "magento/module-advanced-search": "100.4.3-p12",
+                "magento/module-amqp": "100.4.2",
+                "magento/module-analytics": "100.4.5-p3",
+                "magento/module-asynchronous-operations": "100.4.5",
+                "magento/module-authorization": "100.4.5",
+                "magento/module-aws-s3": "100.4.3-p11",
+                "magento/module-backend": "102.0.5-p11",
+                "magento/module-backup": "100.4.5",
+                "magento/module-bundle": "101.0.5-p14",
+                "magento/module-bundle-graph-ql": "100.4.5",
+                "magento/module-bundle-import-export": "100.4.4",
+                "magento/module-cache-invalidate": "100.4.3",
+                "magento/module-captcha": "100.4.5-p3",
+                "magento/module-cardinal-commerce": "100.4.3",
+                "magento/module-catalog": "104.0.5-p14",
+                "magento/module-catalog-analytics": "100.4.2",
+                "magento/module-catalog-cms-graph-ql": "100.4.1",
+                "magento/module-catalog-customer-graph-ql": "100.4.4",
+                "magento/module-catalog-graph-ql": "100.4.5",
+                "magento/module-catalog-import-export": "101.1.5-p3",
+                "magento/module-catalog-inventory": "100.4.5",
+                "magento/module-catalog-inventory-graph-ql": "100.4.2",
+                "magento/module-catalog-rule": "101.2.5-p5",
+                "magento/module-catalog-rule-configurable": "100.4.4",
+                "magento/module-catalog-rule-graph-ql": "100.4.2",
+                "magento/module-catalog-search": "102.0.5-p12",
+                "magento/module-catalog-url-rewrite": "100.4.5",
+                "magento/module-catalog-url-rewrite-graph-ql": "100.4.3-p14",
+                "magento/module-catalog-widget": "100.4.5-p1",
+                "magento/module-checkout": "100.4.5-p13",
+                "magento/module-checkout-agreements": "100.4.4-p5",
+                "magento/module-checkout-agreements-graph-ql": "100.4.1",
+                "magento/module-cms": "104.0.5-p13",
+                "magento/module-cms-graph-ql": "100.4.2",
+                "magento/module-cms-url-rewrite": "100.4.4",
+                "magento/module-cms-url-rewrite-graph-ql": "100.4.3",
+                "magento/module-compare-list-graph-ql": "100.4.1",
+                "magento/module-config": "101.2.5-p12",
+                "magento/module-configurable-import-export": "100.4.3",
+                "magento/module-configurable-product": "100.4.5-p14",
+                "magento/module-configurable-product-graph-ql": "100.4.5",
+                "magento/module-configurable-product-sales": "100.4.2",
+                "magento/module-contact": "100.4.4",
+                "magento/module-cookie": "100.4.5-p12",
+                "magento/module-cron": "100.4.5-p11",
+                "magento/module-csp": "100.4.4-p12",
+                "magento/module-currency-symbol": "100.4.3-p14",
+                "magento/module-customer": "103.0.5-p14",
+                "magento/module-customer-analytics": "100.4.2",
+                "magento/module-customer-downloadable-graph-ql": "100.4.1",
+                "magento/module-customer-graph-ql": "100.4.5",
+                "magento/module-customer-import-export": "100.4.5",
+                "magento/module-deploy": "100.4.5-p11",
+                "magento/module-developer": "100.4.5-p11",
+                "magento/module-dhl": "100.4.4",
+                "magento/module-directory": "100.4.5-p11",
+                "magento/module-directory-graph-ql": "100.4.3",
+                "magento/module-downloadable": "100.4.5-p14",
+                "magento/module-downloadable-graph-ql": "100.4.5",
+                "magento/module-downloadable-import-export": "100.4.4",
+                "magento/module-eav": "102.1.5",
+                "magento/module-eav-graph-ql": "100.4.2",
+                "magento/module-elasticsearch": "101.0.5-p12",
+                "magento/module-elasticsearch-6": "100.4.5-p12",
+                "magento/module-elasticsearch-7": "100.4.5-p12",
+                "magento/module-email": "101.1.5-p13",
+                "magento/module-encryption-key": "100.4.3-p11",
+                "magento/module-fedex": "100.4.3-p3",
+                "magento/module-gift-message": "100.4.4",
+                "magento/module-gift-message-graph-ql": "100.4.3",
+                "magento/module-google-adwords": "100.4.2",
+                "magento/module-google-analytics": "100.4.1",
+                "magento/module-google-gtag": "100.4.0",
+                "magento/module-google-optimizer": "100.4.4",
+                "magento/module-graph-ql": "100.4.5-p14",
+                "magento/module-graph-ql-cache": "100.4.2",
+                "magento/module-grouped-catalog-inventory": "100.4.2",
+                "magento/module-grouped-import-export": "100.4.3",
+                "magento/module-grouped-product": "100.4.5",
+                "magento/module-grouped-product-graph-ql": "100.4.5",
+                "magento/module-import-export": "101.0.5-p11",
+                "magento/module-indexer": "100.4.5-p11",
+                "magento/module-instant-purchase": "100.4.4-p10",
+                "magento/module-integration": "100.4.5-p9",
+                "magento/module-jwt-framework-adapter": "100.4.1",
+                "magento/module-jwt-user-token": "100.4.0-p9",
+                "magento/module-layered-navigation": "100.4.5",
+                "magento/module-login-as-customer": "100.4.5",
+                "magento/module-login-as-customer-admin-ui": "100.4.5",
+                "magento/module-login-as-customer-api": "100.4.4",
+                "magento/module-login-as-customer-assistance": "100.4.4",
+                "magento/module-login-as-customer-frontend-ui": "100.4.4",
+                "magento/module-login-as-customer-graph-ql": "100.4.2",
+                "magento/module-login-as-customer-log": "100.4.3",
+                "magento/module-login-as-customer-page-cache": "100.4.4",
+                "magento/module-login-as-customer-quote": "100.4.3",
+                "magento/module-login-as-customer-sales": "100.4.4",
+                "magento/module-marketplace": "100.4.3-p4",
+                "magento/module-media-content": "100.4.3",
+                "magento/module-media-content-api": "100.4.4",
+                "magento/module-media-content-catalog": "100.4.3",
+                "magento/module-media-content-cms": "100.4.3",
+                "magento/module-media-content-synchronization": "100.4.4",
+                "magento/module-media-content-synchronization-api": "100.4.3",
+                "magento/module-media-content-synchronization-catalog": "100.4.2",
+                "magento/module-media-content-synchronization-cms": "100.4.2",
+                "magento/module-media-gallery": "100.4.4",
+                "magento/module-media-gallery-api": "101.0.4",
+                "magento/module-media-gallery-catalog": "100.4.2",
+                "magento/module-media-gallery-catalog-integration": "100.4.2",
+                "magento/module-media-gallery-catalog-ui": "100.4.2",
+                "magento/module-media-gallery-cms-ui": "100.4.2",
+                "magento/module-media-gallery-integration": "100.4.4",
+                "magento/module-media-gallery-metadata": "100.4.3",
+                "magento/module-media-gallery-metadata-api": "100.4.2",
+                "magento/module-media-gallery-renditions": "100.4.3",
+                "magento/module-media-gallery-renditions-api": "100.4.2",
+                "magento/module-media-gallery-synchronization": "100.4.4",
+                "magento/module-media-gallery-synchronization-api": "100.4.3",
+                "magento/module-media-gallery-synchronization-metadata": "100.4.1",
+                "magento/module-media-gallery-ui": "100.4.4-p3",
+                "magento/module-media-gallery-ui-api": "100.4.3",
+                "magento/module-media-storage": "100.4.4",
+                "magento/module-message-queue": "100.4.5",
+                "magento/module-msrp": "100.4.4",
+                "magento/module-msrp-configurable-product": "100.4.2",
+                "magento/module-msrp-grouped-product": "100.4.2",
+                "magento/module-multishipping": "100.4.5",
+                "magento/module-mysql-mq": "100.4.3",
+                "magento/module-new-relic-reporting": "100.4.3",
+                "magento/module-newsletter": "100.4.5-p14",
+                "magento/module-newsletter-graph-ql": "100.4.2",
+                "magento/module-offline-payments": "100.4.3",
+                "magento/module-offline-shipping": "100.4.4",
+                "magento/module-open-search": "100.4.0-p12",
+                "magento/module-page-cache": "100.4.5-p6",
+                "magento/module-payment": "100.4.5",
+                "magento/module-payment-graph-ql": "100.4.0",
+                "magento/module-paypal": "101.0.5-p8",
+                "magento/module-paypal-captcha": "100.4.2-p6",
+                "magento/module-paypal-graph-ql": "100.4.3",
+                "magento/module-persistent": "100.4.5-p5",
+                "magento/module-product-alert": "100.4.4",
+                "magento/module-product-video": "100.4.5",
+                "magento/module-quote": "101.2.5-p14",
+                "magento/module-quote-analytics": "100.4.4",
+                "magento/module-quote-bundle-options": "100.4.1",
+                "magento/module-quote-configurable-options": "100.4.1",
+                "magento/module-quote-downloadable-links": "100.4.1",
+                "magento/module-quote-graph-ql": "100.4.5-p3",
+                "magento/module-related-product-graph-ql": "100.4.2",
+                "magento/module-release-notification": "100.4.3",
+                "magento/module-remote-storage": "100.4.3",
+                "magento/module-reports": "100.4.5-p10",
+                "magento/module-require-js": "100.4.1",
+                "magento/module-review": "100.4.5-p12",
+                "magento/module-review-analytics": "100.4.2",
+                "magento/module-review-graph-ql": "100.4.1",
+                "magento/module-robots": "101.1.1",
+                "magento/module-rss": "100.4.3",
+                "magento/module-rule": "100.4.4",
+                "magento/module-sales": "103.0.5-p12",
+                "magento/module-sales-analytics": "100.4.2",
+                "magento/module-sales-graph-ql": "100.4.5",
+                "magento/module-sales-inventory": "100.4.2",
+                "magento/module-sales-rule": "101.2.5-p11",
+                "magento/module-sales-sequence": "100.4.2",
+                "magento/module-sample-data": "100.4.3-p11",
+                "magento/module-search": "101.1.5-p12",
+                "magento/module-security": "100.4.5",
+                "magento/module-send-friend": "100.4.3",
+                "magento/module-send-friend-graph-ql": "100.4.1",
+                "magento/module-shipping": "100.4.5-p12",
+                "magento/module-sitemap": "100.4.4",
+                "magento/module-store": "101.1.5-p14",
+                "magento/module-store-graph-ql": "100.4.3-p14",
+                "magento/module-swagger": "100.4.4",
+                "magento/module-swagger-webapi": "100.4.1",
+                "magento/module-swagger-webapi-async": "100.4.1",
+                "magento/module-swatches": "100.4.5-p3",
+                "magento/module-swatches-graph-ql": "100.4.3",
+                "magento/module-swatches-layered-navigation": "100.4.1",
+                "magento/module-tax": "100.4.5-p11",
+                "magento/module-tax-graph-ql": "100.4.1",
+                "magento/module-tax-import-export": "100.4.4-p9",
+                "magento/module-theme": "101.1.5",
+                "magento/module-theme-graph-ql": "100.4.2",
+                "magento/module-translation": "100.4.5-p11",
+                "magento/module-ui": "101.2.5-p11",
+                "magento/module-ups": "100.4.5",
+                "magento/module-url-rewrite": "102.0.4-p4",
+                "magento/module-url-rewrite-graph-ql": "100.4.4",
+                "magento/module-user": "101.2.5-p14",
+                "magento/module-usps": "100.4.4-p10",
+                "magento/module-variable": "100.4.3",
+                "magento/module-vault": "101.2.5",
+                "magento/module-vault-graph-ql": "100.4.1",
+                "magento/module-version": "100.4.2",
+                "magento/module-webapi": "100.4.4-p10",
+                "magento/module-webapi-async": "100.4.3-p13",
+                "magento/module-webapi-security": "100.4.2",
+                "magento/module-weee": "100.4.5-p14",
+                "magento/module-weee-graph-ql": "100.4.2",
+                "magento/module-widget": "101.2.5",
+                "magento/module-wishlist": "101.2.5-p5",
+                "magento/module-wishlist-analytics": "100.4.3",
+                "magento/module-wishlist-graph-ql": "100.4.5",
+                "magento/page-builder": "1.7.2-p14",
+                "magento/security-package": "1.1.4-p14",
+                "magento/theme-adminhtml-backend": "100.4.5-p12",
+                "magento/theme-frontend-blank": "100.4.5-p14",
+                "magento/theme-frontend-luma": "100.4.5-p14",
+                "magento/zendframework1": "~1.15.0",
+                "monolog/monolog": "^2.7",
+                "opensearch-project/opensearch-php": "^1.0 || ^2.0",
+                "paypal/module-braintree": "4.4.0-p12",
+                "pelago/emogrifier": "^6.0.0",
+                "php": "~7.4.0||~8.1.0",
+                "php-amqplib/php-amqplib": "~3.2.0",
+                "phpseclib/mcrypt_compat": "~2.0.2",
+                "phpseclib/phpseclib": "~3.0.13",
+                "ramsey/uuid": "~4.2.0",
+                "symfony/console": "~5.4.0",
+                "symfony/process": "~5.4.0",
+                "tedivm/jshrink": "~1.4.0",
+                "temando/module-shipping": "2.0.0",
+                "tubalmartin/cssmin": "4.1.1",
+                "web-token/jwt-framework": "^v2.2.7",
+                "webonyx/graphql-php": "~14.11.6",
+                "wikimedia/less.php": "^3.0.0"
+            },
+            "type": "metapackage"
+        },
+        {
+            "name": "mageplaza/module-core",
+            "version": "1.6.2",
+            "type": "magento2-module"
+        },
+        {
+            "name": "monolog/monolog",
+            "version": "2.11.1",
+            "require": {
+                "php": ">=7.2",
+                "psr/log": "^1.0.1 || ^2.0 || ^3.0"
+            },
+            "provide": {
+                "psr/log-implementation": "1.0.0 || 2.0.0 || 3.0.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "2.x-dev"
+                }
+            }
+        },
+        {
+            "name": "smile/elasticsuite",
+            "version": "2.10.37",
+            "require": {
+                "elasticsearch/elasticsearch": "~6.7|~7.2",
+                "magento/framework": ">=103.0.0 <103.0.6",
+                "magento/magento-composer-installer": "*",
+                "magento/module-backend": ">=102.0.0",
+                "magento/module-catalog": ">=104.0.0",
+                "magento/module-catalog-graph-ql": ">=100.4.0",
+                "magento/module-catalog-search": ">=102.0.0",
+                "magento/module-store": ">=101.1.0"
+            },
+            "replace": {
+                "smile/module-elasticsuite-core": "self.version",
+                "smile/module-elasticsuite-admin-notification": "self.version",
+                "smile/module-elasticsuite-analytics": "self.version",
+                "smile/module-elasticsuite-catalog": "self.version",
+                "smile/module-elasticsuite-catalog-graph-ql": "self.version",
+                "smile/module-elasticsuite-catalog-optimizer": "self.version",
+                "smile/module-elasticsuite-catalog-rule": "self.version",
+                "smile/module-elasticsuite-indices": "self.version",
+                "smile/module-elasticsuite-swatches": "self.version",
+                "smile/module-elasticsuite-thesaurus": "self.version",
+                "smile/module-elasticsuite-tracker": "self.version",
+                "smile/module-elasticsuite-virtual-category": "self.version"
+            },
+            "type": "magento2-component",
+            "extra": {
+                "map": [
+                    [
+                        "src/lib/web/fonts/elasticsuite",
+                        "lib/web/fonts/elasticsuite"
+                    ]
+                ],
+                "branch-alias": {
+                    "dev-master": "2.11.x-dev"
+                }
+            }
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": [],
+    "prefer-stable": true,
+    "prefer-lowest": false,
+    "platform": [],
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
+}

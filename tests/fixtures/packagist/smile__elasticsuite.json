@@ -1,0 +1,3955 @@
+{
+    "packages": {
+        "smile/elasticsuite": [
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.3-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.2.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.2.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.1.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.1-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.12.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.22",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.22-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.21.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.21.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.21",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.20",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.20-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.19",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.19-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.18.1-p1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.18.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <3.0.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.18",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.17.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.17",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.16.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.16",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.15.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.15",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.14",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0 <2.4.0 || >=2.4.3 <2.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.13",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.4.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.12.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.4.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.12",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.4.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.11",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.4.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.10.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.4.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.9.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.9.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.8.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.8.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.8.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.7.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.6.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.5.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.0.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.5.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.0.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.5.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.0.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "opensearch-project/opensearch-php": "^1.0 || ^2.0, <2.0.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.4.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.4.3-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.4.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.4.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.3.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.3.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.3.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.1.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.11.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.6",
+                    "magento/module-store": ">=101.1.6",
+                    "magento/module-backend": ">=102.0.6",
+                    "magento/module-catalog": ">=104.0.6",
+                    "magento/module-catalog-search": ">=102.0.6",
+                    "magento/module-catalog-graph-ql": ">=100.4.6",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~7.17.0 || ~8.5.0"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.37",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.37-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.36.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.36.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.36",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.35",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.35-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.34",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.34-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.33.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.33",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.32.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.32",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.31.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.31",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.30.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.30",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.29",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.28",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.27",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.26.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.26",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0 <103.0.6",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.25",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.24",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.23.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.23.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.23",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.22.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.22.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.22.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.22",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.21",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.20.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.20",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.19.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.19.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.19.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.19",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.18.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.18.3-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.18.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.18.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.18",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.17.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.17.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.17.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.17",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.16",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.15.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.15",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.14",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.13.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.13.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.13.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.13",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.12.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.12",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.11",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.9.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.8.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.4-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.10.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=103.0.0",
+                    "magento/module-store": ">=101.1.0",
+                    "magento/module-backend": ">=102.0.0",
+                    "magento/module-catalog": ">=104.0.0",
+                    "magento/module-catalog-search": ">=102.0.0",
+                    "magento/module-catalog-graph-ql": ">=100.4.0",
+                    "magento/module-inventory-sales-api": ">=1.1.0",
+                    "magento/module-inventory-sales": ">=1.1.0",
+                    "magento/module-inventory-indexer": ">=2.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.13",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.12",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.11",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.10.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.9.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.5-rc1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.9.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.5",
+                    "magento/module-store": ">=101.0.5",
+                    "magento/module-backend": ">=101.0.5",
+                    "magento/module-catalog": ">=103.0.5",
+                    "magento/module-catalog-search": ">=101.0.5",
+                    "magento/module-catalog-graph-ql": ">=100.3.5",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~6.7|~7.2"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.19",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.18",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.17",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.16.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.16",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.15.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.15",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.14",
+                "type": "magento2-component",
+                "require": {
+                    "magento/magento-composer-installer": "*",
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.13",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.12",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.11",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.8.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/module-inventory-sales-api": ">=1.0.3",
+                    "magento/module-inventory-sales": ">=1.0.3",
+                    "magento/module-inventory-indexer": ">=1.0.3",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.7.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=102.0.0",
+                    "magento/module-store": ">=101.0.0",
+                    "magento/module-backend": ">=101.0.0",
+                    "magento/module-catalog": ">=103.0.0",
+                    "magento/module-catalog-search": ">=101.0.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1|~6.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.6.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.15",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.14",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.13",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.12",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.11",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.5.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "~2.3.2|~5.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.4.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=101.0.0",
+                    "magento/module-store": ">=100.2.0",
+                    "magento/module-backend": ">=100.2.0",
+                    "magento/module-catalog": ">=102.0.0",
+                    "magento/module-catalog-search": ">=100.2.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.11",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.10",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.9",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.8",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.3.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.2.3"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.7",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.6",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.5",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": ">=100.1.0",
+                    "magento/module-store": ">=100.1.0",
+                    "magento/module-backend": ">=100.1.0",
+                    "magento/module-catalog": ">=100.1.0",
+                    "magento/module-catalog-search": ">=100.1.0",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.0-alpha2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "^2.1"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.2.0-alpha1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.1.4",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.1.3",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.1.2",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.1.1",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.1.0",
+                "type": "magento2-component",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            },
+            {
+                "name": "smile/elasticsuite",
+                "version": "2.0.0",
+                "type": "magento2-module",
+                "require": {
+                    "magento/framework": "*",
+                    "magento/module-store": "*",
+                    "magento/module-backend": "*",
+                    "magento/module-catalog": "*",
+                    "magento/module-catalog-search": "*",
+                    "magento/magento-composer-installer": "*",
+                    "elasticsearch/elasticsearch": "2.1.*"
+                }
+            }
+        ]
+    }
+}

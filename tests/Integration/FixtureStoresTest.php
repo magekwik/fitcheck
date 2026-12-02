@@ -76,6 +76,9 @@ final class FixtureStoresTest extends TestCase
         if (isset($expected['magento_version'])) {
             self::assertSame($expected['magento_version'], $report['magento']['version'], $context);
         }
+        if (isset($expected['readiness'])) {
+            self::assertSame($expected['readiness'], $report['readiness']['modules'], $context);
+        }
         if (isset($expected['edition'])) {
             self::assertSame($expected['edition'], $report['magento']['edition'], $context);
         }
@@ -127,9 +130,10 @@ final class FixtureStoresTest extends TestCase
         if ($expected['mode'] === 'check') {
             $args = array_merge($args, ['check', '--working-dir=' . $dir . '/head', '--base-dir=' . $dir . '/base']);
         } else {
-            $args = array_merge($args, ['scan', '--working-dir=' . $dir]);
+            $args = array_merge($args, [$expected['mode'], '--working-dir=' . $dir]);
         }
-        $args = array_merge($args, ['--reporter=json', '--offline', '--no-ansi'], $expected['args'] ?? []);
+        $extra = array_map(static fn(string $a): string => str_replace('{packagist}', __DIR__ . '/../fixtures/packagist', $a), $expected['args'] ?? []);
+        $args = array_merge($args, ['--reporter=json', '--offline', '--no-ansi'], $extra);
 
         $env = ['FITCHECK_TODAY' => '2026-12-02', 'NO_COLOR' => '1', 'XDG_CACHE_HOME' => sys_get_temp_dir() . '/fitcheck-no-cache-' . getmypid()];
         foreach (['PATH', 'HOME', 'SystemRoot'] as $keep) {

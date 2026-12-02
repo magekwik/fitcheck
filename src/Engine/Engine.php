@@ -76,13 +76,37 @@ final class Engine
         return $this->finish(Context::MODE_CHECK, array_merge($marked, $data), $headState, $baseState, $lockDiff, $stackDiff);
     }
 
+    /**
+     * Readiness judges the stack (MK001), third-party modules (MK005) and support status (MK006)
+     * against a target version. Checks about the current lock's integrity do not apply.
+     */
     public function readiness(FileSource $head, string $target, ReadinessSources $sources): Report
     {
         $state = $this->states->build($head);
         $context = $this->context(Context::MODE_READINESS, $state, targetVersion: $target, readiness: $sources);
-        $findings = array_merge($this->runChecks($context), $this->dataFindings($state, null, $target));
+        $checks = array_values(array_filter(
+            $this->checks ?? CheckRegistry::all(),
+            static fn(CheckInterface $c): bool => in_array($c->id(), ['MK001', 'MK005', 'MK006'], true),
+        ));
+        $findings = [];
+        foreach ($checks as $check) {
+            array_push($findings, ...$check->run($context));
+        }
+        $findings = array_merge($findings, $this->dataFindings($state, null, $target));
 
-        return $this->finish(Context::MODE_READINESS, $findings, $state, null, null, null, $target);
+        $counts = ['ready' => 0, 'ready-after-update' => 0, 'blocked' => 0, 'unknown' => 0];
+        foreach ($sources->results as $result) {
+            $status = $result['status'] ?? 'unknown';
+            $counts[$status] = ($counts[$status] ?? 0) + 1;
+        }
+        $readiness = [
+            'target' => $target,
+            'target_requirements' => $sources->targetSource,
+            'modules' => $counts,
+            'packages' => $sources->results,
+        ];
+
+        return $this->finish(Context::MODE_READINESS, $findings, $state, null, null, null, $target, $readiness);
     }
 
     private function context(string $mode, RepoState $state, ?RepoState $base = null, ?LockDiff $lockDiff = null, ?StackDiff $stackDiff = null, ?string $targetVersion = null, ?ReadinessSources $readiness = null): Context
@@ -158,8 +182,9 @@ final class Engine
 
     /**
      * @param list<Finding> $findings
+     * @param array<string, mixed> $readiness
      */
-    private function finish(string $mode, array $findings, RepoState $state, ?RepoState $base, ?LockDiff $lockDiff, ?StackDiff $stackDiff, ?string $target = null): Report
+    private function finish(string $mode, array $findings, RepoState $state, ?RepoState $base, ?LockDiff $lockDiff, ?StackDiff $stackDiff, ?string $target = null, array $readiness = []): Report
     {
         [$findings, $ignored] = $this->applyConfig($findings);
         usort($findings, static function (Finding $a, Finding $b): int {
@@ -185,6 +210,7 @@ final class Engine
             gmdate('Y-m-d\TH:i:s\Z'),
             $this->strict,
             $target,
+            $readiness,
         );
     }
 

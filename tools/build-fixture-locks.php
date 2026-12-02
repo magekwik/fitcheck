@@ -195,6 +195,11 @@ function build(array $spec, string $cacheDir, array &$metaCache): array
         $packages[$name] = lockEntry($release);
         $rootRequire[$name] = $spec['root_constraints'][$name] ?? $v;
     }
+    foreach ($spec['private'] ?? [] as $entry) {
+        // A module from a private Composer repository: no public metadata exists, so the entry is written by hand.
+        $packages[$entry['name']] = $entry;
+        $rootRequire[$entry['name']] = $entry['version'];
+    }
     foreach ($spec['lock_versions'] ?? [] as $name => $v) {
         // Move a package already in the lock to another real release (as a bot or a person would).
         $release = releases($name, $cacheDir, $metaCache)[$v] ?? null;
@@ -275,6 +280,22 @@ $fixtures = [
     'unpinned-images' => $os247,
     'ignored-finding' => $os247,
     'expired-ignore' => $os247,
+    'os-2.4.5-readiness-2.4.9' => [
+        'version' => '2.4.5-p14',
+        'php' => '8.1.0',
+        'packages' => [
+            'smile/elasticsuite' => '2.10.37',
+            'fooman/emailattachments-implementation-m2' => '107.5.2',
+            'mageplaza/module-core' => '1.6.2',
+        ],
+        'root_constraints' => ['smile/elasticsuite' => '^2.10', 'fooman/emailattachments-implementation-m2' => '^107.5', 'mageplaza/module-core' => '^1.6'],
+        'private' => [[
+            'name' => 'acme/module-erp-sync',
+            'version' => '3.2.0',
+            'require' => ['magento/framework' => '>=103.0.5 <103.0.7', 'php' => '~7.4.0||~8.1.0'],
+            'type' => 'magento2-module',
+        ]],
+    ],
 ];
 
 foreach ($fixtures as $name => $spec) {
