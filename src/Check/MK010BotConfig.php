@@ -25,6 +25,12 @@ final class MK010BotConfig implements CheckInterface
         '.renovaterc', '.renovaterc.json', '.renovaterc.jsonc', '.renovaterc.json5',
     ];
 
+    /** The Magekwik Renovate preset (presets/renovate/magento.json in this repository). */
+    public const RENOVATE_PRESET = 'github>magekwik/fitcheck//presets/renovate/magento';
+
+    /** The Dependabot snippet (presets/dependabot/magento.yml in this repository). */
+    public const DEPENDABOT_SNIPPET = 'https://github.com/magekwik/fitcheck/blob/main/presets/dependabot/magento.yml';
+
     private const DB_IMAGES = ['mariadb', 'mysql', 'percona', 'opensearch', 'elasticsearch'];
 
     public function id(): string
@@ -95,7 +101,7 @@ final class MK010BotConfig implements CheckInterface
                 sprintf('%s updates Composer packages with no ignore rule for %s. Dependabot will bump single Magento modules, which breaks the metapackage (MK004.partial) and skips Adobe\'s release notes.', $path, $vendorText),
                 ['type' => 'bot', 'name' => 'dependabot', 'found' => 'composer'],
                 Finding::location($path),
-                'Upgrade Magento as a whole, on purpose. Add this under the composer entry in ' . $path . ":\n    ignore:\n" . $snippet,
+                'Upgrade Magento as a whole, on purpose. Add this under the composer entry in ' . $path . ":\n    ignore:\n" . $snippet . "\nThe full Magento snippet for Dependabot: " . self::DEPENDABOT_SNIPPET,
             );
         }
         if ($dockerUncovered) {
@@ -107,7 +113,7 @@ final class MK010BotConfig implements CheckInterface
                 sprintf('%s updates Docker images with no rule for MariaDB, MySQL, OpenSearch or Elasticsearch. It will propose versions Magento does not support (MK001 will catch them, after the PR is open).', $path),
                 ['type' => 'bot', 'name' => 'dependabot', 'found' => 'docker'],
                 Finding::location($path),
-                'Let the Magento upgrade drive these versions. Add this under the docker entry in ' . $path . ":\n    ignore:\n      - dependency-name: \"mariadb\"\n      - dependency-name: \"mysql\"\n      - dependency-name: \"opensearchproject/opensearch\"\n      - dependency-name: \"elasticsearch\"",
+                'Let the Magento upgrade drive these versions. Add this under the docker entry in ' . $path . ":\n    ignore:\n      - dependency-name: \"mariadb\"\n        update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\n      - dependency-name: \"opensearchproject/opensearch\"\n        update-types: [\"version-update:semver-major\", \"version-update:semver-minor\"]\nThe full Magento snippet for Dependabot (PHP, MySQL, Elasticsearch, Redis, Valkey, RabbitMQ, Varnish too): " . self::DEPENDABOT_SNIPPET,
             );
         }
 
@@ -190,7 +196,7 @@ final class MK010BotConfig implements CheckInterface
                 sprintf('%s has no packageRules entry for %s. Renovate will bump single Magento modules, which breaks the metapackage (MK004.partial) and skips Adobe\'s release notes.', $path, implode(' or ', array_map(static fn(string $v): string => $v . '**', $vendors))),
                 ['type' => 'bot', 'name' => 'renovate', 'found' => 'composer'],
                 Finding::location($path),
-                sprintf("Upgrade Magento as a whole, on purpose. Add this to %s:\n\"packageRules\": [\n  { \"matchPackageNames\": [%s], \"enabled\": false }\n]", $path, $names),
+                sprintf("Upgrade Magento as a whole, on purpose. Extend the Magekwik preset in %s:\n\"extends\": [\"%s\"]\nIt also keeps database, search and PHP images on versions your Magento release supports. Or add only this rule:\n\"packageRules\": [\n  { \"matchPackageNames\": [%s], \"enabled\": false }\n]", $path, self::RENOVATE_PRESET, $names),
             );
         }
         $managers = Json::stringList($config['enabledManagers'] ?? null);
@@ -204,7 +210,7 @@ final class MK010BotConfig implements CheckInterface
                 sprintf('Renovate manages the Dockerfiles and Compose files in this repo, and %s has no packageRules entry for MariaDB, MySQL, OpenSearch or Elasticsearch images. It will propose versions Magento does not support (MK001 will catch them, after the PR is open).', $path),
                 ['type' => 'bot', 'name' => 'renovate', 'found' => 'docker'],
                 Finding::location($path),
-                sprintf("Let the Magento upgrade drive these versions. Add this to the packageRules in %s:\n{ \"matchDatasources\": [\"docker\"], \"matchPackageNames\": [\"mariadb\", \"mysql\", \"opensearchproject/opensearch\", \"elasticsearch\"], \"enabled\": false }", $path),
+                sprintf("Let the Magento upgrade drive these versions. Extend the Magekwik preset in %s:\n\"extends\": [\"%s\"]\nOr add only this to its packageRules:\n{ \"matchDatasources\": [\"docker\"], \"matchPackageNames\": [\"mariadb\", \"mysql\", \"opensearchproject/opensearch\", \"elasticsearch\"], \"matchUpdateTypes\": [\"major\", \"minor\"], \"enabled\": false }", $path, self::RENOVATE_PRESET),
             );
         }
 

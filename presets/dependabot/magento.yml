@@ -1,0 +1,38 @@
+# Magekwik FitCheck snippet for Dependabot in a Magento 2 store (.github/dependabot.yml).
+# Dependabot has no shared presets, so copy the ignore blocks into your own entries.
+# Magento and Mage-OS are upgraded as one release, on purpose (single updates break the metapackage),
+# and PHP, database, search and cache images only get patch updates; minor and major updates move
+# with the Magento upgrade, because the Magento release decides which versions are supported.
+version: 2
+updates:
+  - package-ecosystem: composer
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "magento/*"
+      - dependency-name: "mage-os/*"
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    ignore:
+      - dependency-name: "php"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "mariadb"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "mysql"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "opensearchproject/opensearch"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "elasticsearch"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "redis"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "valkey/valkey"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "rabbitmq"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "varnish"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
