@@ -1,0 +1,4 @@
+ignore:
+  - check: MK001
+    service: nginx
+    reason: "Served by the hosting provider, not this compose file"

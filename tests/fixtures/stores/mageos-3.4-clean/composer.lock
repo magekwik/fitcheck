@@ -1,0 +1,1137 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "536fc6a4c05eeabb9686a9fa4eb7eabb",
+    "packages": [
+        {
+            "name": "guzzlehttp/guzzle",
+            "version": "7.17.2",
+            "require": {
+                "ext-json": "*",
+                "guzzlehttp/promises": "^2.6.2",
+                "guzzlehttp/psr7": "^2.13.6",
+                "php": "^7.2.5 || ^8.0",
+                "psr/http-client": "^1.0",
+                "symfony/deprecation-contracts": "^2.5 || ^3.0",
+                "symfony/polyfill-php80": "^1.25"
+            },
+            "provide": {
+                "psr/http-client-implementation": "1.0"
+            },
+            "type": "library",
+            "extra": {
+                "bamarni-bin": {
+                    "bin-links": true,
+                    "forward-command": false
+                }
+            }
+        },
+        {
+            "name": "laminas/laminas-code",
+            "version": "4.20.0",
+            "require": {
+                "php": "~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0"
+            },
+            "type": "library"
+        },
+        {
+            "name": "mage-os/framework",
+            "version": "3.4.0",
+            "require": {
+                "colinmollenhour/php-redis-session-abstract": "^2.0",
+                "composer/composer": "^2.2",
+                "ext-bcmath": "*",
+                "ext-curl": "*",
+                "ext-dom": "*",
+                "ext-gd": "*",
+                "ext-hash": "*",
+                "ext-iconv": "*",
+                "ext-intl": "*",
+                "ext-openssl": "*",
+                "ext-simplexml": "*",
+                "ext-sodium": "*",
+                "ext-xsl": "*",
+                "ezyang/htmlpurifier": "^4.17",
+                "guzzlehttp/guzzle": "^7.5",
+                "laminas/laminas-code": "^4.13",
+                "laminas/laminas-escaper": "^2.13",
+                "laminas/laminas-filter": "^2.33",
+                "laminas/laminas-http": "^2.23",
+                "laminas/laminas-i18n": "^2.17",
+                "laminas/laminas-permissions-acl": "^2.18",
+                "laminas/laminas-stdlib": "^3.11",
+                "laminas/laminas-uri": "^2.14",
+                "laminas/laminas-validator": "^2.23",
+                "lib-libxml": "*",
+                "mage-os/composer-dependency-version-audit-plugin": "3.4.0",
+                "mage-os/zend-db": "3.4.0",
+                "mage-os/zend-pdf": "3.4.0",
+                "monolog/monolog": "^3.6",
+                "php": "~8.3.0||~8.4.0||~8.5.0",
+                "psr/log": "^2 || ^3",
+                "ramsey/uuid": "^4.2",
+                "symfony/cache": "^7.4",
+                "symfony/console": "^7.4",
+                "symfony/intl": "^7.4",
+                "symfony/mailer": "^7.4",
+                "symfony/mime": "^7.4",
+                "symfony/process": "^7.4",
+                "tedivm/jshrink": "^1.4",
+                "webonyx/graphql-php": "^15.0",
+                "wikimedia/less.php": "^5.5"
+            },
+            "replace": {
+                "magento/framework": "103.0.9"
+            },
+            "type": "magento2-library"
+        },
+        {
+            "name": "mage-os/magento2-base",
+            "version": "3.4.0",
+            "require": {
+                "colinmollenhour/credis": "^1.15",
+                "colinmollenhour/php-redis-session-abstract": "^2.0",
+                "composer/composer": "^2.2",
+                "composer/semver": "^3.4.4",
+                "laminas/laminas-code": "^4.13",
+                "laminas/laminas-eventmanager": "^3.11",
+                "laminas/laminas-http": "^2.23",
+                "laminas/laminas-modulemanager": "^2.19",
+                "laminas/laminas-servicemanager": "^3.16",
+                "laminas/laminas-soap": "^2.15",
+                "laminas/laminas-stdlib": "^3.11",
+                "laminas/laminas-uri": "^2.14",
+                "laminas/laminas-validator": "^2.23",
+                "mage-os/composer": "3.4.0",
+                "mage-os/zend-cache": "3.4.0",
+                "mage-os/zend-db": "3.4.0",
+                "monolog/monolog": "^3.6",
+                "pelago/emogrifier": "^8.1",
+                "php-amqplib/php-amqplib": "^3.2",
+                "predis/predis": "^2.0",
+                "psr/log": "^2 || ^3",
+                "stomp-php/stomp-php": "^5.1",
+                "symfony/cache": "^7.4",
+                "symfony/console": "^7.4",
+                "symfony/filesystem": "^7.4.6",
+                "symfony/finder": "^7.4",
+                "symfony/http-foundation": "^7.4.7",
+                "symfony/mailer": "^7.4",
+                "symfony/mime": "^7.4",
+                "symfony/polyfill-php80": "^1.33.0",
+                "symfony/process": "^7.4",
+                "webonyx/graphql-php": "^15.0 !=15.31.0 !=15.31.1"
+            },
+            "conflict": {
+                "gene/bluefoot": "*"
+            },
+            "replace": {
+                "components/jquery": "1.11.0",
+                "components/jqueryui": "1.10.4",
+                "trentrichardson/jquery-timepicker-addon": "1.4.3",
+                "twbs/bootstrap": "3.1.0"
+            },
+            "type": "magento2-component",
+            "extra": {
+                "chmod": [
+                    {
+                        "mask": "0755",
+                        "path": "bin/magento"
+                    }
+                ],
+                "component_paths": {
+                    "components/jquery": [
+                        "lib/web/jquery.js",
+                        "lib/web/jquery/jquery.min.js"
+                    ],
+                    "components/jqueryui": "lib/web/jquery/jquery-ui.js",
+                    "trentrichardson/jquery-timepicker-addon": "lib/web/jquery/jquery-ui-timepicker-addon.js",
+                    "twbs/bootstrap": "lib/web/jquery/jquery.tabs.js"
+                },
+                "map": [
+                    [
+                        ".editorconfig",
+                        ".editorconfig"
+                    ],
+                    [
+                        ".htaccess",
+                        ".htaccess"
+                    ],
+                    [
+                        ".htaccess.sample",
+                        ".htaccess.sample"
+                    ],
+                    [
+                        ".php-cs-fixer.dist.php",
+                        ".php-cs-fixer.dist.php"
+                    ],
+                    [
+                        ".user.ini",
+                        ".user.ini"
+                    ],
+                    [
+                        "CHANGELOG.md",
+                        "CHANGELOG.md"
+                    ],
+                    [
+                        "COPYING.txt",
+                        "COPYING.txt"
+                    ],
+                    [
+                        "Gruntfile.js.sample",
+                        "Gruntfile.js.sample"
+                    ],
+                    [
+                        "LICENSE.txt",
+                        "LICENSE.txt"
+                    ],
+                    [
+                        "LICENSE_AFL.txt",
+                        "LICENSE_AFL.txt"
+                    ],
+                    [
+                        "SECURITY.md",
+                        "SECURITY.md"
+                    ],
+                    [
+                        "app/.htaccess",
+                        "app/.htaccess"
+                    ],
+                    [
+                        "app/autoload.php",
+                        "app/autoload.php"
+                    ],
+                    [
+                        "app/bootstrap.php",
+                        "app/bootstrap.php"
+                    ],
+                    [
+                        "app/design/adminhtml/Magento",
+                        "app/design/adminhtml/Magento"
+                    ],
+                    [
+                        "app/design/frontend/Magento",
+                        "app/design/frontend/Magento"
+                    ],
+                    [
+                        "app/etc/NonComposerComponentRegistration.php",
+                        "app/etc/NonComposerComponentRegistration.php"
+                    ],
+                    [
+                        "app/etc/db_schema.xml",
+                        "app/etc/db_schema.xml"
+                    ],
+                    [
+                        "app/etc/di.xml",
+                        "app/etc/di.xml"
+                    ],
+                    [
+                        "app/etc/registration_globlist.php",
+                        "app/etc/registration_globlist.php"
+                    ],
+                    [
+                        "auth.json.sample",
+                        "auth.json.sample"
+                    ],
+                    [
+                        "bin/.htaccess",
+                        "bin/.htaccess"
+                    ],
+                    [
+                        "bin/magento",
+                        "bin/magento"
+                    ],
+                    [
+                        "dev/.htaccess",
+                        "dev/.htaccess"
+                    ],
+                    [
+                        "dev/tests/.gitignore",
+                        "dev/tests/.gitignore"
+                    ],
+                    [
+                        "dev/tests/acceptance",
+                        "dev/tests/acceptance"
+                    ],
+                    [
+                        "dev/tests/api-functional/.gitignore",
+                        "dev/tests/api-functional/.gitignore"
+                    ],
+                    [
+                        "dev/tests/api-functional/_files",
+                        "dev/tests/api-functional/_files"
+                    ],
+                    [
+                        "dev/tests/api-functional/allure",
+                        "dev/tests/api-functional/allure"
+                    ],
+                    [
+                        "dev/tests/api-functional/config",
+                        "dev/tests/api-functional/config"
+                    ],
+                    [
+                        "dev/tests/api-functional/framework",
+                        "dev/tests/api-functional/framework"
+                    ],
+                    [
+                        "dev/tests/api-functional/isolate_gql.txt",
+                        "dev/tests/api-functional/isolate_gql.txt"
+                    ],
+                    [
+                        "dev/tests/api-functional/isolate_rest.txt",
+                        "dev/tests/api-functional/isolate_rest.txt"
+                    ],
+                    [
+                        "dev/tests/api-functional/phpunit_graphql.xml.dist",
+                        "dev/tests/api-functional/phpunit_graphql.xml.dist"
+                    ],
+                    [
+                        "dev/tests/api-functional/phpunit_rest.xml.dist",
+                        "dev/tests/api-functional/phpunit_rest.xml.dist"
+                    ],
+                    [
+                        "dev/tests/api-functional/phpunit_soap.xml.dist",
+                        "dev/tests/api-functional/phpunit_soap.xml.dist"
+                    ],
+                    [
+                        "dev/tests/api-functional/testsuite/Magento",
+                        "dev/tests/api-functional/testsuite/Magento"
+                    ],
+                    [
+                        "dev/tests/config",
+                        "dev/tests/config"
+                    ],
+                    [
+                        "dev/tests/error_handler.php",
+                        "dev/tests/error_handler.php"
+                    ],
+                    [
+                        "dev/tests/integration/.gitignore",
+                        "dev/tests/integration/.gitignore"
+                    ],
+                    [
+                        "dev/tests/integration/_files",
+                        "dev/tests/integration/_files"
+                    ],
+                    [
+                        "dev/tests/integration/allure",
+                        "dev/tests/integration/allure"
+                    ],
+                    [
+                        "dev/tests/integration/bin",
+                        "dev/tests/integration/bin"
+                    ],
+                    [
+                        "dev/tests/integration/etc",
+                        "dev/tests/integration/etc"
+                    ],
+                    [
+                        "dev/tests/integration/framework",
+                        "dev/tests/integration/framework"
+                    ],
+                    [
+                        "dev/tests/integration/isolate.txt",
+                        "dev/tests/integration/isolate.txt"
+                    ],
+                    [
+                        "dev/tests/integration/phpunit.xml.dist",
+                        "dev/tests/integration/phpunit.xml.dist"
+                    ],
+                    [
+                        "dev/tests/integration/testsuite/Magento",
+                        "dev/tests/integration/testsuite/Magento"
+                    ],
+                    [
+                        "dev/tests/integration/tmp",
+                        "dev/tests/integration/tmp"
+                    ],
+                    [
+                        "dev/tests/js",
+                        "dev/tests/js"
+                    ],
+                    [
+                        "dev/tests/setup-integration",
+                        "dev/tests/setup-integration"
+                    ],
+                    [
+                        "dev/tests/static/.gitignore",
+                        "dev/tests/static/.gitignore"
+                    ],
+                    [
+                        "dev/tests/static/allure",
+                        "dev/tests/static/allure"
+                    ],
+                    [
+                        "dev/tests/static/framework",
+                        "dev/tests/static/framework"
+                    ],
+                    [
+                        "dev/tests/static/get_github_changes.php",
+                        "dev/tests/static/get_github_changes.php"
+                    ],
+                    [
+                        "dev/tests/static/phpunit-all.xml.dist",
+                        "dev/tests/static/phpunit-all.xml.dist"
+                    ],
+                    [
+                        "dev/tests/static/phpunit.xml.dist",
+                        "dev/tests/static/phpunit.xml.dist"
+                    ],
+                    [
+                        "dev/tests/static/testsuite/Magento",
+                        "dev/tests/static/testsuite/Magento"
+                    ],
+                    [
+                        "dev/tests/static/tmp",
+                        "dev/tests/static/tmp"
+                    ],
+                    [
+                        "dev/tests/unit/.gitignore",
+                        "dev/tests/unit/.gitignore"
+                    ],
+                    [
+                        "dev/tests/unit/allure",
+                        "dev/tests/unit/allure"
+                    ],
+                    [
+                        "dev/tests/unit/framework",
+                        "dev/tests/unit/framework"
+                    ],
+                    [
+                        "dev/tests/unit/phpunit.xml.dist",
+                        "dev/tests/unit/phpunit.xml.dist"
+                    ],
+                    [
+                        "dev/tests/unit/tmp",
+                        "dev/tests/unit/tmp"
+                    ],
+                    [
+                        "dev/tests/utils",
+                        "dev/tests/utils"
+                    ],
+                    [
+                        "dev/tests/varnish",
+                        "dev/tests/varnish"
+                    ],
+                    [
+                        "dev/tools",
+                        "dev/tools"
+                    ],
+                    [
+                        "generated",
+                        "generated"
+                    ],
+                    [
+                        "grunt-config.json.sample",
+                        "grunt-config.json.sample"
+                    ],
+                    [
+                        "lib/.htaccess",
+                        "lib/.htaccess"
+                    ],
+                    [
+                        "lib/internal/GnuFreeFont",
+                        "lib/internal/GnuFreeFont"
+                    ],
+                    [
+                        "lib/internal/LinLibertineFont",
+                        "lib/internal/LinLibertineFont"
+                    ],
+                    [
+                        "lib/web/blank.html",
+                        "lib/web/blank.html"
+                    ],
+                    [
+                        "lib/web/chartjs",
+                        "lib/web/chartjs"
+                    ],
+                    [
+                        "lib/web/css",
+                        "lib/web/css"
+                    ],
+                    [
+                        "lib/web/fonts",
+                        "lib/web/fonts"
+                    ],
+                    [
+                        "lib/web/fotorama",
+                        "lib/web/fotorama"
+                    ],
+                    [
+                        "lib/web/hugerte",
+                        "lib/web/hugerte"
+                    ],
+                    [
+                        "lib/web/i18n",
+                        "lib/web/i18n"
+                    ],
+                    [
+                        "lib/web/images",
+                        "lib/web/images"
+                    ],
+                    [
+                        "lib/web/jquery",
+                        "lib/web/jquery"
+                    ],
+                    [
+                        "lib/web/jquery.js",
+                        "lib/web/jquery.js"
+                    ],
+                    [
+                        "lib/web/js-cookie",
+                        "lib/web/js-cookie"
+                    ],
+                    [
+                        "lib/web/js-storage",
+                        "lib/web/js-storage"
+                    ],
+                    [
+                        "lib/web/knockoutjs",
+                        "lib/web/knockoutjs"
+                    ],
+                    [
+                        "lib/web/legacy-build.min.js",
+                        "lib/web/legacy-build.min.js"
+                    ],
+                    [
+                        "lib/web/less",
+                        "lib/web/less"
+                    ],
+                    [
+                        "lib/web/lib",
+                        "lib/web/lib"
+                    ],
+                    [
+                        "lib/web/mage",
+                        "lib/web/mage"
+                    ],
+                    [
+                        "lib/web/magnifier",
+                        "lib/web/magnifier"
+                    ],
+                    [
+                        "lib/web/matchMedia.js",
+                        "lib/web/matchMedia.js"
+                    ],
+                    [
+                        "lib/web/moment-timezone-with-data.js",
+                        "lib/web/moment-timezone-with-data.js"
+                    ],
+                    [
+                        "lib/web/moment.js",
+                        "lib/web/moment.js"
+                    ],
+                    [
+                        "lib/web/prototype",
+                        "lib/web/prototype"
+                    ],
+                    [
+                        "lib/web/requirejs",
+                        "lib/web/requirejs"
+                    ],
+                    [
+                        "lib/web/scriptaculous",
+                        "lib/web/scriptaculous"
+                    ],
+                    [
+                        "lib/web/spacer.gif",
+                        "lib/web/spacer.gif"
+                    ],
+                    [
+                        "lib/web/underscore.js",
+                        "lib/web/underscore.js"
+                    ],
+                    [
+                        "lib/web/varien",
+                        "lib/web/varien"
+                    ],
+                    [
+                        "lib/web/vimeo",
+                        "lib/web/vimeo"
+                    ],
+                    [
+                        "nginx.conf.sample",
+                        "nginx.conf.sample"
+                    ],
+                    [
+                        "package.json.sample",
+                        "package.json.sample"
+                    ],
+                    [
+                        "phpserver",
+                        "phpserver"
+                    ],
+                    [
+                        "pub/.htaccess",
+                        "pub/.htaccess"
+                    ],
+                    [
+                        "pub/.user.ini",
+                        "pub/.user.ini"
+                    ],
+                    [
+                        "pub/cron.php",
+                        "pub/cron.php"
+                    ],
+                    [
+                        "pub/errors",
+                        "pub/errors"
+                    ],
+                    [
+                        "pub/get.php",
+                        "pub/get.php"
+                    ],
+                    [
+                        "pub/health_check.php",
+                        "pub/health_check.php"
+                    ],
+                    [
+                        "pub/index.php",
+                        "pub/index.php"
+                    ],
+                    [
+                        "pub/media/.htaccess",
+                        "pub/media/.htaccess"
+                    ],
+                    [
+                        "pub/media/custom_options",
+                        "pub/media/custom_options"
+                    ],
+                    [
+                        "pub/media/customer/.htaccess",
+                        "pub/media/customer/.htaccess"
+                    ],
+                    [
+                        "pub/media/customer_address",
+                        "pub/media/customer_address"
+                    ],
+                    [
+                        "pub/media/downloadable/.htaccess",
+                        "pub/media/downloadable/.htaccess"
+                    ],
+                    [
+                        "pub/media/import",
+                        "pub/media/import"
+                    ],
+                    [
+                        "pub/media/sitemap",
+                        "pub/media/sitemap"
+                    ],
+                    [
+                        "pub/media/theme_customization/.htaccess",
+                        "pub/media/theme_customization/.htaccess"
+                    ],
+                    [
+                        "pub/opt",
+                        "pub/opt"
+                    ],
+                    [
+                        "pub/static/.htaccess",
+                        "pub/static/.htaccess"
+                    ],
+                    [
+                        "pub/static.php",
+                        "pub/static.php"
+                    ],
+                    [
+                        "setup",
+                        "setup"
+                    ],
+                    [
+                        "var/.htaccess",
+                        "var/.htaccess"
+                    ],
+                    [
+                        "vendor/.htaccess",
+                        "vendor/.htaccess"
+                    ]
+                ]
+            }
+        },
+        {
+            "name": "mage-os/module-catalog",
+            "version": "3.4.0",
+            "require": {
+                "mage-os/framework": "3.4.0",
+                "mage-os/framework-bulk": "3.4.0",
+                "mage-os/module-asynchronous-operations": "3.4.0",
+                "mage-os/module-authorization": "3.4.0",
+                "mage-os/module-aws-s3": "3.4.0",
+                "mage-os/module-backend": "3.4.0",
+                "mage-os/module-catalog-inventory": "3.4.0",
+                "mage-os/module-catalog-rule": "3.4.0",
+                "mage-os/module-catalog-url-rewrite": "3.4.0",
+                "mage-os/module-checkout": "3.4.0",
+                "mage-os/module-cms": "3.4.0",
+                "mage-os/module-config": "3.4.0",
+                "mage-os/module-customer": "3.4.0",
+                "mage-os/module-directory": "3.4.0",
+                "mage-os/module-eav": "3.4.0",
+                "mage-os/module-indexer": "3.4.0",
+                "mage-os/module-media-storage": "3.4.0",
+                "mage-os/module-msrp": "3.4.0",
+                "mage-os/module-page-cache": "3.4.0",
+                "mage-os/module-product-alert": "3.4.0",
+                "mage-os/module-quote": "3.4.0",
+                "mage-os/module-store": "3.4.0",
+                "mage-os/module-tax": "3.4.0",
+                "mage-os/module-theme": "3.4.0",
+                "mage-os/module-ui": "3.4.0",
+                "mage-os/module-url-rewrite": "3.4.0",
+                "mage-os/module-widget": "3.4.0",
+                "mage-os/module-wishlist": "3.4.0",
+                "php": "~8.3.0||~8.4.0||~8.5.0"
+            },
+            "replace": {
+                "magento/module-catalog": "104.0.9"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "mage-os/module-checkout",
+            "version": "3.4.0",
+            "require": {
+                "mage-os/framework": "3.4.0",
+                "mage-os/module-authorization": "3.4.0",
+                "mage-os/module-captcha": "3.4.0",
+                "mage-os/module-catalog": "3.4.0",
+                "mage-os/module-catalog-inventory": "3.4.0",
+                "mage-os/module-config": "3.4.0",
+                "mage-os/module-csp": "3.4.0",
+                "mage-os/module-customer": "3.4.0",
+                "mage-os/module-directory": "3.4.0",
+                "mage-os/module-eav": "3.4.0",
+                "mage-os/module-msrp": "3.4.0",
+                "mage-os/module-page-cache": "3.4.0",
+                "mage-os/module-payment": "3.4.0",
+                "mage-os/module-quote": "3.4.0",
+                "mage-os/module-sales": "3.4.0",
+                "mage-os/module-sales-rule": "3.4.0",
+                "mage-os/module-security": "3.4.0",
+                "mage-os/module-shipping": "3.4.0",
+                "mage-os/module-store": "3.4.0",
+                "mage-os/module-tax": "3.4.0",
+                "mage-os/module-theme": "3.4.0",
+                "mage-os/module-ui": "3.4.0",
+                "php": "~8.3.0||~8.4.0||~8.5.0"
+            },
+            "replace": {
+                "magento/module-checkout": "100.4.9"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "mage-os/module-quote",
+            "version": "3.4.0",
+            "require": {
+                "mage-os/framework": "3.4.0",
+                "mage-os/module-authorization": "3.4.0",
+                "mage-os/module-backend": "3.4.0",
+                "mage-os/module-catalog": "3.4.0",
+                "mage-os/module-catalog-inventory": "3.4.0",
+                "mage-os/module-checkout": "3.4.0",
+                "mage-os/module-customer": "3.4.0",
+                "mage-os/module-directory": "3.4.0",
+                "mage-os/module-eav": "3.4.0",
+                "mage-os/module-payment": "3.4.0",
+                "mage-os/module-sales": "3.4.0",
+                "mage-os/module-sales-sequence": "3.4.0",
+                "mage-os/module-shipping": "3.4.0",
+                "mage-os/module-store": "3.4.0",
+                "mage-os/module-tax": "3.4.0",
+                "php": "~8.3.0||~8.4.0||~8.5.0"
+            },
+            "replace": {
+                "magento/module-quote": "101.2.9"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "mage-os/module-store",
+            "version": "3.4.0",
+            "require": {
+                "mage-os/framework": "3.4.0",
+                "mage-os/module-authorization": "3.4.0",
+                "mage-os/module-backend": "3.4.0",
+                "mage-os/module-catalog": "3.4.0",
+                "mage-os/module-config": "3.4.0",
+                "mage-os/module-customer": "3.4.0",
+                "mage-os/module-directory": "3.4.0",
+                "mage-os/module-media-storage": "3.4.0",
+                "mage-os/module-ui": "3.4.0",
+                "php": "~8.3.0||~8.4.0||~8.5.0"
+            },
+            "replace": {
+                "magento/module-store": "101.1.9"
+            },
+            "type": "magento2-module"
+        },
+        {
+            "name": "mage-os/product-community-edition",
+            "version": "3.4.0",
+            "require": {
+                "aligent/magento2-pci-4-compatibility": "1.4.2",
+                "colinmollenhour/cache-backend-file": "^1.4",
+                "colinmollenhour/cache-backend-redis": "^1.16",
+                "colinmollenhour/credis": "^1.15",
+                "colinmollenhour/php-redis-session-abstract": "^2.0",
+                "composer/composer": "^2.2",
+                "creatuity/magento2-interceptors": "1.3.8",
+                "duosecurity/duo_api_php": "^1.2",
+                "duosecurity/duo_universal_php": "^1.0",
+                "elasticsearch/elasticsearch": "^8.15",
+                "element119/module-custom-admin-logo": "2.0.0",
+                "elgentos/magento2-varnish-extended": "2.0.6",
+                "ext-bcmath": "*",
+                "ext-ctype": "*",
+                "ext-curl": "*",
+                "ext-dom": "*",
+                "ext-gd": "*",
+                "ext-hash": "*",
+                "ext-iconv": "*",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "ext-openssl": "*",
+                "ext-pdo_mysql": "*",
+                "ext-simplexml": "*",
+                "ext-soap": "*",
+                "ext-sodium": "*",
+                "ext-xsl": "*",
+                "ext-zip": "*",
+                "ezyang/htmlpurifier": "^4.17",
+                "guzzlehttp/guzzle": "^7.5",
+                "laminas/laminas-captcha": "^2.20",
+                "laminas/laminas-code": "^4.13",
+                "laminas/laminas-di": "^3.16",
+                "laminas/laminas-escaper": "^2.13",
+                "laminas/laminas-eventmanager": "^3.11",
+                "laminas/laminas-feed": "^2.26",
+                "laminas/laminas-filter": "^2.33",
+                "laminas/laminas-http": "^2.23",
+                "laminas/laminas-i18n": "^2.17",
+                "laminas/laminas-modulemanager": "^2.19",
+                "laminas/laminas-permissions-acl": "^2.18",
+                "laminas/laminas-server": "^2.19",
+                "laminas/laminas-servicemanager": "^3.16",
+                "laminas/laminas-session": "^2.26",
+                "laminas/laminas-soap": "^2.15",
+                "laminas/laminas-stdlib": "^3.11",
+                "laminas/laminas-uri": "^2.14",
+                "laminas/laminas-validator": "^2.23",
+                "laminas/laminas-view": "^2.36",
+                "laravel/prompts": "^0.3.8",
+                "league/flysystem": "^3.0",
+                "league/flysystem-aws-s3-v3": "^3.0",
+                "lib-libxml": "*",
+                "mage-os/composer": "3.4.0",
+                "mage-os/composer-dependency-version-audit-plugin": "3.4.0",
+                "mage-os/framework": "3.4.0",
+                "mage-os/framework-amqp": "3.4.0",
+                "mage-os/framework-bulk": "3.4.0",
+                "mage-os/framework-message-queue": "3.4.0",
+                "mage-os/framework-stomp": "3.4.0",
+                "mage-os/inventory-metapackage": "3.4.0",
+                "mage-os/language-de_de": "3.4.0",
+                "mage-os/language-en_us": "3.4.0",
+                "mage-os/language-es_es": "3.4.0",
+                "mage-os/language-fr_fr": "3.4.0",
+                "mage-os/language-nl_nl": "3.4.0",
+                "mage-os/language-pt_br": "3.4.0",
+                "mage-os/language-zh_hans_cn": "3.4.0",
+                "mage-os/magento-composer-installer": "3.4.0",
+                "mage-os/magento2-base": "3.4.0",
+                "mage-os/module-admin-activity-log": "2.0.2",
+                "mage-os/module-admin-analytics": "3.4.0",
+                "mage-os/module-admin-notification": "3.4.0",
+                "mage-os/module-advanced-pricing-import-export": "3.4.0",
+                "mage-os/module-advanced-search": "3.4.0",
+                "mage-os/module-amqp": "3.4.0",
+                "mage-os/module-application-performance-monitor": "3.4.0",
+                "mage-os/module-application-performance-monitor-new-relic": "3.4.0",
+                "mage-os/module-async-config": "3.4.0",
+                "mage-os/module-asynchronous-operations": "3.4.0",
+                "mage-os/module-authorization": "3.4.0",
+                "mage-os/module-automatic-translation": "2.2.1",
+                "mage-os/module-aws-s3": "3.4.0",
+                "mage-os/module-backend": "3.4.0",
+                "mage-os/module-backup": "3.4.0",
+                "mage-os/module-bundle": "3.4.0",
+                "mage-os/module-bundle-graph-ql": "3.4.0",
+                "mage-os/module-bundle-import-export": "3.4.0",
+                "mage-os/module-cache-invalidate": "3.4.0",
+                "mage-os/module-captcha": "3.4.0",
+                "mage-os/module-cardinal-commerce": "3.4.0",
+                "mage-os/module-catalog": "3.4.0",
+                "mage-os/module-catalog-cms-graph-ql": "3.4.0",
+                "mage-os/module-catalog-customer-graph-ql": "3.4.0",
+                "mage-os/module-catalog-graph-ql": "3.4.0",
+                "mage-os/module-catalog-import-export": "3.4.0",
+                "mage-os/module-catalog-inventory": "3.4.0",
+                "mage-os/module-catalog-inventory-graph-ql": "3.4.0",
+                "mage-os/module-catalog-rule": "3.4.0",
+                "mage-os/module-catalog-rule-configurable": "3.4.0",
+                "mage-os/module-catalog-rule-graph-ql": "3.4.0",
+                "mage-os/module-catalog-search": "3.4.0",
+                "mage-os/module-catalog-url-rewrite": "3.4.0",
+                "mage-os/module-catalog-url-rewrite-graph-ql": "3.4.0",
+                "mage-os/module-catalog-widget": "3.4.0",
+                "mage-os/module-checkout": "3.4.0",
+                "mage-os/module-checkout-agreements": "3.4.0",
+                "mage-os/module-checkout-agreements-graph-ql": "3.4.0",
+                "mage-os/module-cms": "3.4.0",
+                "mage-os/module-cms-graph-ql": "3.4.0",
+                "mage-os/module-cms-url-rewrite": "3.4.0",
+                "mage-os/module-cms-url-rewrite-graph-ql": "3.4.0",
+                "mage-os/module-compare-list-graph-ql": "3.4.0",
+                "mage-os/module-config": "3.4.0",
+                "mage-os/module-configurable-import-export": "3.4.0",
+                "mage-os/module-configurable-product": "3.4.0",
+                "mage-os/module-configurable-product-graph-ql": "3.4.0",
+                "mage-os/module-configurable-product-sales": "3.4.0",
+                "mage-os/module-contact": "3.4.0",
+                "mage-os/module-contact-graph-ql": "3.4.0",
+                "mage-os/module-cookie": "3.4.0",
+                "mage-os/module-cron": "3.4.0",
+                "mage-os/module-csp": "3.4.0",
+                "mage-os/module-currency-symbol": "3.4.0",
+                "mage-os/module-customer": "3.4.0",
+                "mage-os/module-customer-downloadable-graph-ql": "3.4.0",
+                "mage-os/module-customer-graph-ql": "3.4.0",
+                "mage-os/module-customer-import-export": "3.4.0",
+                "mage-os/module-deploy": "3.4.0",
+                "mage-os/module-developer": "3.4.0",
+                "mage-os/module-dhl": "3.4.0",
+                "mage-os/module-directory": "3.4.0",
+                "mage-os/module-directory-graph-ql": "3.4.0",
+                "mage-os/module-downloadable": "3.4.0",
+                "mage-os/module-downloadable-graph-ql": "3.4.0",
+                "mage-os/module-downloadable-import-export": "3.4.0",
+                "mage-os/module-eav": "3.4.0",
+                "mage-os/module-eav-graph-ql": "3.4.0",
+                "mage-os/module-elasticsearch": "3.4.0",
+                "mage-os/module-elasticsearch-8": "3.4.0",
+                "mage-os/module-email": "3.4.0",
+                "mage-os/module-encryption-key": "3.4.0",
+                "mage-os/module-fedex": "3.4.0",
+                "mage-os/module-gift-message": "3.4.0",
+                "mage-os/module-gift-message-graph-ql": "3.4.0",
+                "mage-os/module-google-adwords": "3.4.0",
+                "mage-os/module-google-analytics": "3.4.0",
+                "mage-os/module-google-gtag": "3.4.0",
+                "mage-os/module-google-optimizer": "3.4.0",
+                "mage-os/module-graph-ql": "3.4.0",
+                "mage-os/module-graph-ql-cache": "3.4.0",
+                "mage-os/module-graph-ql-new-relic": "3.4.0",
+                "mage-os/module-graph-ql-resolver-cache": "3.4.0",
+                "mage-os/module-grouped-catalog-inventory": "3.4.0",
+                "mage-os/module-grouped-import-export": "3.4.0",
+                "mage-os/module-grouped-product": "3.4.0",
+                "mage-os/module-grouped-product-graph-ql": "3.4.0",
+                "mage-os/module-import-export": "3.4.0",
+                "mage-os/module-indexer": "3.4.0",
+                "mage-os/module-instant-purchase": "3.4.0",
+                "mage-os/module-integration": "3.4.0",
+                "mage-os/module-integration-graph-ql": "3.4.0",
+                "mage-os/module-inventory-reservations-grid": "1.0.5",
+                "mage-os/module-jwt-framework-adapter": "3.4.0",
+                "mage-os/module-jwt-user-token": "3.4.0",
+                "mage-os/module-layered-navigation": "3.4.0",
+                "mage-os/module-login-as-customer": "3.4.0",
+                "mage-os/module-login-as-customer-admin-ui": "3.4.0",
+                "mage-os/module-login-as-customer-api": "3.4.0",
+                "mage-os/module-login-as-customer-assistance": "3.4.0",
+                "mage-os/module-login-as-customer-frontend-ui": "3.4.0",
+                "mage-os/module-login-as-customer-graph-ql": "3.4.0",
+                "mage-os/module-login-as-customer-log": "3.4.0",
+                "mage-os/module-login-as-customer-page-cache": "3.4.0",
+                "mage-os/module-login-as-customer-quote": "3.4.0",
+                "mage-os/module-login-as-customer-sales": "3.4.0",
+                "mage-os/module-media-content": "3.4.0",
+                "mage-os/module-media-content-api": "3.4.0",
+                "mage-os/module-media-content-catalog": "3.4.0",
+                "mage-os/module-media-content-cms": "3.4.0",
+                "mage-os/module-media-content-synchronization": "3.4.0",
+                "mage-os/module-media-content-synchronization-api": "3.4.0",
+                "mage-os/module-media-content-synchronization-catalog": "3.4.0",
+                "mage-os/module-media-content-synchronization-cms": "3.4.0",
+                "mage-os/module-media-gallery": "3.4.0",
+                "mage-os/module-media-gallery-api": "3.4.0",
+                "mage-os/module-media-gallery-catalog": "3.4.0",
+                "mage-os/module-media-gallery-catalog-integration": "3.4.0",
+                "mage-os/module-media-gallery-catalog-ui": "3.4.0",
+                "mage-os/module-media-gallery-cms-ui": "3.4.0",
+                "mage-os/module-media-gallery-integration": "3.4.0",
+                "mage-os/module-media-gallery-metadata": "3.4.0",
+                "mage-os/module-media-gallery-metadata-api": "3.4.0",
+                "mage-os/module-media-gallery-renditions": "3.4.0",
+                "mage-os/module-media-gallery-renditions-api": "3.4.0",
+                "mage-os/module-media-gallery-synchronization": "3.4.0",
+                "mage-os/module-media-gallery-synchronization-api": "3.4.0",
+                "mage-os/module-media-gallery-synchronization-metadata": "3.4.0",
+                "mage-os/module-media-gallery-ui": "3.4.0",
+                "mage-os/module-media-gallery-ui-api": "3.4.0",
+                "mage-os/module-media-storage": "3.4.0",
+                "mage-os/module-message-queue": "3.4.0",
+                "mage-os/module-meta-robots-tag": "1.2.1",
+                "mage-os/module-msrp": "3.4.0",
+                "mage-os/module-msrp-configurable-product": "3.4.0",
+                "mage-os/module-msrp-grouped-product": "3.4.0",
+                "mage-os/module-multishipping": "3.4.0",
+                "mage-os/module-mysql-mq": "3.4.0",
+                "mage-os/module-new-relic-reporting": "3.4.0",
+                "mage-os/module-newsletter": "3.4.0",
+                "mage-os/module-newsletter-graph-ql": "3.4.0",
+                "mage-os/module-offline-payments": "3.4.0",
+                "mage-os/module-offline-shipping": "3.4.0",
+                "mage-os/module-open-search": "3.4.0",
+                "mage-os/module-order-cancellation": "3.4.0",
+                "mage-os/module-order-cancellation-graph-ql": "3.4.0",
+                "mage-os/module-order-cancellation-ui": "3.4.0",
+                "mage-os/module-page-builder-template-import-export": "1.9.0",
+                "mage-os/module-page-builder-widget": "1.5.0",
+                "mage-os/module-page-cache": "3.4.0",
+                "mage-os/module-payment": "3.4.0",
+                "mage-os/module-payment-graph-ql": "3.4.0",
+                "mage-os/module-paypal": "3.4.0",
+                "mage-os/module-paypal-captcha": "3.4.0",
+                "mage-os/module-paypal-graph-ql": "3.4.0",
+                "mage-os/module-persistent": "3.4.0",
+                "mage-os/module-product-alert": "3.4.0",
+                "mage-os/module-product-video": "3.4.0",
+                "mage-os/module-quote": "3.4.0",
+                "mage-os/module-quote-bundle-options": "3.4.0",
+                "mage-os/module-quote-commerce-ce-graph-ql": "3.4.0",
+                "mage-os/module-quote-configurable-options": "3.4.0",
+                "mage-os/module-quote-downloadable-links": "3.4.0",
+                "mage-os/module-quote-graph-ql": "3.4.0",
+                "mage-os/module-related-product-graph-ql": "3.4.0",
+                "mage-os/module-release-notification": "3.4.0",
+                "mage-os/module-remote-storage": "3.4.0",
+                "mage-os/module-reports": "3.4.0",
+                "mage-os/module-require-js": "3.4.0",
+                "mage-os/module-review": "3.4.0",
+                "mage-os/module-review-graph-ql": "3.4.0",
+                "mage-os/module-rma": "2.4.1",
+                "mage-os/module-robots": "3.4.0",
+                "mage-os/module-rss": "3.4.0",
+                "mage-os/module-rule": "3.4.0",
+                "mage-os/module-sales": "3.4.0",
+                "mage-os/module-sales-graph-ql": "3.4.0",
+                "mage-os/module-sales-inventory": "3.4.0",
+                "mage-os/module-sales-rule": "3.4.0",
+                "mage-os/module-sales-rule-graph-ql": "3.4.0",
+                "mage-os/module-sales-sequence": "3.4.0",
+                "mage-os/module-sample-data": "3.4.0",
+                "mage-os/module-search": "3.4.0",
+                "mage-os/module-security": "3.4.0",
+                "mage-os/module-send-friend": "3.4.0",
+                "mage-os/module-send-friend-graph-ql": "3.4.0",
+                "mage-os/module-shipping": "3.4.0",
+                "mage-os/module-sitemap": "3.4.0",
+                "mage-os/module-stomp": "3.4.0",
+                "mage-os/module-store": "3.4.0",
+                "mage-os/module-store-graph-ql": "3.4.0",
+                "mage-os/module-swagger": "3.4.0",
+                "mage-os/module-swagger-webapi": "3.4.0",
+                "mage-os/module-swagger-webapi-async": "3.4.0",
+                "mage-os/module-swatches": "3.4.0",
+                "mage-os/module-swatches-graph-ql": "3.4.0",
+                "mage-os/module-swatches-layered-navigation": "3.4.0",
+                "mage-os/module-tax": "3.4.0",
+                "mage-os/module-tax-graph-ql": "3.4.0",
+                "mage-os/module-tax-import-export": "3.4.0",
+                "mage-os/module-theme": "3.4.0",
+                "mage-os/module-theme-graph-ql": "3.4.0",
+                "mage-os/module-theme-optimization": "2.3.0",
+                "mage-os/module-translation": "3.4.0",
+                "mage-os/module-ui": "3.4.0",
+                "mage-os/module-ups": "3.4.0",
+                "mage-os/module-url-rewrite": "3.4.0",
+                "mage-os/module-url-rewrite-graph-ql": "3.4.0",
+                "mage-os/module-user": "3.4.0",
+                "mage-os/module-usps": "3.4.0",
+                "mage-os/module-variable": "3.4.0",
+                "mage-os/module-vault": "3.4.0",
+                "mage-os/module-vault-graph-ql": "3.4.0",
+                "mage-os/module-version": "3.4.0",
+                "mage-os/module-webapi": "3.4.0",
+                "mage-os/module-webapi-async": "3.4.0",
+                "mage-os/module-webapi-security": "3.4.0",
+                "mage-os/module-weee": "3.4.0",
+                "mage-os/module-weee-graph-ql": "3.4.0",
+                "mage-os/module-widget": "3.4.0",
+                "mage-os/module-wishlist": "3.4.0",
+                "mage-os/module-wishlist-graph-ql": "3.4.0",
+                "mage-os/page-builder": "3.4.0",
+                "mage-os/security-package": "3.4.0",
+                "mage-os/theme-adminhtml-backend": "3.4.0",
+                "mage-os/theme-adminhtml-m137": "1.3.4",
+                "mage-os/theme-frontend-blank": "3.4.0",
+                "mage-os/theme-frontend-luma": "3.4.0",
+                "mage-os/zend-cache": "3.4.0",
+                "mage-os/zend-db": "3.4.0",
+                "mage-os/zend-pdf": "3.4.0",
+                "monolog/monolog": "^3.6",
+                "n98/magerun2-dist": "^9.4",
+                "opensearch-project/opensearch-php": "^2.3",
+                "pelago/emogrifier": "^8.1",
+                "php": "~8.3.0||~8.4.0||~8.5.0",
+                "php-amqplib/php-amqplib": "^3.2",
+                "php-db/phpdb": "^0.4",
+                "phpseclib/mcrypt_compat": "^2.0",
+                "phpseclib/phpseclib": "^3.0",
+                "predis/predis": "^2.0",
+                "psr/log": "^2 || ^3",
+                "ramsey/uuid": "^4.2",
+                "spomky-labs/aes-key-wrap": "^7.0",
+                "stomp-php/stomp-php": "^5.1",
+                "swissup/module-ignition": "1.3.2",
+                "symfony/cache": "^7.4",
+                "symfony/console": "^7.4",
+                "symfony/intl": "^7.4",
+                "symfony/mailer": "^7.4",
+                "symfony/mime": "^7.4",
+                "symfony/process": "^7.4",
+                "symfony/string": "^7.4",
+                "tedivm/jshrink": "^1.4",
+                "tubalmartin/cssmin": "^4.1",
+                "web-token/jwt-framework": "^4.0",
+                "webonyx/graphql-php": "^15.0 !=15.31.0 !=15.31.1",
+                "wikimedia/less.php": "^5.5"
+            },
+            "type": "metapackage",
+            "extra": {
+                "magento_version": "2.4.9"
+            }
+        },
+        {
+            "name": "monolog/monolog",
+            "version": "3.13.0",
+            "require": {
+                "php": ">=8.1",
+                "psr/log": "^2.0 || ^3.0"
+            },
+            "provide": {
+                "psr/log-implementation": "3.0.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "3.x-dev"
+                }
+            }
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": [],
+    "prefer-stable": true,
+    "prefer-lowest": false,
+    "platform": [],
+    "platform-dev": [],
+    "plugin-api-version": "2.6.0"
+}

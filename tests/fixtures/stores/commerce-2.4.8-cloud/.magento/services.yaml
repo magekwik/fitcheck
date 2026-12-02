@@ -1,0 +1,11 @@
+mysql:
+  type: mysql:11.4
+  disk: 5120
+opensearch:
+  type: opensearch:3
+  disk: 1024
+valkey:
+  type: valkey:8.0
+rabbitmq:
+  type: rabbitmq:4.1
+  disk: 1024

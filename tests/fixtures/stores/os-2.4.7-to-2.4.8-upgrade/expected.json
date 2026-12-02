@@ -1,0 +1,13 @@
+{
+  "mode": "check",
+  "verdict": "blocked",
+  "exit_code": 1,
+  "rules": [
+    "MK001.unsupported",
+    "MK004.requirements-delta",
+    "MK004.line-jump"
+  ],
+  "introduced": {
+    "MK001.unsupported": true
+  }
+}

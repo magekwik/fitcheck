@@ -1,0 +1,15 @@
+{
+  "mode": "scan",
+  "verdict": "safe",
+  "exit_code": 0,
+  "rules": [],
+  "absent": [
+    "MK001.unsupported",
+    "MK001.no-stack",
+    "MK002.php-unsupported",
+    "MK003.stale-hash",
+    "MK003.unsatisfied",
+    "MK003.missing",
+    "MK004.partial"
+  ]
+}

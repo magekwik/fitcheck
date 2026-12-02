@@ -1,0 +1,8 @@
+{
+    "require": {"php": ">=8.1"},
+    "require-dev": {},
+    "conflict": {"acme/bad": "<1.0"},
+    "replace": {"acme/old": "*"},
+    "provide": {"psr/log-implementation": "1.0"},
+    "extra": {"empty": {}, "list": [1, 2.5, true, null]}
+}

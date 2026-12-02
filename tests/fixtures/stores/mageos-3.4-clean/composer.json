@@ -1,0 +1,26 @@
+{
+    "name": "acme/store",
+    "description": "Fixture store for magekwik-fitcheck",
+    "type": "project",
+    "license": [
+        "proprietary"
+    ],
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "require": {
+        "mage-os/product-community-edition": "3.4.0"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://repo.mage-os.org/"
+        }
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "magento-force": "override"
+    }
+}

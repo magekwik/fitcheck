@@ -1,0 +1,19 @@
+{
+    "name": "acme/store",
+    "description": "Magento store with patches",
+    "type": "project",
+    "require": {
+        "php": "~8.2.0||~8.3.0",
+        "ext-intl": "*"
+    },
+    "repositories": [
+        {"type": "package", "package": {"name": "acme/local-lib", "version": "1.0.0", "dist": {"url": "https://example.com/x.zip", "type": "zip"}}}
+    ],
+    "config": {"platform": {"php": "8.3.0", "ext-intl": "8.3.0"}, "sort-packages": true},
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "magento-force": "override",
+        "patches": {"magento/module-quote": {"Fix cart totals – “é” / ü": "patches/composer/fix-cart.patch"}}
+    }
+}

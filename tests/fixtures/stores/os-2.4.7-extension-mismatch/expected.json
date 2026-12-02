@@ -1,0 +1,14 @@
+{
+  "mode": "check",
+  "verdict": "blocked",
+  "exit_code": 1,
+  "rules": [
+    "MK005.framework-mismatch"
+  ],
+  "introduced": {
+    "MK005.framework-mismatch": true
+  },
+  "absent": [
+    "MK003.unsatisfied"
+  ]
+}

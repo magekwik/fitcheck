@@ -1,0 +1,14 @@
+{
+  "mode": "check",
+  "verdict": "blocked",
+  "exit_code": 1,
+  "rules": [
+    "MK004.partial"
+  ],
+  "introduced": {
+    "MK004.partial": true
+  },
+  "absent": [
+    "MK003.unsatisfied"
+  ]
+}

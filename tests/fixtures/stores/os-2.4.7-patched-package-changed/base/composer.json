@@ -1,0 +1,33 @@
+{
+    "name": "acme/store",
+    "description": "Fixture store for magekwik-fitcheck",
+    "type": "project",
+    "license": [
+        "proprietary"
+    ],
+    "config": {
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "require": {
+        "cweagans/composer-patches": "^1.7",
+        "fooman/emailattachments-implementation-m2": "^107.5",
+        "magento/product-community-edition": "2.4.7-p3"
+    },
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://mirror.mage-os.org/"
+        }
+    ],
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "magento-force": "override",
+        "patches": {
+            "fooman/emailattachments-implementation-m2": {
+                "Attach invoice PDF to order email": "patches/composer/fooman-attach-invoice.patch"
+            }
+        }
+    }
+}

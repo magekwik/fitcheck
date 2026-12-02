@@ -1,0 +1,11 @@
+{
+  "mode": "check",
+  "verdict": "blocked",
+  "exit_code": 1,
+  "rules": [
+    "MK003.stale-hash"
+  ],
+  "introduced": {
+    "MK003.stale-hash": true
+  }
+}

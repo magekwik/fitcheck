@@ -1,0 +1,8 @@
+{
+  "mode": "scan",
+  "verdict": "blocked",
+  "exit_code": 1,
+  "rules": [
+    "MK002.php-unsupported"
+  ]
+}

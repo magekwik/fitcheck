@@ -1,0 +1,8 @@
+{
+  "mode": "scan",
+  "verdict": "review",
+  "exit_code": 0,
+  "rules": [
+    "MK001.unknown-version"
+  ]
+}

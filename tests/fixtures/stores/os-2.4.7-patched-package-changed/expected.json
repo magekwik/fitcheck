@@ -1,0 +1,11 @@
+{
+  "mode": "check",
+  "verdict": "review",
+  "exit_code": 0,
+  "rules": [
+    "MK007.target-changed"
+  ],
+  "introduced": {
+    "MK007.target-changed": true
+  }
+}

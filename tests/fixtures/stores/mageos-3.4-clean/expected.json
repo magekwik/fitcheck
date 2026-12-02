@@ -1,0 +1,12 @@
+{
+  "mode": "scan",
+  "verdict": "safe",
+  "exit_code": 0,
+  "rules": [],
+  "absent": [
+    "MK001.unknown-version",
+    "MK001.unsupported"
+  ],
+  "magento_version": "2.4.9",
+  "edition": "mage-os"
+}

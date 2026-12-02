@@ -1,0 +1,11 @@
+{
+  "mode": "scan",
+  "verdict": "safe",
+  "exit_code": 0,
+  "rules": [],
+  "absent": [
+    "MK001.unsupported",
+    "MK001.unknown-version",
+    "MK001.no-stack"
+  ]
+}

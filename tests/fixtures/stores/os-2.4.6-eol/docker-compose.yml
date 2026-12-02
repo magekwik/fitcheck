@@ -1,0 +1,21 @@
+services:
+  php:
+    image: php:8.2-fpm
+    volumes:
+      - ./:/var/www/html
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: magento
+  opensearch:
+    image: opensearchproject/opensearch:2.19.1
+  redis:
+    image: redis:7.2-alpine
+  rabbitmq:
+    image: rabbitmq:4.1-management
+  varnish:
+    image: varnish:7.7
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "80:80"
