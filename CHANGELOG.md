@@ -7,6 +7,12 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-02
+
+### Fixed
+
+- The GitLab component project's own pipeline now passes the Code Quality report to its verify job, so the 1.0.x tag creates the CI/CD Catalog release. The component itself is unchanged.
+
 ## [1.0.0] - 2026-12-02
 
 ### Added
@@ -26,5 +32,6 @@ flags are the public API.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
 
-[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/magekwik/fitcheck/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/magekwik/fitcheck/releases/tag/v1.0.0

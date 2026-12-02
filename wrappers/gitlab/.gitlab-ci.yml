@@ -14,6 +14,11 @@ include:
 magekwik-fitcheck:
   rules:
     - when: always
+  # Report artifacts are not passed to later jobs, so also keep the file as a plain artifact
+  # for verify-component. GitLab merges this with the component's artifacts block.
+  artifacts:
+    paths:
+      - gl-code-quality-report.json
 
 verify-component:
   stage: test
