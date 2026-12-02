@@ -39,6 +39,11 @@ final class TextReporter implements ReporterInterface
         if ($primary === [] && $report->existingFindings() === []) {
             $out[] = $report->verdict === Verdict::SAFE ? 'No problems found.' : '';
         }
+        $introduced = array_filter($primary, static fn(Finding $f): bool => str_starts_with($f->check, 'MK'));
+        if ($report->mode === 'check' && $introduced === []) {
+            $out[] = 'This change introduces no new problems.';
+            $out[] = '';
+        }
         foreach ($primary as $finding) {
             array_push($out, ...$this->finding($finding));
         }

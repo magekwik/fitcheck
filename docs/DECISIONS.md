@@ -64,6 +64,8 @@ Newest first. One entry per decision: date, decision, reason, source if it rests
 - **Flag precedence:** command line, then config file, then defaults (`fail-on: blocked`, `strict: false`, `offline: false`).
 - **Exit codes:** Symfony's own input errors (unknown option, unknown command) are mapped to 2 like the tool's usage errors; any unexpected exception is 3 with a one-line message (`-v` shows the trace).
 - **`--reporter` can name a file** (`--reporter=json:report.json`); `--output` writes the last reporter that has no file of its own. Text is the default reporter.
+- **Safe Markdown stays one line even with notes.** `DATA.unverified` is an info note on every run until the matrix is checked by hand, so "Safe with no findings" would almost never happen. Safe is the one line plus a collapsed Notes block; DATA and CONFIG info notes are also collapsed in Review and Blocked comments.
+- **Markdown is cut at 60,000 characters,** under GitHub's documented 65,536 character limit for comments. GitLab note and Bitbucket comment limits stay a "verify" item for the Phase 2 platform reporters.
 - **Generated matrix against `data/matrix.seed.json`** (seed read 2026-12-01; generated 2026-12-02 from Adobe's source). Adobe's source wins:
   - `2.4.7-p10` `elasticsearch`: seed `["7.17", "8"]`, Adobe `["8"]`.
   - `2.4.9` `installable.php`: seed `~8.3.0||~8.4.0||~8.5.0`; generated from `data/metapackages/2.4.9.json` (mirror.mage-os.org): the same value. `installable.php` is also filled for 62 other releases the seed left null.

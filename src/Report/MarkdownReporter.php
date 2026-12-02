@@ -28,8 +28,8 @@ final class MarkdownReporter implements ReporterInterface
     public function render(Report $report, bool $decorated): string
     {
         $verdict = Verdict::label($report->verdict);
-        if ($report->verdict === Verdict::SAFE && $report->findings === []) {
-            return sprintf("%s\nMagekwik FitCheck: Safe · %s · matrix data %s\n", self::MARKER, $report->magento->label(), $report->matrixGenerated);
+        if ($report->verdict === Verdict::SAFE) {
+            return $this->safe($report);
         }
 
         $out = [self::MARKER, sprintf('### Magekwik FitCheck: %s', $verdict), '', self::escape($report->summaryParts()), ''];
@@ -38,7 +38,15 @@ final class MarkdownReporter implements ReporterInterface
             $out[] = '';
         }
 
-        $primary = $report->primaryFindings();
+        $primary = [];
+        $notes = [];
+        foreach ($report->primaryFindings() as $finding) {
+            if ($finding->severity === Severity::INFO && !str_starts_with($finding->check, 'MK')) {
+                $notes[] = $finding;
+            } else {
+                $primary[] = $finding;
+            }
+        }
         if ($primary !== []) {
             array_push($out, ...$this->table($primary));
             $out[] = '';
@@ -55,6 +63,16 @@ final class MarkdownReporter implements ReporterInterface
             $out[] = 'Not caused by this change. Errors here count as Review, not Blocked' . ($report->strict ? ' (except with --strict).' : '.');
             $out[] = '';
             array_push($out, ...$this->table($existing));
+            $out[] = '';
+            $out[] = '</details>';
+            $out[] = '';
+        }
+        if ($notes !== []) {
+            $out[] = sprintf('<details><summary>Notes (%d)</summary>', count($notes));
+            $out[] = '';
+            foreach ($notes as $note) {
+                $out[] = sprintf('- **%s** %s. %s', $note->check, self::escape($note->title), self::escape(explode("\n", $note->fix)[0]));
+            }
             $out[] = '';
             $out[] = '</details>';
             $out[] = '';
@@ -78,6 +96,31 @@ final class MarkdownReporter implements ReporterInterface
         }
 
         return $text;
+    }
+
+    /**
+     * Safe is one line. Notes (info findings) go in a collapsed section so a Safe PR stays quiet.
+     */
+    private function safe(Report $report): string
+    {
+        $line = sprintf("%s\nMagekwik FitCheck: Safe · %s · matrix data %s", self::MARKER, self::escape($report->magento->label()), $report->matrixGenerated);
+        if ($report->findings === [] && $report->ignored === []) {
+            return $line . "\n";
+        }
+        $out = [$line, '', sprintf('<details><summary>Notes (%d)</summary>', count($report->findings) + count($report->ignored)), ''];
+        foreach ($report->ignored as $ignored) {
+            $out[] = sprintf('- Ignored by .magekwik-fitcheck.yml: **%s** %s. Reason: %s', self::escape(Json::string($ignored['check'] ?? null) ?? ''), self::escape(Json::string($ignored['title'] ?? null) ?? ''), self::escape(Json::string($ignored['reason'] ?? null) ?? ''));
+        }
+        foreach (array_slice($report->findings, 0, self::MAX_ROWS) as $finding) {
+            $out[] = sprintf('- **%s** %s. %s [Docs](%s)', $finding->check, self::escape($finding->title), self::escape(explode("\n", $finding->fix)[0]), $finding->docsUrl());
+        }
+        if (count($report->findings) > self::MAX_ROWS) {
+            $out[] = sprintf('- %d more in the JSON report.', count($report->findings) - self::MAX_ROWS);
+        }
+        $out[] = '';
+        $out[] = '</details>';
+
+        return implode("\n", $out) . "\n";
     }
 
     /**

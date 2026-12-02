@@ -57,9 +57,17 @@ The JSON report is a public contract. The hosted layer, the wrappers and other p
 }
 ```
 
+The full schema is `docs/report.schema.json`; `tests/Contract/ReportSchemaTest.php` validates every fixture's report against it.
+
 Notes:
 
 - `verdict`: `safe`, `review` or `blocked`.
+- `mode`: `check`, `scan` or `readiness`. Readiness reports add `target` and a `readiness` object (`target`, `target_requirements`, `modules` counts by status, and one entry per third-party module with `status` `ready`, `ready-after-update`, `blocked` or `unknown`).
+- `stack[].version` is `null` when the tag is unpinned or uses a variable that could not be resolved; `stack[].raw` is the value as written. `stack[].environment` is `ci`, `local`, `production`, `unknown` (a Dockerfile or base compose file) or `platform` (`config.platform.php`, not a runtime).
+- `lock.changed[].change` is `added`, `removed` or `changed`.
+- `findings[].check` is `MK001` to `MK010`, or `DATA` (notes about the matrix data) and `CONFIG` (for example an expired ignore rule). `findings[].details` holds extra data such as the full package list of a grouped finding.
+- `ignored[]` lists the ignore rule (`check`, `rule`, `service`, `package`, `file`, `reason`, `until`) and the finding it hid (`finding`, `title`, `fingerprint`).
+- In `scan` and `readiness`, `introduced` is `false` for every finding (there is no PR) and every error counts.
 - `fingerprint` lets the hosted layer and GitLab track a finding across runs.
 - No file contents, no secrets, no environment variables appear in the report.
 - `lock.changed` lists names and versions only.
@@ -91,9 +99,13 @@ Magento Open Source 2.4.7-p3 · 2 errors, 1 warning · matrix data 2026-11-20
 <sub>Checked by magekwik-fitcheck 1.0.0. Runs in your CI; no code leaves your runner.</sub>
 ```
 
-Safe with no findings is a single line: `Magekwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-11-20`.
+Safe is a single line: `Magekwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-11-20`. When there are notes (info findings) or ignored findings, they follow in one collapsed `<details>` block, so a Safe PR stays quiet.
 
-Limit the table to 20 rows and say how many more are in the JSON artifact. Stay under each platform's comment size limit (verify the limits; truncate with a note).
+In `check` mode the main table holds what the PR introduced; when that is nothing, the comment says "This change introduces no new problems." Notes about the data (`DATA` info findings) go in a collapsed Notes block.
+
+Limit the table to 20 rows and say how many more are in the JSON artifact. The Markdown is cut at 60,000 characters with a note, below GitHub's 65,536 character comment limit. The GitLab and Bitbucket limits are still to verify in Phase 2 with the platform reporters.
+
+`--reporter=markdown:summary.md` (or `--reporter=markdown --output=summary.md`) writes it to a file.
 
 ## Text (terminal)
 
