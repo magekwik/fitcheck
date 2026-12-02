@@ -13,6 +13,7 @@ final class CheckRegistry
     {
         return [
             new MK001PlatformMatrix(),
+            new MK003LockIntegrity(),
         ];
     }
 
