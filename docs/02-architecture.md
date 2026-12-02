@@ -43,8 +43,8 @@ Images: `ghcr.io/magekwik/fitcheck` (main) and `magekwik/fitcheck-pipe` on Docke
 | --- | --- |
 | `magento/product-community-edition` | Magento Open Source, version = package version |
 | `magento/product-enterprise-edition` | Adobe Commerce, version = package version |
-| `magento/magento-cloud-metapackage` | Adobe Commerce on cloud; resolve to the enterprise edition version it requires |
-| `mage-os/product-community-edition` | Mage-OS; map to upstream with `distributions.mage-os` in the matrix (verify: Mage-OS release notes mention an `extra.magento_version` field, which would be a better source if it is in the lock) |
+| `magento/magento-cloud-metapackage` | Adobe Commerce on cloud; the `magento/product-enterprise-edition` entry in the same lock wins, else the cloud metapackage's own version |
+| `mage-os/product-community-edition` | Mage-OS; upstream version from the package's `extra.magento_version` in the lock, else `distributions.mage-os` in the matrix |
 
 Fallbacks: `magento/magento2-base` version, then `magento/framework` version mapped through the matrix. If nothing matches, the version is `unknown` and rule 1 in `CONTRIBUTING.md` applies.
 
@@ -53,22 +53,22 @@ Fallbacks: `magento/magento2-base` version, then `magento/framework` version map
 | Source | What to read |
 | --- | --- |
 | `.magekwik-fitcheck.yml` `environments:` | Declared versions; highest trust |
-| `Dockerfile`, `Dockerfile.*`, `docker/**/Dockerfile` | `FROM php:8.3-fpm`, `FROM mariadb:10.11` and so on, including `ARG` defaults used in `FROM` |
-| `docker-compose*.yml`, `compose*.yml` | `services.*.image` |
+| `Dockerfile`, `Dockerfile.*`, `*.Dockerfile` anywhere (up to five levels deep) | `FROM php:8.3-fpm`, `FROM mariadb:10.11` and so on, including `ARG` defaults used in `FROM`, and `COPY --from=composer:2.8` |
+| `docker-compose*.yml`, `compose*.yml` | `services.*.image`, with variables from the `.env` beside the file and inline defaults |
 | `.github/workflows/*.yml` | `shivammathur/setup-php` `php-version`, `services.*.image`, `container.image`, matrix values |
 | `.gitlab-ci.yml` (and local includes) | `image`, `services` |
 | `bitbucket-pipelines.yml` | `image`, `definitions.services.*.image` |
-| `.magento.app.yaml`, `.platform.app.yaml` | `type: php:8.3`; `.magento/services.yaml` service `type: mariadb:10.11` and so on |
+| `.magento.app.yaml`, `.platform.app.yaml` | `type: php:8.3`, `dependencies.php.composer/composer`; `.magento/services.yaml` service `type: mariadb:10.11` and so on (`mysql` is MariaDB on Cloud) |
 | `.ddev/config.yaml` | `php_version`, `database.type` and `database.version`, add-on compose files |
-| Warden `.env` | `PHP_VERSION`, `MARIADB_VERSION`, `OPENSEARCH_VERSION`, `REDIS_VERSION`, `VALKEY_VERSION`, `RABBITMQ_VERSION`, `VARNISH_VERSION`, `COMPOSER_VERSION` (verify names against Warden docs) |
-| `composer.json` | `config.platform.php`; root `require.php` |
+| Warden `.env` (with `WARDEN_ENV_TYPE`) | `PHP_VERSION`, `COMPOSER_VERSION`, `MYSQL_DISTRIBUTION` + `MYSQL_DISTRIBUTION_VERSION` (or `MARIADB_VERSION`), `OPENSEARCH_VERSION`, `ELASTICSEARCH_VERSION`, `REDIS_VERSION`, `VALKEY_VERSION`, `RABBITMQ_VERSION`, `VARNISH_VERSION`; skipped when `WARDEN_<SERVICE>=0` (checked against Warden's source, see `DECISIONS.md`) |
+| `composer.json` | `config.platform.php` (hint `platform`: what the lock was resolved for, used by MK002 drift, not a runtime) |
 | `.php-version`, `.tool-versions` | PHP version |
 
 Image name to service mapping lives in data, not code (`data/images.json`): `mariadb`, `bitnami/mariadb`, `mysql`, `percona`, `opensearchproject/opensearch`, `elasticsearch`, `redis`, `valkey/valkey`, `rabbitmq`, `varnish`, `nginx`, `composer`, `php`, plus common Magento dev images (verify the list on real repos during field tests).
 
 Tags are normalised: `10.11.6-jammy` to `10.11.6`; `latest` and untagged images become a Review finding ("cannot verify an unpinned image").
 
-Environment hints: files under `.github`, `.gitlab-ci.yml`, `bitbucket-pipelines.yml` are `ci`; `docker-compose.override.yml`, `.ddev`, Warden are `local`; `.magento*` is `production`; the config file sets its own. Severity can depend on the hint (see `03-checks.md`).
+Environment hints: files under `.github`, `.gitlab-ci.yml` (and its local includes), `bitbucket-pipelines.yml` are `ci`; `docker-compose.override.yml`, `docker-compose.dev.yml`, `docker-compose.local.yml`, `.ddev`, Warden, `.php-version` and `.tool-versions` are `local`; `.magento*` and `.platform*` are `production`; other Dockerfiles and compose files are `unknown` (full severity); the config file sets its own from the environment name. Severity can depend on the hint (see `03-checks.md`).
 
 ### 2. Diff
 

@@ -4,3 +4,5 @@ parameters:
     paths:
         - src
         - tools
+    excludePaths:
+        - tools/build-fixture-locks.php

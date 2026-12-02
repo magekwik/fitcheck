@@ -40,12 +40,15 @@ final class ContentHash
         }
         $relevant = array_intersect_key($content, self::RELEVANT_KEYS);
         $config = is_array($content['config'] ?? null) ? $content['config'] : [];
+        $relevantConfig = [];
         if (isset($config['platform'])) {
-            $relevant['config']['platform'] = $config['platform'];
+            $relevantConfig['platform'] = $config['platform'];
+            $relevant['config'] = $relevantConfig;
         }
         $hashes = [self::hash($relevant)];
         if (isset($config['policy'])) {
-            $relevant['config']['policy'] = $config['policy'];
+            $relevantConfig['policy'] = $config['policy'];
+            $relevant['config'] = $relevantConfig;
             array_unshift($hashes, self::hash($relevant));
         }
 
