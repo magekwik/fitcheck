@@ -1,0 +1,8 @@
+{
+  "exchanges": [
+    {
+      "request": {"method": "GET", "url": "https://gitlab.example.com/api/v4/projects/123/merge_requests/7/notes?per_page=100&page=1"},
+      "response": {"status": 401, "body": {"message": "401 Unauthorized"}}
+    }
+  ]
+}

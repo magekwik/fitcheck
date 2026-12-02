@@ -20,8 +20,11 @@ use Magekwik\FitCheck\Detect\ImageMap;
 use Magekwik\FitCheck\Detect\MagentoDetector;
 use Magekwik\FitCheck\Detect\RepoStateBuilder;
 use Magekwik\FitCheck\Engine\Engine;
+use Magekwik\FitCheck\Http\StreamHttpClient;
 use Magekwik\FitCheck\Repo\GitException;
 use Magekwik\FitCheck\Repo\PathFilter;
+use Magekwik\FitCheck\Report\Platform\PlatformContext;
+use Magekwik\FitCheck\Report\Platform\PlatformReporter;
 use Magekwik\FitCheck\Report\Report;
 use Magekwik\FitCheck\Report\ReporterRegistry;
 use Magekwik\FitCheck\Support\Clock;
@@ -45,7 +48,7 @@ abstract class AbstractRunCommand extends Command
     {
         $this
             ->addOption('working-dir', 'd', InputOption::VALUE_REQUIRED, 'The store repository to check', '.')
-            ->addOption('reporter', 'r', InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Output format: text, markdown or json. Repeat for several. Add :FILE to write one to a file (json:report.json)')
+            ->addOption('reporter', 'r', InputOption::VALUE_REQUIRED | InputOption::VALUE_IS_ARRAY, 'Output: text, markdown, json, github, gitlab, bitbucket or auto (the CI platform it runs on). Repeat for several. Add :FILE to write text, markdown or json to a file (json:report.json)')
             ->addOption('output', 'o', InputOption::VALUE_REQUIRED, 'Write the last reporter\'s output to this file instead of the terminal')
             ->addOption('fail-on', null, InputOption::VALUE_REQUIRED, 'When to exit 1: blocked (default), review or never')
             ->addOption('strict', null, InputOption::VALUE_NONE, 'Count problems already on the base branch in full')
@@ -60,7 +63,8 @@ abstract class AbstractRunCommand extends Command
         $errorOutput = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
         try {
             $setup = $this->setup($input);
-            $reporters = (new ReporterRegistry())->select(Options::strings($input, 'reporter'), Options::string($input, 'output'));
+            $env = PlatformContext::processEnv();
+            $reporters = (new ReporterRegistry())->select(Options::strings($input, 'reporter'), Options::string($input, 'output'), $env);
             $engine = new Engine(
                 $setup->matrix,
                 $setup->eol,
@@ -73,7 +77,15 @@ abstract class AbstractRunCommand extends Command
             );
             $report = $this->produce($engine, $setup, $input, $output);
             foreach ($reporters as [$reporter, $file]) {
-                if ($file === null) {
+                if ($reporter instanceof PlatformReporter) {
+                    // Reporter failures never change the exit code: one notice line, then carry on.
+                    $platform = new PlatformContext($env, new StreamHttpClient(), $setup->workingDir, $errorOutput);
+                    try {
+                        $reporter->publish($report, $platform, $output);
+                    } catch (\Throwable $e) {
+                        $platform->notice(sprintf('The %s reporter failed (%s). The verdict and exit code are unchanged.', $reporter->name(), $e->getMessage()));
+                    }
+                } elseif ($file === null) {
                     $output->write($reporter->render($report, $output->isDecorated()), false, $output->isDecorated() ? OutputInterface::OUTPUT_NORMAL : OutputInterface::OUTPUT_RAW);
                 } elseif (@file_put_contents($file, $reporter->render($report, false)) === false) {
                     throw new UsageException(sprintf('Cannot write %s.', $file));

@@ -2,7 +2,9 @@
 
 One CLI, three thin wrappers. A wrapper does four things: makes the base ref available, runs `magekwik-fitcheck check`, passes platform variables through, and nothing else. All logic lives in the CLI's platform reporters.
 
-Facts below were checked against vendor docs on 1 Dec 2026 unless marked "verify". Check them again before release; platform details move.
+Facts below were checked against vendor docs on 1 Dec 2026, and the "verify" items again on 2 Dec 2026 with the URLs in `DECISIONS.md` (Phase 2). Check them again before each release; platform details move.
+
+All three platform reporters are in the CLI (`--reporter=github|gitlab|bitbucket|auto`), tested against recorded API exchanges. The wrappers in `wrappers/` call the image's `fitcheck-ci` entrypoint, which makes the base ref available and runs `check` (or `scan` outside a PR).
 
 ## Shared reporter behaviour
 
@@ -96,7 +98,7 @@ include:
   - component: gitlab.com/magekwik/fitcheck/check@1
 ```
 
-**No-token path:** write `gl-code-quality-report.json` in GitLab's Code Quality format (array of objects with `description`, `check_name`, `fingerprint`, `severity`, `location.path`, `location.lines.begin`). It shows in the merge request widget. Severity map: error to `critical`, warning to `major`, info to `info`. Verify the format against GitLab's current Code Quality docs. Also print the text report to the job log.
+**No-token path:** write `gl-code-quality-report.json` in GitLab's Code Quality format (array of objects with `description`, `check_name`, `fingerprint`, `severity`, `location.path`, `location.lines.begin`). It shows in the merge request widget. Severity map: error to `critical`, warning to `major`, info to `info`. Checked against GitLab's Code Quality docs on 2 Dec 2026: a single JSON array, paths without `./`. Findings without a file are anchored to `composer.json` line 1. Also print the text report to the job log.
 
 **Comment path:** the CI job token can only read merge request notes, not create them. Posting needs a project or group access token with `api` scope, supplied as a masked CI/CD variable `MAGEKWIK_GITLAB_TOKEN`. API: `POST /projects/:id/merge_requests/:iid/notes`, update with `PUT .../notes/:note_id`, using `CI_API_V4_URL`, `CI_PROJECT_ID`, `CI_MERGE_REQUEST_IID`. Without the token, skip silently after one notice line.
 
@@ -131,7 +133,7 @@ variables:
     default: '.'
 ```
 
-Verify the allowed `category` values against Atlassian's list before publishing.
+`Code quality` is one of Atlassian's allowed categories (checked 2 Dec 2026).
 
 `pipe.sh` (sketch):
 
@@ -150,9 +152,9 @@ exec magekwik-fitcheck scan --reporter=bitbucket --fail-on="${FAIL_ON:-blocked}"
 
 Usage, two ways (both supported by Bitbucket): `pipe: docker://magekwik/fitcheck-pipe:1` or, with the pipe repo hosted on Bitbucket, `pipe: magekwik/fitcheck-pipe:1.0.0`.
 
-**Variables used** (verify names against Bitbucket's variables reference): `BITBUCKET_WORKSPACE`, `BITBUCKET_REPO_SLUG`, `BITBUCKET_COMMIT`, `BITBUCKET_PR_ID`, `BITBUCKET_PR_DESTINATION_BRANCH`, `BITBUCKET_CLONE_DIR`. Pull request variables exist only in `pull-requests:` pipelines.
+**Variables used** (checked against Bitbucket's variables reference on 2 Dec 2026): `BITBUCKET_WORKSPACE`, `BITBUCKET_REPO_SLUG`, `BITBUCKET_COMMIT`, `BITBUCKET_PR_ID`, `BITBUCKET_PR_DESTINATION_BRANCH`, `BITBUCKET_CLONE_DIR`. Pull request variables exist only in `pull-requests:` pipelines.
 
-**No-token path:** Code Insights. Create a report on the commit with `PUT /2.0/repositories/{workspace}/{repo}/commit/{commit}/reports/magekwik-fitcheck` and add annotations (one per finding with a file) under `/annotations`. Inside Pipelines, requests sent through the proxy that runs with every pipeline need no credentials: `http://localhost:29418` from a step script, `http://host.docker.internal:29418` from inside a pipe container, and the API URL uses `http://` when going through the proxy. Report fields: `title`, `details`, `report_type` (`TEST` or `BUG`), `result` (`PASSED` or `FAILED`), `reporter`, and up to a few `data` items (verdict, errors, warnings, Magento version). Verify limits and field names against the Reports API reference.
+**No-token path:** Code Insights. Create a report on the commit with `PUT /2.0/repositories/{workspace}/{repo}/commit/{commit}/reports/magekwik-fitcheck` and add annotations (one per finding with a file) under `/annotations`. Inside Pipelines, requests sent through the proxy that runs with every pipeline need no credentials: `http://localhost:29418` from a step script, `http://host.docker.internal:29418` from inside a pipe container, and the API URL uses `http://` when going through the proxy. Report fields: `title`, `details`, `report_type` (`TEST` or `BUG`), `result` (`PASSED` or `FAILED`), `reporter`, and up to a few `data` items (verdict, errors, warnings, Magento version). Checked on 2 Dec 2026: at most 10 `data` items, 100 annotations per request and 1,000 per report; `result` is `FAILED` only for Blocked.
 
 **Comment path:** `POST /2.0/repositories/{workspace}/{repo}/pullrequests/{id}/comments` with a repository access token in `BITBUCKET_ACCESS_TOKEN` (scope: pull requests write). Optional.
 

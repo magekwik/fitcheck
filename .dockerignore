@@ -1,2 +1,3 @@
 *
 !build/magekwik-fitcheck.phar
+!docker/fitcheck-ci

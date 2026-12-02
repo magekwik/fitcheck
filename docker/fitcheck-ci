@@ -1,0 +1,66 @@
+#!/bin/sh
+# Magekwik FitCheck CI entrypoint, shared by the GitHub Action, the GitLab component and the
+# Bitbucket Pipe. It does what a wrapper must do (docs/05-platforms.md): trust the checkout,
+# make the base ref available, then run the CLI. All checking and reporting is in the CLI.
+#
+# Environment:
+#   FITCHECK_COMMAND      check (default) or scan; check falls back to scan outside a PR or MR
+#   FITCHECK_WORKING_DIR  directory to check (default .)
+#   FITCHECK_FAIL_ON      blocked (default), review or never
+#   FITCHECK_REPORTER     reporter (default auto)
+#   FITCHECK_BASE_REF     base to compare with; detected from the CI platform when empty
+#   FITCHECK_ARGS         extra flags, space separated (for example "--strict --advisories")
+# Extra arguments are passed to magekwik-fitcheck.
+set -eu
+
+COMMAND="${FITCHECK_COMMAND:-check}"
+WORKDIR="${FITCHECK_WORKING_DIR:-.}"
+FAIL_ON="${FITCHECK_FAIL_ON:-blocked}"
+REPORTER="${FITCHECK_REPORTER:-auto}"
+BASE="${FITCHECK_BASE_REF:-}"
+
+# Checkouts are owned by another user inside containers.
+git config --global --add safe.directory '*' 2>/dev/null || true
+
+fetch() {
+    # $1: what to fetch, $2: local ref to store it under (optional)
+    if [ -n "${2:-}" ]; then
+        git -C "$WORKDIR" fetch --no-tags --depth=1 origin "+$1:$2" >/dev/null 2>&1
+    else
+        git -C "$WORKDIR" fetch --no-tags --depth=1 origin "$1" >/dev/null 2>&1
+    fi
+}
+
+has_commit() {
+    git -C "$WORKDIR" rev-parse --verify --quiet "$1^{commit}" >/dev/null 2>&1
+}
+
+if [ "$COMMAND" = "check" ] && [ -z "$BASE" ]; then
+    if [ -n "${GITHUB_BASE_REF:-}" ]; then
+        # pull_request checkouts are the merge of the PR into the base tip: compare with the tip.
+        BASE="refs/remotes/origin/$GITHUB_BASE_REF"
+        has_commit "$BASE" || fetch "refs/heads/$GITHUB_BASE_REF" "$BASE" || true
+    elif [ -n "${CI_MERGE_REQUEST_DIFF_BASE_SHA:-}" ]; then
+        # Merge request pipelines run on the source branch: compare with the merge base.
+        BASE="$CI_MERGE_REQUEST_DIFF_BASE_SHA"
+        has_commit "$BASE" || fetch "$BASE" || fetch "refs/heads/${CI_MERGE_REQUEST_TARGET_BRANCH_NAME:-}" || true
+    elif [ -n "${BITBUCKET_PR_DESTINATION_BRANCH:-}" ]; then
+        BASE="refs/remotes/origin/$BITBUCKET_PR_DESTINATION_BRANCH"
+        has_commit "$BASE" || fetch "refs/heads/$BITBUCKET_PR_DESTINATION_BRANCH" "$BASE" || true
+    fi
+fi
+
+if [ "$COMMAND" = "check" ]; then
+    if [ -z "$BASE" ]; then
+        echo "Magekwik FitCheck: not a pull request or merge request, so scanning the repo as it stands."
+        COMMAND=scan
+    else
+        set -- --base-ref="$BASE" "$@"
+    fi
+fi
+
+# Word splitting is intended: FITCHECK_ARGS holds several flags.
+# shellcheck disable=SC2086
+set -- ${FITCHECK_ARGS:-} "$@"
+
+exec magekwik-fitcheck "$COMMAND" --working-dir="$WORKDIR" --fail-on="$FAIL_ON" --reporter="$REPORTER" "$@"
