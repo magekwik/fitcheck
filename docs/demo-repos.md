@@ -26,7 +26,7 @@ Expected: the "Magekwik FitCheck" check fails; an error annotation on `docker-co
 
 1. `tools/demo-repo.sh gitlab ../fitcheck-demo-gitlab`
 2. Create the public project `magekwik/fitcheck-demo` on GitLab.com, empty.
-3. Optional, for the merge request note: create a personal access token with the `api` scope (User settings > Access tokens; project access tokens need Premium on GitLab.com), and add it as a masked CI/CD variable `MAGEKWIK_GITLAB_TOKEN`.
+3. Optional, for the merge request note: create a personal access token with the `api` scope (User settings > Access tokens; project access tokens need Premium on GitLab.com), and add it as a masked CI/CD variable `MAGEKWIK_GITLAB_TOKEN`. Untick Protected: the merge request branch is not protected, so a protected variable never reaches its pipeline.
 4. Push `main` first and wait for its pipeline to finish: it creates the Code Quality baseline the merge request widget compares with.
 5. Push `renovate/mariadb-11.x` and open a merge request to `main` with the same title. Leave it open.
 
