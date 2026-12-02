@@ -256,7 +256,7 @@ $fixtures = [
     'os-2.4.7-renovate-mariadb-bump' => ['base' => $os247, 'head' => $os247],
     'os-2.4.7-existing-problem' => ['base' => $os247, 'head' => $os247],
     'os-2.4.8-php-drift' => ['version' => '2.4.8-p3', 'php' => '8.4.0', 'packages' => ['fooman/emailattachments-implementation-m2' => '107.4.0']],
-    'os-2.4.7-platform-drift' => $os247 + ['json' => ['config' => ['platform' => ['php' => '8.1.0']]]],
+    'os-2.4.7-platform-drift' => ['php' => '8.1.0'] + $os247 + ['json' => ['config' => ['platform' => ['php' => '8.1.0']]]],
     'os-2.4.7-stale-lock' => ['base' => $os247, 'head' => $os247 + ['stale_require' => ['fooman/emailattachments-implementation-m2' => '^107.5']]],
     'os-2.4.7-hand-edited-lock' => $os247 + ['hand_edit' => ['guzzlehttp/guzzle' => '6.5.8']],
     'os-2.4.7-to-2.4.8-upgrade' => ['base' => $os247 + ['php' => '8.2.0'], 'head' => ['version' => '2.4.8-p3', 'php' => '8.2.0']],
