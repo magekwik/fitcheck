@@ -10,6 +10,7 @@ flags are the public API.
 ### Changed
 
 - Workflows, the README examples and the GitHub demo use `actions/checkout@v7` (Node.js 24). v4 ran on Node.js 20, which GitHub now flags as deprecated.
+- The Renovate preset moved to its own repository, `github>magekwik/renovate-config-magento`, and MK010's fix text names it. `github>magekwik/fitcheck//presets/renovate/magento` still works: it now extends the new preset.
 
 ## [1.0.2] - 2026-12-02
 

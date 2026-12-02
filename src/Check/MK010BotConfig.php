@@ -25,8 +25,8 @@ final class MK010BotConfig implements CheckInterface
         '.renovaterc', '.renovaterc.json', '.renovaterc.jsonc', '.renovaterc.json5',
     ];
 
-    /** The Magekwik Renovate preset (presets/renovate/magento.json in this repository). */
-    public const RENOVATE_PRESET = 'github>magekwik/fitcheck//presets/renovate/magento';
+    /** The Magekwik Renovate preset (github.com/magekwik/renovate-config-magento, file default.json). */
+    public const RENOVATE_PRESET = 'github>magekwik/renovate-config-magento';
 
     /** The Dependabot snippet (presets/dependabot/magento.yml in this repository). */
     public const DEPENDABOT_SNIPPET = 'https://github.com/magekwik/fitcheck/blob/main/presets/dependabot/magento.yml';

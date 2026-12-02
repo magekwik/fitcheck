@@ -130,7 +130,7 @@ docker run --rm -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 check --base-ref=orig
 
 ### Keep the bots in line
 
-Renovate: `"extends": ["github>magekwik/fitcheck//presets/renovate/magento"]`. Dependabot: copy the ignore rules from [presets/dependabot/magento.yml](presets/dependabot/magento.yml). See [MK010](docs/checks/MK010.md).
+Renovate: `"extends": ["github>magekwik/renovate-config-magento"]` ([magekwik/renovate-config-magento](https://github.com/magekwik/renovate-config-magento)). Dependabot: copy the ignore rules from [presets/dependabot/magento.yml](presets/dependabot/magento.yml). See [MK010](docs/checks/MK010.md).
 
 ## Commands
 

@@ -1,32 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Magekwik FitCheck preset for Magento 2 stores: upgrade Magento as a whole, and let the Magento release decide database, search, cache and PHP versions. Use: \"extends\": [\"github>magekwik/fitcheck//presets/renovate/magento\"]",
-  "packageRules": [
-    {
-      "description": "Magento and Mage-OS are upgraded as one release, on purpose. Single magento/* or mage-os/* updates break the metapackage (FitCheck MK004.partial).",
-      "matchDatasources": ["packagist"],
-      "matchPackageNames": ["magento/**", "mage-os/**"],
-      "enabled": false
-    },
-    {
-      "description": "PHP, database, search and cache images must stay on versions the Magento release supports (FitCheck MK001). Patch updates stay on; minor and major updates move with the Magento upgrade.",
-      "matchDatasources": ["docker"],
-      "matchPackageNames": [
-        "php",
-        "mariadb",
-        "mysql",
-        "percona",
-        "opensearchproject/opensearch",
-        "elasticsearch",
-        "docker.elastic.co/elasticsearch/elasticsearch",
-        "redis",
-        "valkey/valkey",
-        "rabbitmq",
-        "varnish",
-        "composer"
-      ],
-      "matchUpdateTypes": ["major", "minor"],
-      "enabled": false
-    }
-  ]
+  "description": "Moved to github.com/magekwik/renovate-config-magento. Use: \"extends\": [\"github>magekwik/renovate-config-magento\"]. This path stays so configs that extend github>magekwik/fitcheck//presets/renovate/magento keep working.",
+  "extends": ["github>magekwik/renovate-config-magento"]
 }

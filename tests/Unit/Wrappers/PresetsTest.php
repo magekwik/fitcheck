@@ -10,24 +10,28 @@ use Symfony\Component\Yaml\Yaml;
 
 /**
  * The Renovate preset and the Dependabot snippet, and MK010 pointing at them.
- * Both files were validated against renovate-schema.json and SchemaStore's dependabot-2.0.json on
- * 2026-12-02; these offline tests keep the parts MK010 relies on.
+ * The preset's rules live in github.com/magekwik/renovate-config-magento, whose CI validates them;
+ * the Dependabot snippet was validated against SchemaStore's dependabot-2.0.json on 2026-12-02.
  */
 final class PresetsTest extends CheckTestCase
 {
     private const ROOT = __DIR__ . '/../../..';
 
-    public function testRenovatePresetIsWhereMk010SaysAndSilencesItself(): void
+    public function testRenovatePresetSilencesMk010(): void
     {
-        $path = self::ROOT . '/' . str_replace('github>magekwik/fitcheck//', '', MK010BotConfig::RENOVATE_PRESET) . '.json';
-        $preset = json_decode((string) file_get_contents($path), true);
-        self::assertIsArray($preset);
-        $names = array_merge(...array_map(static fn(array $r): array => $r['matchPackageNames'], $preset['packageRules']));
-        self::assertContains('magento/**', $names);
-        self::assertContains('mage-os/**', $names);
-        self::assertContains('mariadb', $names);
-
+        self::assertSame('github>magekwik/renovate-config-magento', MK010BotConfig::RENOVATE_PRESET);
         $files = ['renovate.json' => (string) json_encode(['extends' => ['config:recommended', MK010BotConfig::RENOVATE_PRESET]]), 'docker-compose.yml' => "services: {}\n"];
+        self::assertSame([], self::rules(new MK010BotConfig(), self::context(self::state('2.4.7-p3', [], [], $files))));
+    }
+
+    /** The old in-repo path keeps working for configs written against 1.0.x: it only extends the preset. */
+    public function testOldPresetPathExtendsThePreset(): void
+    {
+        $old = json_decode((string) file_get_contents(self::ROOT . '/presets/renovate/magento.json'), true);
+        self::assertIsArray($old);
+        self::assertSame([MK010BotConfig::RENOVATE_PRESET], $old['extends']);
+        self::assertArrayNotHasKey('packageRules', $old);
+        $files = ['renovate.json' => '{"extends": ["github>magekwik/fitcheck//presets/renovate/magento"]}', 'Dockerfile' => 'FROM php:8.3'];
         self::assertSame([], self::rules(new MK010BotConfig(), self::context(self::state('2.4.7-p3', [], [], $files))));
     }
 
