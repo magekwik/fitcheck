@@ -1,0 +1,151 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0B1F44;--deep:#071530;--ink:#F1F4FA;--body:#B9C5DC;--dim:#7E8DAA;--line:#1D2E52;--green:#22C55E;--red:#F87171;--redbg:#3A1418;--sans:Inter,sans-serif;--mono:"IBM Plex Mono",monospace}
+  *{box-sizing:border-box;margin:0}
+  body{background:#333;font-family:var(--sans)}
+  .card{position:relative;overflow:hidden;background:var(--navy);color:var(--ink);display:flex;flex-direction:column}
+  .card::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;pointer-events:none}
+  .lock{display:flex;align-items:center;gap:14px;position:relative}
+  .lock img{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 2px #2B3F68}
+  .wm{font-weight:800;font-size:38px;letter-spacing:-.035em}
+  .wm span{color:var(--green)}
+  .by{font-size:17px;color:var(--dim);border-left:2px solid #2B3F68;padding-left:14px;margin-left:4px}
+  .by b{color:var(--ink);font-weight:650}
+  .mk{height:30px}
+  .url{font:500 20px var(--mono);color:var(--body)}
+  .foot{display:flex;justify-content:space-between;align-items:center;position:relative}
+  h1{font-weight:800;letter-spacing:-.035em;line-height:1.02;position:relative}
+  h1 span{color:var(--green)}
+  .lead{color:var(--body);line-height:1.4;position:relative}
+  /* verdict panel */
+  .panel{background:#0D1A35;border:2px solid #2B3F68;border-radius:14px;position:relative;overflow:hidden}
+  .ph{padding:18px 22px;border-bottom:2px solid var(--line)}
+  .k{font:500 15px var(--mono);color:var(--dim)}
+  .pt{font-weight:650;font-size:22px;margin-top:6px}
+  .diff{margin:18px 22px;border:2px solid var(--line);border-radius:8px;font:500 20px/1.9 var(--mono);overflow:hidden}
+  .rm{background:#3A1418;color:#F87171;padding:0 14px}.ad{background:#0E2A22;color:#4ADE80;padding:0 14px}
+  .v{margin:0 22px 22px;border:2px solid rgba(248,113,113,.45);background:var(--redbg);border-radius:8px;padding:16px 18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#1A0507;font:600 16px var(--mono);letter-spacing:.05em;padding:5px 12px;border-radius:4px}
+  .vm{font-weight:700;font-size:23px;margin-top:12px;line-height:1.3}
+  .meta{font:500 16px/1.6 var(--mono);color:var(--body);margin-top:8px}
+  .meta b{white-space:nowrap}
+  .meta b{color:var(--ink);font-weight:500}
+  /* stats */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;position:relative}
+  .stat{border:2px solid #2B3F68;border-radius:12px;padding:26px 28px;background:rgba(13,26,53,.7)}
+  .stat b{display:block;font-size:96px;font-weight:800;letter-spacing:-.05em;line-height:1}
+  .stat span{display:block;margin-top:12px;font:500 21px var(--mono);color:var(--body)}
+  .stat.g b{color:var(--green)}
+  /* list */
+  .list{position:relative;display:grid;gap:16px}
+  .row{display:grid;grid-template-columns:118px 1fr;gap:18px;align-items:start;border:2px solid #2B3F68;border-radius:12px;padding:20px 22px;background:rgba(13,26,53,.7)}
+  .row .id{font:600 19px var(--mono);color:var(--green)}
+  .row p{font-size:24px;line-height:1.35;color:var(--ink);font-weight:550}
+  .pill{display:inline-block;font:600 18px var(--mono);border:2px solid #2B3F68;border-radius:6px;padding:8px 14px;color:var(--ink)}
+  .cmd{font:500 21px/1.6 var(--mono);background:#050C1C;border:2px solid #2B3F68;border-radius:12px;padding:22px 26px;color:#E6EDF8;position:relative}
+  .cmd .p{color:var(--dim)}
+  .tick{display:flex;gap:14px;align-items:flex-start;font-size:25px;line-height:1.35;color:var(--ink);font-weight:550}
+  .tick i{flex:none;width:30px;height:30px;border-radius:6px;background:var(--green);color:var(--navy);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:19px;margin-top:2px}
+  .slide-n{font:500 18px var(--mono);color:var(--dim)}
+</style></head><body>
+
+<!-- 1. Wide hero, 1200x627 (LinkedIn) -->
+<div id="hero-li" class="card" style="width:1200px;height:627px;padding:52px 60px;display:grid;grid-template-columns:1fr 520px;gap:48px;align-items:center">
+  <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;position:relative">
+    <div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span><span class="by">by <b>MageKwik</b></span></div>
+    <div>
+      <h1 style="font-size:78px">Know before<br>you <span>merge</span>.</h1>
+      <p class="lead" style="font-size:24px;margin-top:22px;max-width:520px">Every Magento 2 pull request, checked against Adobe's compatibility matrix.</p>
+    </div>
+    <div class="url">magekwik.com/fitcheck</div>
+  </div>
+  <div class="panel">
+    <div class="ph"><div class="k">Pull request · opened by Renovate</div><div class="pt">update mariadb docker tag to v11.6</div></div>
+    <div class="diff"><div class="rm">- image: mariadb:10.6.21</div><div class="ad">+ image: mariadb:11.6</div></div>
+    <div class="v"><span class="chip">✕ BLOCKED</span><div class="vm">MariaDB 11.6 is not supported by Magento <span style="white-space:nowrap">2.4.7-p3</span>.</div><div class="meta">Supported: <b>MariaDB 10.6</b><br>Found in <b>docker-compose.yml:7</b></div></div>
+  </div>
+</div>
+
+<!-- 2. Wide hero, 1600x900 (X) -->
+<div id="hero-x" class="card" style="width:1600px;height:900px;padding:72px 84px;display:grid;grid-template-columns:1fr 700px;gap:64px;align-items:center">
+  <div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;position:relative">
+    <div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span><span class="by">by <b>MageKwik</b></span></div>
+    <div>
+      <h1 style="font-size:104px">Know before<br>you <span>merge</span>.</h1>
+      <p class="lead" style="font-size:32px;margin-top:28px;max-width:680px">Every Magento 2 pull request, checked against Adobe's compatibility matrix. Safe, Review or Blocked, with the fix.</p>
+    </div>
+    <div class="url" style="font-size:26px">magekwik.com/fitcheck</div>
+  </div>
+  <div class="panel" style="zoom:1.3">
+    <div class="ph"><div class="k">Pull request · opened by Renovate</div><div class="pt">update mariadb docker tag to v11.6</div></div>
+    <div class="diff"><div class="rm">- image: mariadb:10.6.21</div><div class="ad">+ image: mariadb:11.6</div></div>
+    <div class="v"><span class="chip">✕ BLOCKED</span><div class="vm">MariaDB 11.6 is not supported by Magento <span style="white-space:nowrap">2.4.7-p3</span>.</div><div class="meta">Supported: <b>MariaDB 10.6</b><br>Found in <b>docker-compose.yml:7</b></div></div>
+  </div>
+</div>
+
+<!-- 3. Link preview, 1200x630 -->
+<div id="og" class="card" style="width:1200px;height:630px;padding:56px 64px;justify-content:space-between">
+  <div class="foot"><div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span><span class="by">by <b>MageKwik</b></span></div><span class="pill">Free · MIT · runs in your CI</span></div>
+  <div style="position:relative">
+    <h1 style="font-size:96px">Know before you <span>merge</span>.</h1>
+    <p class="lead" style="font-size:30px;margin-top:22px;max-width:960px">Every Magento 2 pull request checked against Adobe's compatibility matrix. One verdict: Safe, Review or Blocked, with the file, the line and the fix.</p>
+  </div>
+  <div class="foot"><span class="url" style="font-size:24px">magekwik.com/fitcheck</span><span class="k" style="font-size:20px">GitHub · GitLab · Bitbucket</span></div>
+</div>
+
+<!-- 4. Carousel, 1080x1350 -->
+<div id="s1" class="card" style="width:1080px;height:1350px;padding:80px 76px;justify-content:space-between">
+  <div class="foot"><div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span></div><span class="slide-n">1 / 4</span></div>
+  <div style="position:relative">
+    <p class="k" style="font-size:24px;margin-bottom:24px">// a routine Renovate pull request</p>
+    <h1 style="font-size:92px">CI is green.<br>Magento <span style="color:var(--red)">does not<br>support it</span>.</h1>
+    <p class="lead" style="font-size:32px;margin-top:36px">MariaDB moves from 10.6 to 11.6. Magento 2.4.7-p3 only supports 10.6. Your tests do not know that. Adobe's compatibility matrix does.</p>
+  </div>
+  <div class="diff" style="margin:0;font-size:28px;position:relative;background:#0D1A35"><div class="k" style="padding:10px 18px;border-bottom:2px solid var(--line)">docker-compose.yml, line 7</div><div class="rm" style="padding:4px 18px">- image: mariadb:10.6.21</div><div class="ad" style="padding:4px 18px">+ image: mariadb:11.6</div></div>
+</div>
+
+<div id="s2" class="card" style="width:1080px;height:1350px;padding:80px 76px;justify-content:space-between">
+  <div class="foot"><div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span></div><span class="slide-n">2 / 4</span></div>
+  <div style="position:relative">
+    <h1 style="font-size:76px">FitCheck reads the pull request and <span style="color:var(--red)">says no</span>.</h1>
+    <p class="lead" style="font-size:30px;margin-top:28px">One verdict on every pull request, with the file, the line and the fix.</p>
+  </div>
+  <div class="panel" style="zoom:1.45">
+    <div class="v" style="margin:20px"><span class="chip">✕ BLOCKED</span><div class="vm">MariaDB 11.6 is not supported by Magento <span style="white-space:nowrap">2.4.7-p3</span>.</div><div class="meta">MK001.unsupported · Supported: <b>MariaDB 10.6</b><br>Found in <b>docker-compose.yml:7</b></div></div>
+    <div style="padding:0 22px 22px;font-size:19px;line-height:1.45;color:var(--body)"><b style="color:var(--ink)">Fix:</b> pin the image to a supported version, or upgrade Magento first.</div>
+  </div>
+</div>
+
+<div id="s3" class="card" style="width:1080px;height:1350px;padding:80px 76px;justify-content:space-between">
+  <div class="foot"><div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span></div><span class="slide-n">3 / 4</span></div>
+  <h1 style="font-size:72px">What it catches</h1>
+  <div class="list">
+    <div class="row"><span class="id">MK001</span><p>PHP, MariaDB, MySQL, OpenSearch, Redis and more on versions your Magento release does not support</p></div>
+    <div class="row"><span class="id">MK002</span><p>A composer.lock that production's PHP cannot install</p></div>
+    <div class="row"><span class="id">MK003</span><p>A lock file that no longer matches composer.json</p></div>
+    <div class="row"><span class="id">MK004</span><p>One Magento module updated without the rest of the release</p></div>
+    <div class="row"><span class="id">MK005</span><p>Extensions that do not allow your Magento version</p></div>
+  </div>
+  <p class="k" style="font-size:22px;position:relative">Magento Open Source · Adobe Commerce · Mage-OS</p>
+</div>
+
+<div id="s4" class="card" style="width:1080px;height:1350px;padding:80px 76px;justify-content:space-between">
+  <div class="foot"><div class="lock"><img src="fitcheck-icon.svg"><span class="wm">Fit<span>Check</span></span></div><span class="slide-n">4 / 4</span></div>
+  <div style="position:relative">
+    <p class="k" style="font-size:24px;margin-bottom:22px">// early field tests</p>
+    <div class="stats">
+      <div class="stat"><b>5</b><span>real Magento stores</span></div>
+      <div class="stat"><b>23</b><span>lock changes replayed</span></div>
+      <div class="stat g"><b>0</b><span>false Blocked</span></div>
+      <div class="stat"><b>2</b><span>real problems caught</span></div>
+    </div>
+  </div>
+  <div style="display:grid;gap:16px;position:relative">
+    <div class="tick"><i>✓</i>Free and open source (MIT)</div>
+    <div class="tick"><i>✓</i>Runs in your CI. No code leaves your runner.</div>
+    <div class="tick"><i>✓</i>GitHub, GitLab and Bitbucket. One-command setup.</div>
+  </div>
+  <div class="foot"><span class="url" style="font-size:28px;color:var(--ink)">magekwik.com/fitcheck</span><img class="mk" src="magekwik-logo-dark.png" style="height:40px"></div>
+</div>
+</body></html>

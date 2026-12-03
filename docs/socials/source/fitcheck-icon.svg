@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="FitCheck mark">
+<rect x="4" y="4" width="92" height="92" rx="22" fill="#0B1F44"/>
+<path d="M66 57 L82 43 L82 69 L57 86 L57 73 Z" fill="#22C55E"/>
+<path d="M22 51 L39 68 L76 29" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
