@@ -9,7 +9,7 @@ docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitch
 
 Then run the three `git` commands it prints (add, commit, push).
 
-You need Docker, or PHP 8.1 or newer with the PHAR (`php magekwik-fitcheck.phar init`, see the [README](../README.md#install)). Nothing else, and no account.
+You need Docker, or PHP 8.1 or newer with the PHAR (`php magekwik-fitcheck.phar init`, see [usage](usage.md#install)). Nothing else, and no account.
 
 ## What init does
 
@@ -39,7 +39,7 @@ environments:
     mariadb: "11.4"
 ```
 
-- Read from: Warden's `.env` (`PHP_VERSION`, `MYSQL_DISTRIBUTION_VERSION` or `MARIADB_VERSION`, `OPENSEARCH_VERSION`, `ELASTICSEARCH_VERSION`, `REDIS_VERSION`, `VALKEY_VERSION`, `RABBITMQ_VERSION`, `VARNISH_VERSION`, `COMPOSER_VERSION`), `.ddev/config.yaml`, `docker-compose.override.yml` and the other local files listed in the [README](../README.md#where-versions-are-read-from). Other keys, such as tokens and passwords, are never copied.
+- Read from: Warden's `.env` (`PHP_VERSION`, `MYSQL_DISTRIBUTION_VERSION` or `MARIADB_VERSION`, `OPENSEARCH_VERSION`, `ELASTICSEARCH_VERSION`, `REDIS_VERSION`, `VALKEY_VERSION`, `RABBITMQ_VERSION`, `VARNISH_VERSION`, `COMPOSER_VERSION`), `.ddev/config.yaml`, `docker-compose.override.yml` and the other local files listed in [usage](usage.md#where-versions-are-read-from). Other keys, such as tokens and passwords, are never copied.
 - Only files Git cannot see are copied. If your `.env` is committed, CI already reads it, and `init` says so instead of copying it.
 - Local versions are judged one severity level lower than production, the same as when CI reads the file itself.
 

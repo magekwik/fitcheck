@@ -1,0 +1,41 @@
+name: False positive or wrong finding
+description: FitCheck reported something that is not a problem for your store, or missed one.
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you. Every confirmed false positive becomes a test, so it never comes back. Reports contain no source code or secrets; still, remove anything you consider private.
+  - type: input
+    id: check
+    attributes:
+      label: Check or rule
+      description: For example MK001 or MK001.unsupported
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: FitCheck version
+      description: Output of `magekwik-fitcheck --version`, or the version in the pull request comment
+    validations:
+      required: true
+  - type: input
+    id: magento
+    attributes:
+      label: Magento version and edition
+      description: For example Magento Open Source 2.4.7-p3, Adobe Commerce Cloud 2.4.8, Mage-OS 1.0.5
+  - type: textarea
+    id: finding
+    attributes:
+      label: The finding
+      description: Paste the finding from the report or comment
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Why it is wrong
+      description: What should FitCheck have said? A link to Adobe's documentation helps.
+    validations:
+      required: true

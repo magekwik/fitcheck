@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security issue
+    url: https://github.com/magekwik/fitcheck/blob/main/SECURITY.md
+    about: Please report security problems privately, as described in SECURITY.md.
+  - name: Magento care for your store
+    url: https://magekwik.com/care-plans
+    about: Want MageKwik to run FitCheck and keep your store updated for you?

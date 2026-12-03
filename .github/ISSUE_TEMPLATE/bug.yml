@@ -1,0 +1,28 @@
+name: Bug report
+description: FitCheck crashed, printed something wrong, or a CI wrapper did not work.
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: FitCheck version
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where it ran
+      options: [GitHub Actions, GitLab CI/CD, Bitbucket Pipelines, Docker on my machine, PHAR, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log output
+      render: text
