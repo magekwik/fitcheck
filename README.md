@@ -17,6 +17,7 @@ One verdict: **Safe**, **Review** or **Blocked**, with the file, the line and th
 [![License: MIT](https://img.shields.io/badge/license-MIT-0B1F44)](LICENSE)
 [![PHP 8.1+](https://img.shields.io/badge/PHP-8.1%2B-0B1F44)](docs/usage.md#install)
 [![Docker](https://img.shields.io/badge/docker-ghcr.io%2Fmagekwik%2Ffitcheck-0B1F44)](https://github.com/magekwik/fitcheck/pkgs/container/fitcheck)
+[![GitHub Marketplace](https://img.shields.io/badge/GitHub%20Marketplace-MageKwik%20FitCheck-0B1F44?logo=github)](https://github.com/marketplace/actions/magekwik-fitcheck)
 
 [Website](https://magekwik.com/fitcheck) ·
 [Set up in one command](docs/setup.md) ·
@@ -138,7 +139,7 @@ Found a security issue? See [SECURITY.md](SECURITY.md).
 | --- | --- |
 | Docker (no PHP needed) | `docker run --rm -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 scan` |
 | PHAR (PHP 8.1+) | `curl -fsSLO https://github.com/magekwik/fitcheck/releases/latest/download/magekwik-fitcheck.phar` |
-| GitHub Actions | `uses: magekwik/fitcheck@v1` |
+| GitHub Actions | `uses: magekwik/fitcheck@v1` ([Marketplace](https://github.com/marketplace/actions/magekwik-fitcheck)) |
 | GitLab CI/CD | `component: $CI_SERVER_FQDN/magekwik/fitcheck/check@1` |
 | Bitbucket Pipelines | `pipe: docker://magekwik/fitcheck-pipe:1` |
 
