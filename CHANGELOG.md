@@ -7,6 +7,8 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-03
+
 ### Changed
 
 - The name is written "MageKwik" everywhere: CLI output, the pull request comment heading ("MageKwik FitCheck: Blocked"), the Bitbucket report title, the CI step names `init` writes, the Action's name and author, and the docs. Existing comments are still found and updated, because they are matched on the hidden `<!-- magekwik-fitcheck -->` marker, not the heading. Package, image, binary and file names stay lowercase.
@@ -65,7 +67,8 @@ flags are the public API.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
 
-[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/magekwik/fitcheck/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/magekwik/fitcheck/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/magekwik/fitcheck/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/magekwik/fitcheck/compare/v1.0.0...v1.0.1
