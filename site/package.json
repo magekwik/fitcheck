@@ -1,0 +1,18 @@
+{
+  "name": "magekwik-fitcheck-page",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.8",
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "cf": "^1.0.0-rc.7",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "cf build",
+    "deploy": "cf deploy"
+  },
+  "description": "The FitCheck page on magekwik.com/fitcheck: a Cloudflare Worker that serves the page and redirects the short documentation links in every finding"
+}
