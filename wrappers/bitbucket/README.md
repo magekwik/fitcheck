@@ -1,4 +1,4 @@
-# Bitbucket Pipelines Pipe:  Magekwik FitCheck
+# Bitbucket Pipelines Pipe:  MageKwik FitCheck
 
 Check Magento 2 dependency and stack changes against Adobe's compatibility matrix, and report Safe, Review or Blocked on every pull request in Code Insights.
 
@@ -30,7 +30,7 @@ Add the following snippet to the script section of your `bitbucket-pipelines.yml
 
 ## Details
 
-Magekwik FitCheck reads `composer.lock`, Dockerfiles, Compose files, CI config and hosting config, and compares them with Adobe's published system requirements for the exact Magento version the repository runs. It works with Magento Open Source, Adobe Commerce and Mage-OS.
+MageKwik FitCheck reads `composer.lock`, Dockerfiles, Compose files, CI config and hosting config, and compares them with Adobe's published system requirements for the exact Magento version the repository runs. It works with Magento Open Source, Adobe Commerce and Mage-OS.
 
 In a `pull-requests` pipeline the pipe fetches the destination branch and judges only what the pull request changes: problems that are already on the destination branch make the result Review, never Blocked.
 
@@ -54,7 +54,7 @@ pipelines:
   pull-requests:
     '**':
       - step:
-          name: Magekwik FitCheck
+          name: MageKwik FitCheck
           script:
             - pipe: magekwik-hq/fitcheck-pipe:1.1.0
 ```
@@ -66,7 +66,7 @@ pipelines:
   pull-requests:
     '**':
       - step:
-          name: Magekwik FitCheck
+          name: MageKwik FitCheck
           script:
             - pipe: magekwik-hq/fitcheck-pipe:1.1.0
               variables:

@@ -1,4 +1,4 @@
-# Magekwik FitCheck for GitLab instances without CI/CD components or inputs (before 15.11).
+# MageKwik FitCheck for GitLab instances without CI/CD components or inputs (before 15.11).
 # GitLab 16.0 and later should use the component: include: component: .../check@1
 #
 # Usage in .gitlab-ci.yml:

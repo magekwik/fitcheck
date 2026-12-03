@@ -52,7 +52,7 @@ final class DemoRepoTest extends TestCase
         $bin = getenv('FITCHECK_BIN') ?: __DIR__ . '/../../bin/magekwik-fitcheck';
         [$safe, $safeOut] = self::exec([PHP_BINARY, $bin, 'scan', '--working-dir=' . $dir, '--offline']);
         self::assertSame(0, $safe, $safeOut);
-        self::assertStringContainsString('Magekwik FitCheck: Safe', $safeOut);
+        self::assertStringContainsString('MageKwik FitCheck: Safe', $safeOut);
 
         self::exec(['git', 'checkout', '-q', 'renovate/mariadb-11.x'], $dir);
         [$blocked, $report] = self::exec([PHP_BINARY, $bin, 'check', '--working-dir=' . $dir, '--base-ref=main', '--reporter=json', '--offline']);

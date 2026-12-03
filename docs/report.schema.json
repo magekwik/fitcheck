@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://magekwik.com/fitcheck/schema/report-1.json",
-  "title": "Magekwik FitCheck JSON report, schema 1",
+  "title": "MageKwik FitCheck JSON report, schema 1",
   "description": "Public contract (docs/06-output-contract.md). Changes within schema 1 are additive only.",
   "type": "object",
   "required": ["schema", "tool", "generated_at", "mode", "verdict", "summary", "magento", "data", "stack", "lock", "findings", "ignored"],

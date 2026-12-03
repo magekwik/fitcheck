@@ -1,4 +1,4 @@
-# Magekwik FitCheck
+# MageKwik FitCheck
 
 `magekwik-fitcheck` tells you whether a change to a Magento 2 store is safe before you merge it.
 
@@ -87,7 +87,7 @@ bin/magekwik-fitcheck scan --working-dir=/path/to/store
 ### GitHub Actions
 
 ```yaml
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 on: pull_request
 permissions:
   contents: read
@@ -122,7 +122,7 @@ pipelines:
   pull-requests:
     '**':
       - step:
-          name: Magekwik FitCheck
+          name: MageKwik FitCheck
           script:
             - pipe: docker://magekwik/fitcheck-pipe:1
 ```

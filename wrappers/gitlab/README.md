@@ -1,4 +1,4 @@
-# Magekwik FitCheck for GitLab
+# MageKwik FitCheck for GitLab
 
 A CI/CD component that checks Magento 2 dependency and stack changes against Adobe's compatibility matrix and gives every merge request one verdict: Safe, Review or Blocked.
 

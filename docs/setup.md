@@ -1,6 +1,6 @@
 # Set up a store
 
-One command, run once per store, sets up Magekwik FitCheck. Commit what it writes and every pull request is checked from then on.
+One command, run once per store, sets up MageKwik FitCheck. Commit what it writes and every pull request is checked from then on.
 
 ```bash
 cd your-store-repository
@@ -16,7 +16,7 @@ You need Docker, or PHP 8.1 or newer with the PHAR (`php magekwik-fitcheck.phar 
 | Step | File | What happens |
 | --- | --- | --- |
 | 1. Config | `.magekwik-fitcheck.yml` in the Magento project | Records your local stack from files Git does not track, and the production versions you confirm |
-| 2. CI | `.github/workflows/magekwik-fitcheck.yml`, `.gitlab-ci.yml` or `bitbucket-pipelines.yml` at the repository root | Adds the Magekwik FitCheck step for the platform it detects |
+| 2. CI | `.github/workflows/magekwik-fitcheck.yml`, `.gitlab-ci.yml` or `bitbucket-pipelines.yml` at the repository root | Adds the MageKwik FitCheck step for the platform it detects |
 | 3. Update bot | `renovate.json` (or another Renovate config) | Adds the Magento preset when the store already uses Renovate. Never adds a bot |
 
 It prints one line per file: `wrote`, `updated`, `kept` (already set up) or `to do` (a change you make yourself, with the text to add). At the end it prints the `git` commands for the files it changed, and the optional token for comments on your platform.
@@ -61,7 +61,7 @@ The platform comes from the CI files already in the repository (`.github/workflo
 
 | Platform | No CI file yet | CI file exists |
 | --- | --- | --- |
-| GitHub | Writes `.github/workflows/magekwik-fitcheck.yml` (the Action, `pull-requests: write` for the comment) | Writes its own workflow file next to yours, unless a workflow already uses Magekwik FitCheck |
+| GitHub | Writes `.github/workflows/magekwik-fitcheck.yml` (the Action, `pull-requests: write` for the comment) | Writes its own workflow file next to yours, unless a workflow already uses MageKwik FitCheck |
 | GitLab | Writes `.gitlab-ci.yml` with the CI/CD component | Adds the component to your `include:` list, or adds an `include:` block |
 | Bitbucket | Writes `bitbucket-pipelines.yml` with a pull request pipeline running the pipe | Adds a `pull-requests` pipeline under `pipelines:` if there is none |
 

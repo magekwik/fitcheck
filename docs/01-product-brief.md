@@ -54,10 +54,10 @@ Private repo gating is enforced by the hosted layer (an API key is needed for th
 
 ## Names
 
-- Free tool: Magekwik FitCheck. Binary `magekwik-fitcheck`, with `fitcheck` as a short alias.
-- Paid layer: Magekwik FitCheck Cloud.
-- Always use the full name with Magekwik in front: the tool is the company's top of funnel, and "fit check" alone is a common phrase that is hard to search for.
-- Trademark and domain checks for FitCheck are still to do. Fallbacks: Magekwik Guard, Magekwik SafeBump.
+- Free tool: MageKwik FitCheck. Binary `magekwik-fitcheck`, with `fitcheck` as a short alias.
+- Paid layer: MageKwik FitCheck Cloud.
+- Always use the full name with MageKwik in front: the tool is the company's top of funnel, and "fit check" alone is a common phrase that is hard to search for.
+- Trademark and domain checks for FitCheck are still to do. Fallbacks: MageKwik Guard, MageKwik SafeBump.
 - Avoid "Magento" in a product name that could look official. Always carry the "not affiliated with Adobe" line.
 
 ## Success measures

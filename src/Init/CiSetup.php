@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Magekwik\FitCheck\Init;
 
 /**
- * Adds the Magekwik FitCheck wrapper to the store's CI: the GitHub Action, the GitLab component (or
+ * Adds the MageKwik FitCheck wrapper to the store's CI: the GitHub Action, the GitLab component (or
  * the plain template on GitLab hosts other than gitlab.com) or the Bitbucket pipe. It writes a new file
  * when there is none, adds to an existing one only when the result still parses with the step in place,
  * and otherwise leaves the file alone and returns the snippet to paste.
@@ -15,7 +15,7 @@ final class CiSetup
     /** Pinned by tools/set-version.php, like the URLs in wrappers/gitlab. */
     public const GITLAB_TEMPLATE = 'https://gitlab.com/magekwik/fitcheck/-/raw/1.1.0/legacy/magekwik-fitcheck.gitlab-ci.yml';
 
-    private const HEADER = '# Magekwik FitCheck: checks every %s against Adobe\'s compatibility matrix for your Magento version.';
+    private const HEADER = '# MageKwik FitCheck: checks every %s against Adobe\'s compatibility matrix for your Magento version.';
 
     /**
      * @param string $root the repository root, where CI files live
@@ -39,7 +39,7 @@ final class CiSetup
         // Two globs, not GLOB_BRACE: musl (the Alpine Docker image) does not define it.
         foreach (array_merge(glob($dir . '/*.yml') ?: [], glob($dir . '/*.yaml') ?: []) as $file) {
             if (self::mentionsUs((string) file_get_contents($file))) {
-                return new Step(Step::PRESENT, '.github/workflows/' . basename($file), 'already runs Magekwik FitCheck');
+                return new Step(Step::PRESENT, '.github/workflows/' . basename($file), 'already runs MageKwik FitCheck');
             }
         }
         $with = ['          fail-on: blocked'];
@@ -49,7 +49,7 @@ final class CiSetup
         $content = implode("\n", [
             sprintf(self::HEADER, 'pull request'),
             '# Docs: https://github.com/magekwik/fitcheck/blob/main/wrappers/github/README.md',
-            'name: Magekwik FitCheck',
+            'name: MageKwik FitCheck',
             'on: pull_request',
             'permissions:',
             '  contents: read',
@@ -91,7 +91,7 @@ final class CiSetup
         }
         $content = (string) file_get_contents($file);
         if (self::mentionsUs($content)) {
-            return new Step(Step::PRESENT, $path, 'already includes Magekwik FitCheck');
+            return new Step(Step::PRESENT, $path, 'already includes MageKwik FitCheck');
         }
         $snippet = implode("\n", array_merge(['include:'], $items, $variables === [] ? [] : ['variables:', ...$variables]));
         $updated = YamlInsert::hasTopKey($content, 'include')
@@ -116,7 +116,7 @@ final class CiSetup
         $file = $this->root . '/' . $path;
         $step = array_merge([
             '      - step:',
-            '          name: Magekwik FitCheck',
+            '          name: MageKwik FitCheck',
             '          script:',
             '            - pipe: docker://magekwik/fitcheck-pipe:1',
         ], $this->subdir !== '' ? [
@@ -143,7 +143,7 @@ final class CiSetup
         }
         $content = (string) file_get_contents($file);
         if (self::mentionsUs($content)) {
-            return new Step(Step::PRESENT, $path, 'already runs Magekwik FitCheck');
+            return new Step(Step::PRESENT, $path, 'already runs MageKwik FitCheck');
         }
         $parsed = YamlInsert::parse($content);
         $hasPullRequests = is_array($parsed) && is_array($parsed['pipelines'] ?? null) && array_key_exists('pull-requests', $parsed['pipelines']);

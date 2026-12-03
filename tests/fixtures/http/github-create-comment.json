@@ -9,7 +9,7 @@
       "response": {"status": 200, "body": [{"id": 1001, "body": "Looks good to me", "user": {"login": "reviewer"}}]}
     },
     {
-      "request": {"method": "POST", "url": "https://api.github.com/repos/acme/store/issues/42/comments", "body_contains": ["<!-- magekwik-fitcheck -->", "Magekwik FitCheck: Blocked"]},
+      "request": {"method": "POST", "url": "https://api.github.com/repos/acme/store/issues/42/comments", "body_contains": ["<!-- magekwik-fitcheck -->", "MageKwik FitCheck: Blocked"]},
       "response": {"status": 201, "body": {"id": 2002, "body": "<!-- magekwik-fitcheck -->"}}
     }
   ]

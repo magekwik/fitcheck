@@ -2,10 +2,10 @@
   "exchanges": [
     {
       "request": {"method": "GET", "url": "https://gitlab.example.com/api/v4/projects/123/merge_requests/7/notes?per_page=100&page=1"},
-      "response": {"status": 200, "body": [{"id": 777, "body": "<!-- magekwik-fitcheck -->\n### Magekwik FitCheck: Blocked"}]}
+      "response": {"status": 200, "body": [{"id": 777, "body": "<!-- magekwik-fitcheck -->\n### MageKwik FitCheck: Blocked"}]}
     },
     {
-      "request": {"method": "PUT", "url": "https://gitlab.example.com/api/v4/projects/123/merge_requests/7/notes/777", "body_contains": ["Magekwik FitCheck: Blocked"]},
+      "request": {"method": "PUT", "url": "https://gitlab.example.com/api/v4/projects/123/merge_requests/7/notes/777", "body_contains": ["MageKwik FitCheck: Blocked"]},
       "response": {"status": 200, "body": {"id": 777}}
     }
   ]

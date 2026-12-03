@@ -18,7 +18,7 @@ spec:
       description: Extra flags, for example "--strict --advisories".
       default: ''
     image:
-      description: Magekwik FitCheck image.
+      description: MageKwik FitCheck image.
       default: ghcr.io/magekwik/fitcheck:1
 ---
 # Runs in merge request pipelines, and on the default branch so the Code Quality widget has a

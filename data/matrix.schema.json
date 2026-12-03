@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://magekwik.com/fitcheck/schema/matrix-1.json",
-  "title": "Magekwik FitCheck compatibility matrix",
+  "title": "MageKwik FitCheck compatibility matrix",
   "description": "Adobe's tested service versions per Magento release, keyed by exact patch version. Values are strings as Adobe prints them. An empty list means Adobe states 'Not supported'. A missing service means Adobe's table does not list it.",
   "type": "object",
   "required": ["schema", "generated", "lines", "versions", "distributions"],

@@ -223,7 +223,7 @@ final class InitCommand extends Command
     private function content(array $production, array $local, array $facts): string
     {
         $lines = [
-            '# Magekwik FitCheck configuration, written by magekwik-fitcheck init. All keys are optional.',
+            '# MageKwik FitCheck configuration, written by magekwik-fitcheck init. All keys are optional.',
             '# Reference: https://github.com/magekwik/fitcheck#configuration',
             '',
             'fail-on: blocked          # blocked | review | never',
@@ -284,7 +284,7 @@ final class InitCommand extends Command
     {
         $names = [Platform::GITHUB => 'GitHub', Platform::GITLAB => 'GitLab', Platform::BITBUCKET => 'Bitbucket'];
         $output->writeln(sprintf(
-            'Magekwik FitCheck setup in %s%s%s',
+            'MageKwik FitCheck setup in %s%s%s',
             $root,
             $subdir === '' ? '' : sprintf(' (Magento project in %s/)', $subdir),
             $platform->name === null ? '' : sprintf(', CI on %s', $names[$platform->name]),
@@ -309,7 +309,7 @@ final class InitCommand extends Command
             $git = 'git' . self::gitDir($root);
             $output->writeln('Next: commit and push. Pull requests are checked from then on.');
             $output->writeln(sprintf('  %s add %s', $git, implode(' ', array_map(static fn(string $p): string => preg_match('#^[\w./-]+$#', $p) === 1 ? $p : escapeshellarg($p), $changed))), OutputInterface::OUTPUT_RAW);
-            $output->writeln(sprintf('  %s commit -m "Add Magekwik FitCheck"', $git), OutputInterface::OUTPUT_RAW);
+            $output->writeln(sprintf('  %s commit -m "Add MageKwik FitCheck"', $git), OutputInterface::OUTPUT_RAW);
             $output->writeln(sprintf('  %s push', $git), OutputInterface::OUTPUT_RAW);
         } else {
             $output->writeln('Nothing to change: this store is already set up.');

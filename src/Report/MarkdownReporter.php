@@ -32,7 +32,7 @@ final class MarkdownReporter implements ReporterInterface
             return $this->safe($report);
         }
 
-        $out = [self::MARKER, sprintf('### Magekwik FitCheck: %s', $verdict), '', self::escape($report->summaryParts()), ''];
+        $out = [self::MARKER, sprintf('### MageKwik FitCheck: %s', $verdict), '', self::escape($report->summaryParts()), ''];
         if ($report->baseMagento !== null && $report->baseMagento->version !== $report->magento->version) {
             $out[] = sprintf('Base branch: %s', self::escape($report->baseMagento->label()));
             $out[] = '';
@@ -103,7 +103,7 @@ final class MarkdownReporter implements ReporterInterface
      */
     private function safe(Report $report): string
     {
-        $line = sprintf("%s\nMagekwik FitCheck: Safe · %s · matrix data %s", self::MARKER, self::escape($report->magento->label()), $report->matrixGenerated);
+        $line = sprintf("%s\nMageKwik FitCheck: Safe · %s · matrix data %s", self::MARKER, self::escape($report->magento->label()), $report->matrixGenerated);
         if ($report->findings === [] && $report->ignored === []) {
             return $line . "\n";
         }

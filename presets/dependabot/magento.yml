@@ -1,4 +1,4 @@
-# Magekwik FitCheck snippet for Dependabot in a Magento 2 store (.github/dependabot.yml).
+# MageKwik FitCheck snippet for Dependabot in a Magento 2 store (.github/dependabot.yml).
 # Dependabot has no shared presets, so copy the ignore blocks into your own entries.
 # Magento and Mage-OS are upgraded as one release, on purpose (single updates break the metapackage),
 # and PHP, database, search and cache images only get patch updates; minor and major updates move

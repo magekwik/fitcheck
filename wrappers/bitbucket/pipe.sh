@@ -1,5 +1,5 @@
 #!/bin/sh
-# Magekwik FitCheck Bitbucket Pipe. Maps pipe variables onto the image's fitcheck-ci entrypoint,
+# MageKwik FitCheck Bitbucket Pipe. Maps pipe variables onto the image's fitcheck-ci entrypoint,
 # which fetches the destination branch, runs check (scan outside a pull request) and reports
 # through Code Insights. The access token is only read from the environment, never printed.
 set -eu

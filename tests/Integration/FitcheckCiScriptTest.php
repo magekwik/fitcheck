@@ -47,7 +47,7 @@ final class FitcheckCiScriptTest extends TestCase
         fclose($pipes[2]);
         self::assertSame(0, proc_close($process));
 
-        return array_values(array_filter(explode("\n", $out), static fn(string $l): bool => $l !== '' && !str_starts_with($l, 'Magekwik FitCheck:')));
+        return array_values(array_filter(explode("\n", $out), static fn(string $l): bool => $l !== '' && !str_starts_with($l, 'MageKwik FitCheck:')));
     }
 
     public function testGitHubPullRequestComparesWithTheBaseBranch(): void

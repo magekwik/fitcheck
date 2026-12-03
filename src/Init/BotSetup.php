@@ -8,7 +8,7 @@ use Magekwik\FitCheck\Check\MK010BotConfig;
 
 /**
  * Points the store's update bot at the Magento rules, when it has one. Never adds a bot.
- * Renovate: adds the Magekwik preset to `extends` in a plain JSON config. JSON5, JSONC and the
+ * Renovate: adds the MageKwik preset to `extends` in a plain JSON config. JSON5, JSONC and the
  * `renovate` key of package.json can hold comments a rewrite would lose, so those get the line to add.
  * Dependabot has no presets and its YAML holds comments, so it gets the link to the rules to copy.
  */
@@ -37,11 +37,11 @@ final class BotSetup
             $plain = in_array($path, ['renovate.json', '.github/renovate.json', '.gitlab/renovate.json', '.renovaterc', '.renovaterc.json'], true);
             $config = $plain ? json_decode($content, false) : null;
             if (!$config instanceof \stdClass) {
-                return new Step(Step::MANUAL, $path, 'add the Magekwik preset to extends', $line);
+                return new Step(Step::MANUAL, $path, 'add the MageKwik preset to extends', $line);
             }
             $extends = $config->extends ?? [];
             if (!is_array($extends)) {
-                return new Step(Step::MANUAL, $path, 'add the Magekwik preset to extends', $line);
+                return new Step(Step::MANUAL, $path, 'add the MageKwik preset to extends', $line);
             }
             $extends[] = MK010BotConfig::RENOVATE_PRESET;
             $config->extends = $extends;
@@ -49,11 +49,11 @@ final class BotSetup
                 file_put_contents($file, self::encode($config, self::indent($content)));
             }
 
-            return new Step(Step::UPDATED, $path, 'now extends the Magekwik Magento preset');
+            return new Step(Step::UPDATED, $path, 'now extends the MageKwik Magento preset');
         }
         $package = $this->root . '/package.json';
         if (is_file($package) && str_contains((string) file_get_contents($package), '"renovate"')) {
-            return new Step(Step::MANUAL, 'package.json', 'add the Magekwik preset to extends under "renovate"', $line);
+            return new Step(Step::MANUAL, 'package.json', 'add the MageKwik preset to extends under "renovate"', $line);
         }
 
         return null;

@@ -107,7 +107,7 @@ jobs:
           set -e
           test "$code" = "1"
           grep -q '^verdict=blocked$' "$out/output"
-          grep -q 'Magekwik FitCheck: Blocked' "$out/summary.md"
+          grep -q 'MageKwik FitCheck: Blocked' "$out/summary.md"
           docker run --rm --entrypoint /usr/local/bin/fitcheck-ci -e GITHUB_ACTIONS=true -e FITCHECK_REPORTER=github -e FITCHECK_COMMAND=scan \
             -e FITCHECK_WORKING_DIR=tests/fixtures/stores/os-2.4.7-bad-mariadb -e FITCHECK_ARGS=--offline -e GITHUB_WORKSPACE=/github/workspace \
             -v "$PWD:/github/workspace" -w /github/workspace magekwik/fitcheck:dev \

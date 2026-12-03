@@ -1,6 +1,6 @@
 # Roadmap
 
-Decision (1 Dec 2026): build the free checker now. Agency validation runs in parallel and only gates the paid layer. Worst case, the free tool stays a lead generator for Magekwik.
+Decision (1 Dec 2026): build the free checker now. Agency validation runs in parallel and only gates the paid layer. Worst case, the free tool stays a lead generator for MageKwik.
 
 Week numbers assume 10 to 12 hours a week. Each phase has a gate. Do not start the next phase until the gate is met.
 
@@ -48,7 +48,7 @@ Goal: three-line install on each platform, and people finding it.
 
 **Gate 2 (the money gate):** 50 repos running it, or 10 agencies using it. Count with opt-in pings only, plus Marketplace installs and Docker pulls.
 
-## Phase 3: Hosted MVP, Magekwik FitCheck Cloud (weeks 6 to 10)
+## Phase 3: Hosted MVP, MageKwik FitCheck Cloud (weeks 6 to 10)
 
 Goal: first paying agencies.
 
@@ -59,7 +59,7 @@ Goal: first paying agencies.
 - [ ] Agency dashboard: all client stores, version, support end date, blockers
 - [ ] White-label monthly PDF report
 - [ ] Stripe billing: Store and Agency plans; private repo gating (1 free private repo)
-- [ ] Run every Magekwik care plan store on it
+- [ ] Run every MageKwik care plan store on it
 
 **Gate 3:** 5 paying agencies and £1,500 MRR.
 
@@ -69,7 +69,7 @@ Goal: prove a change, then fix it.
 
 - [ ] MK008 override diff: plugins, preferences and template overrides on core files that changed between two Magento versions
 - [ ] Build runners on Hetzner: `composer install`, `setup:upgrade`, `setup:di:compile`, Playwright smoke tests
-- [ ] AI fix PRs for Blocked and Review findings, built on the Magekwik Magento toolkit
+- [ ] AI fix PRs for Blocked and Review findings, built on the MageKwik Magento toolkit
 - [ ] Forge app for Bitbucket and a GitHub App for one-click onboarding
 - [ ] Security scanner findings in the same dashboard
 

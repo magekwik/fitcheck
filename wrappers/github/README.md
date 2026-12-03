@@ -1,9 +1,9 @@
-# Magekwik FitCheck GitHub Action
+# MageKwik FitCheck GitHub Action
 
 Checks Magento 2 dependency and stack changes against Adobe's compatibility matrix and gives every pull request one verdict: Safe, Review or Blocked.
 
 ```yaml
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 on: pull_request
 permissions:
   contents: read

@@ -118,7 +118,7 @@ final class WrapperFilesTest extends TestCase
     public function testPipeReadmeFollowsAtlassiansLayout(): void
     {
         $readme = (string) file_get_contents(self::ROOT . '/wrappers/bitbucket/README.md');
-        self::assertStringStartsWith('# Bitbucket Pipelines Pipe:  Magekwik FitCheck', $readme);
+        self::assertStringStartsWith('# Bitbucket Pipelines Pipe:  MageKwik FitCheck', $readme);
         preg_match_all('/^## (.+)$/m', $readme, $m);
         self::assertSame(['YAML Definition', 'Variables', 'Details', 'Prerequisites', 'Examples', 'Support'], $m[1]);
         self::assertStringContainsString('Add the following snippet to the script section of your `bitbucket-pipelines.yml` file:', $readme);

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Magekwik FitCheck CI entrypoint, shared by the GitHub Action, the GitLab component and the
+# MageKwik FitCheck CI entrypoint, shared by the GitHub Action, the GitLab component and the
 # Bitbucket Pipe. It does what a wrapper must do (docs/05-platforms.md): trust the checkout,
 # make the base ref available, then run the CLI. All checking and reporting is in the CLI.
 #
@@ -52,7 +52,7 @@ fi
 
 if [ "$COMMAND" = "check" ]; then
     if [ -z "$BASE" ]; then
-        echo "Magekwik FitCheck: not a pull request or merge request, so scanning the repo as it stands."
+        echo "MageKwik FitCheck: not a pull request or merge request, so scanning the repo as it stands."
         COMMAND=scan
     else
         set -- --base-ref="$BASE" "$@"

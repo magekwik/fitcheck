@@ -22,7 +22,7 @@ final class MarkdownReporterTest extends TestCase
 
     public function testSafeWithNoFindingsIsOneLine(): void
     {
-        self::assertSame("<!-- magekwik-fitcheck -->\nMagekwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-02\n", (new MarkdownReporter())->render(self::report('safe', []), false));
+        self::assertSame("<!-- magekwik-fitcheck -->\nMageKwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-02\n", (new MarkdownReporter())->render(self::report('safe', []), false));
     }
 
     public function testTableIsLimitedTo20Rows(): void

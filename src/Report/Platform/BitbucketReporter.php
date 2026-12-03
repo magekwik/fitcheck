@@ -94,10 +94,10 @@ final class BitbucketReporter implements PlatformReporter
         }
 
         return [
-            'title' => 'Magekwik FitCheck',
+            'title' => 'MageKwik FitCheck',
             'details' => self::cut(sprintf('%s · %s', Verdict::label($report->verdict), $report->summaryParts()), self::DETAILS_LENGTH),
             'report_type' => 'BUG',
-            'reporter' => 'Magekwik FitCheck',
+            'reporter' => 'MageKwik FitCheck',
             'result' => $report->verdict === Verdict::BLOCKED ? 'FAILED' : 'PASSED',
             'link' => 'https://magekwik.com/fitcheck',
             'data' => $data,

@@ -7,6 +7,10 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Changed
+
+- The name is written "MageKwik" everywhere: CLI output, the pull request comment heading ("MageKwik FitCheck: Blocked"), the Bitbucket report title, the CI step names `init` writes, the Action's name and author, and the docs. Existing comments are still found and updated, because they are matched on the hidden `<!-- magekwik-fitcheck -->` marker, not the heading. Package, image, binary and file names stay lowercase.
+
 ### Fixed
 
 - `init` no longer crashes in the Docker image on GitHub stores ("Undefined constant GLOB_BRACE"): the image's PHP is built on musl, which lacks that flag. CI now runs `init` in the image for every platform, and a test keeps musl-missing constants out of `src/`.

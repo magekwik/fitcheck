@@ -19,7 +19,7 @@ final class Application extends ConsoleApplication
 
     public function __construct()
     {
-        parent::__construct('Magekwik FitCheck', self::version());
+        parent::__construct('MageKwik FitCheck', self::version());
         $this->addCommands([
             new Command\CheckCommand(),
             new Command\ScanCommand(),

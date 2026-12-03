@@ -1,5 +1,5 @@
 <!-- magekwik-fitcheck -->
-### Magekwik FitCheck: Blocked
+### MageKwik FitCheck: Blocked
 
 Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 4 notes · matrix data 2026-12-02
 

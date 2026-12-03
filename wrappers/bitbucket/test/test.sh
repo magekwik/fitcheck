@@ -16,6 +16,6 @@ set -e
 
 echo "$OUTPUT"
 [ "$CODE" = "1" ] || { echo "expected exit 1, got $CODE"; exit 1; }
-echo "$OUTPUT" | grep -q 'Magekwik FitCheck: Blocked' || { echo "expected a Blocked verdict"; exit 1; }
+echo "$OUTPUT" | grep -q 'MageKwik FitCheck: Blocked' || { echo "expected a Blocked verdict"; exit 1; }
 echo "$OUTPUT" | grep -q 'Could not create the Code Insights report' || { echo "expected a reporter notice"; exit 1; }
 echo "Pipe test passed."

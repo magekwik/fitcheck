@@ -14,7 +14,7 @@ Gate 1 (`ROADMAP.md`): the right verdict on 5 real store repositories, with zero
 
 ## 1. thingstoall (2026-12-02, CLI at 83d562a)
 
-Private repository. The Magento project is in `magento/`, not the repository root; Hyvä theme, custom Magekwik modules in `app/code`, Stripe and Mollie. Local stack is Warden, whose `.env` is gitignored because it also holds an API token.
+Private repository. The Magento project is in `magento/`, not the repository root; Hyvä theme, custom MageKwik modules in `app/code`, Stripe and Mollie. Local stack is Warden, whose `.env` is gitignored because it also holds an API token.
 
 **`scan` on `main`: Review (correct).**
 

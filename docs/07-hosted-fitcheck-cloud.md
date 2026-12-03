@@ -1,4 +1,4 @@
-# 07 Hosted layer (Magekwik FitCheck Cloud)
+# 07 Hosted layer (MageKwik FitCheck Cloud)
 
 Do not build any of this before Gate 2 in `ROADMAP.md`. It is written down now so the free CLI makes the right choices (stable JSON, API key hook, fingerprints).
 

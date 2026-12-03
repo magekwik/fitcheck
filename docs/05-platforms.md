@@ -18,7 +18,7 @@ All three platform reporters are in the CLI (`--reporter=github|gitlab|bitbucket
 **Wrapper:** `wrappers/github/action.yml`, copied to the repo root for the Marketplace: a Docker container action that uses the prebuilt image (faster than building a Dockerfile on every run) with the `fitcheck-ci` entrypoint. The YAML below was the plan; the shipped file adds `command`, `comment`, `base-ref`, `args` and outputs.
 
 ```yaml
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 description: Checks Magento 2 dependency and stack changes against Adobe's compatibility matrix.
 branding:
   icon: shield
@@ -32,7 +32,7 @@ inputs:
   github-token:
     default: ${{ github.token }}
   api-key:
-    description: Optional Magekwik API key (hosted features)
+    description: Optional MageKwik API key (hosted features)
     required: false
 runs:
   using: docker
@@ -111,16 +111,16 @@ include:
 `pipe.yml`:
 
 ```yaml
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 image: magekwik/fitcheck-pipe:1.0.0
 category: Code quality
 description: Checks Magento 2 dependency and stack changes against Adobe's compatibility matrix.
 repository: https://bitbucket.org/magekwik-hq/fitcheck-pipe
 maintainer:
-  name: Magekwik
+  name: MageKwik
   website: https://magekwik.com
 vendor:
-  name: Magekwik
+  name: MageKwik
   website: https://magekwik.com
 tags:
   - magento

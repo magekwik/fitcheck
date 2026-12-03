@@ -1,9 +1,9 @@
-# Magekwik FitCheck GitHub Action. Source of truth: wrappers/github/action.yml.
+# MageKwik FitCheck GitHub Action. Source of truth: wrappers/github/action.yml.
 # The root action.yml is an identical copy (GitHub Marketplace lists only a root action.yml);
 # tests/Unit/Wrappers/WrapperFilesTest.php keeps them equal.
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 description: Checks Magento 2 dependency and stack changes against Adobe's compatibility matrix. Safe, Review or Blocked on every PR.
-author: Magekwik
+author: MageKwik
 branding:
   icon: shield
   color: orange

@@ -14,11 +14,11 @@ Storylines for ads and short videos, one per real store in `docs/field-tests.md`
 | 2 | 4 to 10 s | `composer.lock` scrolling, stopping on `endroid/qr-code` 6.2.0 and its `"php": "^8.5"` | "Hidden in the lock: a QR code library that needs PHP 8.5." |
 | 3 | 10 to 15 s | A terminal: `composer install` failing on PHP 8.4 | "The server runs 8.4. Install fails." |
 | 4 | 15 to 19 s | Black card, white text | "We found it by hand. Three days later." |
-| 5 | 19 to 30 s | The same repository with Magekwik FitCheck: red check, comment "Magekwik FitCheck: Blocked", the MK002 line | "FitCheck reads the lock on every run. Blocked: endroid/qr-code 6.2.0 needs PHP ^8.5." |
+| 5 | 19 to 30 s | The same repository with MageKwik FitCheck: red check, comment "MageKwik FitCheck: Blocked", the MK002 line | "FitCheck reads the lock on every run. Blocked: endroid/qr-code 6.2.0 needs PHP ^8.5." |
 | 6 | 30 to 38 s | The fix commit, `"endroid/qr-code": "<6.2"`; the check turns green, the comment changes to Review | "Pin it. The build passes." |
 | 7 | 38 to 46 s | The comment's MK001 warning: "PHP 8.4 is not supported by Magento 2.4.9. Supported: 8.5" | "But it still will not say Safe. Adobe supports 2.4.9 on PHP 8.5 only." |
 | 8 | 46 to 52 s | The three-line install for GitHub, GitLab and Bitbucket | "Free. Runs in your CI. No code leaves your runner." |
-| 9 | 52 to 56 s | Logo and URL | "Magekwik FitCheck. Know before you merge." |
+| 9 | 52 to 56 s | Logo and URL | "MageKwik FitCheck. Know before you merge." |
 
 **To record it**
 
@@ -39,7 +39,7 @@ Storylines for ads and short videos, one per real store in `docs/field-tests.md`
 | 2 | 5 to 12 s | The `.env` file, unchanged: `MYSQL_DISTRIBUTION_VERSION=11.4`, `PHP_VERSION=8.4` | "But nobody touched the stack." |
 | 3 | 12 to 25 s | The FitCheck comment: Review; "Introduced by this change": MariaDB 11.4 and PHP 8.4 not supported by 2.4.9, the line numbers | "FitCheck knows 2.4.9 wants MariaDB 12.3 and PHP 8.5. It points at the line." |
 | 4 | 25 to 32 s | Black card | "The code moved. The database did not. Now you know before production does." |
-| 5 | 32 to 38 s | Install snippet, logo | "Magekwik FitCheck. Free, in your CI." |
+| 5 | 32 to 38 s | Install snippet, logo | "MageKwik FitCheck. Free, in your CI." |
 
 **Claims to keep true:** the verdict is Review, not Blocked (the stack file is a local Warden file, so severity is one level lower). Say "flags", not "blocks". The upgrade happened; whether production ran on the old stack is not known, so do not claim an outage.
 
@@ -55,7 +55,7 @@ Storylines for ads and short videos, one per real store in `docs/field-tests.md`
 | 2 | 5 to 12 s | Terminal: `composer install` printing "The lock file is not up to date with the latest changes in composer.json" | "Composer warns, then installs the old versions anyway." |
 | 3 | 12 to 24 s | FitCheck: red check, "Blocked: composer.lock is out of date with composer.json", the fix line | "FitCheck blocks it: the lock does not match what you asked for." |
 | 4 | 24 to 32 s | The fix commit, check turns green | "Re-run the update, commit the lock, merge." |
-| 5 | 32 to 38 s | Install snippet, logo | "Magekwik FitCheck." |
+| 5 | 32 to 38 s | Install snippet, logo | "MageKwik FitCheck." |
 
 **Before using it:** this is a client's store. Do not name or show the client, its repository or its commit messages; record on a public replay (any fixture with a `composer.json` change and the old lock). Ask the client before saying "a client store" in public copy, or say "a real Magento store".
 

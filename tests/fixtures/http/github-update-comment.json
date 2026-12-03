@@ -2,10 +2,10 @@
   "exchanges": [
     {
       "request": {"method": "GET", "url": "https://github.example.com/api/v3/repos/acme/store/issues/42/comments?per_page=100&page=1"},
-      "response": {"status": 200, "body": [{"id": 1001, "body": "Looks good"}, {"id": 2002, "body": "<!-- magekwik-fitcheck -->\n### Magekwik FitCheck: Blocked", "user": {"login": "github-actions[bot]"}}]}
+      "response": {"status": 200, "body": [{"id": 1001, "body": "Looks good"}, {"id": 2002, "body": "<!-- magekwik-fitcheck -->\n### MageKwik FitCheck: Blocked", "user": {"login": "github-actions[bot]"}}]}
     },
     {
-      "request": {"method": "PATCH", "url": "https://github.example.com/api/v3/repos/acme/store/issues/comments/2002", "body_contains": ["<!-- magekwik-fitcheck -->", "Magekwik FitCheck: Safe"]},
+      "request": {"method": "PATCH", "url": "https://github.example.com/api/v3/repos/acme/store/issues/comments/2002", "body_contains": ["<!-- magekwik-fitcheck -->", "MageKwik FitCheck: Safe"]},
       "response": {"status": 200, "body": {"id": 2002}}
     }
   ]

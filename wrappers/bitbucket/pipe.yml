@@ -1,13 +1,13 @@
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 image: magekwik/fitcheck-pipe:1.1.0
 category: Code quality
 description: Check Magento 2 dependency and stack changes against Adobe's compatibility matrix and report Safe, Review or Blocked on every pull request.
 repository: https://bitbucket.org/magekwik-hq/fitcheck-pipe
 maintainer:
-  name: Magekwik
+  name: MageKwik
   website: https://magekwik.com
 vendor:
-  name: Magekwik
+  name: MageKwik
   website: https://magekwik.com
 tags:
   - magento

@@ -28,7 +28,7 @@ final class TextReporter implements ReporterInterface
     {
         $this->decorated = $decorated;
         $out = [];
-        $out[] = $this->style('Magekwik FitCheck: ' . Verdict::label($report->verdict), $this->verdictStyle($report->verdict));
+        $out[] = $this->style('MageKwik FitCheck: ' . Verdict::label($report->verdict), $this->verdictStyle($report->verdict));
         $out[] = $this->escape($report->summaryParts());
         if ($report->baseMagento !== null && $report->baseMagento->version !== $report->magento->version) {
             $out[] = $this->escape(sprintf('Base branch: %s', $report->baseMagento->label()));

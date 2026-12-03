@@ -1,6 +1,6 @@
 # Demo repositories
 
-One public demo repository per host, each with one open pull request that Magekwik FitCheck blocks. They show the tool working before anyone installs it, and they are the wrapper tests of `docs/08-testing-release.md`.
+One public demo repository per host, each with one open pull request that MageKwik FitCheck blocks. They show the tool working before anyone installs it, and they are the wrapper tests of `docs/08-testing-release.md`.
 
 Make the first release before creating them: the demos use the published image (`ghcr.io/magekwik/fitcheck:1`), the GitLab component and the Bitbucket pipe image.
 
@@ -20,7 +20,7 @@ Make the first release before creating them: the demos use the published image (
 3. `cd ../fitcheck-demo-github && git remote add origin git@github.com:magekwik/fitcheck-demo-github.git && git push -u origin main renovate/mariadb-11.x`
 4. Open a pull request from `renovate/mariadb-11.x` to `main`, titled "chore(deps): update mariadb docker tag to v11.6". Leave it open.
 
-Expected: the "Magekwik FitCheck" check fails; an error annotation on `docker-compose.yml` line 7; the job summary and one PR comment say "Magekwik FitCheck: Blocked". The workflow sets `permissions: pull-requests: write`, so the comment needs no secret.
+Expected: the "MageKwik FitCheck" check fails; an error annotation on `docker-compose.yml` line 7; the job summary and one PR comment say "MageKwik FitCheck: Blocked". The workflow sets `permissions: pull-requests: write`, so the comment needs no secret.
 
 ## GitLab: `gitlab.com/magekwik/fitcheck-demo`
 
@@ -30,7 +30,7 @@ Expected: the "Magekwik FitCheck" check fails; an error annotation on `docker-co
 4. Push `main` first and wait for its pipeline to finish: it creates the Code Quality baseline the merge request widget compares with.
 5. Push `renovate/mariadb-11.x` and open a merge request to `main` with the same title. Leave it open.
 
-Expected: the `magekwik-fitcheck` job fails; the Code Quality widget shows one new critical finding on `docker-compose.yml`; with the token, one note says "Magekwik FitCheck: Blocked".
+Expected: the `magekwik-fitcheck` job fails; the Code Quality widget shows one new critical finding on `docker-compose.yml`; with the token, one note says "MageKwik FitCheck: Blocked".
 
 ## Bitbucket: `bitbucket.org/magekwik-hq/fitcheck-demo`
 
@@ -39,7 +39,7 @@ Expected: the `magekwik-fitcheck` job fails; the Code Quality widget shows one n
 3. Optional, for the pull request comment: create a repository access token with the `pullrequest:write` scope and add it as a secured repository variable `FITCHECK_ACCESS_TOKEN`.
 4. Push `main` and `renovate/mariadb-11.x`, then open a pull request to `main` with the same title. Leave it open.
 
-Expected: the pull request pipeline step fails; the commit has a "Magekwik FitCheck" Code Insights report (result Failed) with an annotation on `docker-compose.yml` line 7; with the token, one comment says "Magekwik FitCheck: Blocked".
+Expected: the pull request pipeline step fails; the commit has a "MageKwik FitCheck" Code Insights report (result Failed) with an annotation on `docker-compose.yml` line 7; with the token, one comment says "MageKwik FitCheck: Blocked".
 
 ## Keeping them honest
 

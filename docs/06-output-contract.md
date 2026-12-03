@@ -76,7 +76,7 @@ Notes:
 
 ```markdown
 <!-- magekwik-fitcheck -->
-### Magekwik FitCheck: Blocked
+### MageKwik FitCheck: Blocked
 
 Magento Open Source 2.4.7-p3 · 2 errors, 1 warning · matrix data 2026-11-20
 
@@ -99,7 +99,7 @@ Magento Open Source 2.4.7-p3 · 2 errors, 1 warning · matrix data 2026-11-20
 <sub>Checked by magekwik-fitcheck 1.0.0. Runs in your CI; no code leaves your runner.</sub>
 ```
 
-Safe is a single line: `Magekwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-11-20`. When there are notes (info findings) or ignored findings, they follow in one collapsed `<details>` block, so a Safe PR stays quiet.
+Safe is a single line: `MageKwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-11-20`. When there are notes (info findings) or ignored findings, they follow in one collapsed `<details>` block, so a Safe PR stays quiet.
 
 In `check` mode the main table holds what the PR introduced; when that is nothing, the comment says "This change introduces no new problems." Notes about the data (`DATA` info findings) go in a collapsed Notes block.
 

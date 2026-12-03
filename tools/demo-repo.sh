@@ -24,9 +24,9 @@ git init -q -b main
 cp "$STORE/composer.json" "$STORE/composer.lock" "$STORE/docker-compose.yml" .
 
 cat > README.md <<'MD'
-# Magekwik FitCheck demo store
+# MageKwik FitCheck demo store
 
-A Magento Open Source 2.4.7-p3 store definition (no Magento code) used to show Magekwik FitCheck.
+A Magento Open Source 2.4.7-p3 store definition (no Magento code) used to show MageKwik FitCheck.
 The open pull request bumps MariaDB from 10.6 to 11.6, which Magento 2.4.7-p3 does not support,
 so FitCheck reports it as Blocked.
 MD
@@ -35,7 +35,7 @@ case "$HOST" in
 github)
     mkdir -p .github/workflows
     cat > .github/workflows/fitcheck.yml <<'YML'
-name: Magekwik FitCheck
+name: MageKwik FitCheck
 on:
   pull_request:
   push:
@@ -67,13 +67,13 @@ pipelines:
   branches:
     main:
       - step:
-          name: Magekwik FitCheck
+          name: MageKwik FitCheck
           script:
             - pipe: docker://magekwik/fitcheck-pipe:1
   pull-requests:
     '**':
       - step:
-          name: Magekwik FitCheck
+          name: MageKwik FitCheck
           script:
             - pipe: docker://magekwik/fitcheck-pipe:1
               variables:
@@ -83,7 +83,7 @@ YML
 esac
 
 git add -A
-git -c user.name="Magekwik Demo" -c user.email="demo@magekwik.invalid" -c commit.gpgsign=false commit -qm "Magento Open Source 2.4.7-p3 store"
+git -c user.name="MageKwik Demo" -c user.email="demo@magekwik.invalid" -c commit.gpgsign=false commit -qm "Magento Open Source 2.4.7-p3 store"
 
 git checkout -q -b renovate/mariadb-11.x
 sed 's#image: mariadb:10.6.21#image: mariadb:11.6#' docker-compose.yml > docker-compose.yml.new

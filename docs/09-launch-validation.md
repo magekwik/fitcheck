@@ -4,7 +4,7 @@ Validation runs alongside the build. It does not gate the free tool. It gates th
 
 ## Agency calls (start in week 1, 10 agencies)
 
-Use the existing Magekwik outreach list. Ask for 15 minutes. From week 3, open with a live run on a demo repo.
+Use the existing MageKwik outreach list. Ask for 15 minutes. From week 3, open with a live run on a demo repo.
 
 Questions, in this order:
 
@@ -36,7 +36,7 @@ Channels:
 
 - [ ] GitHub Marketplace listing; GitLab CI/CD Catalog; Bitbucket pipe README and submission to the official pipes list
 - [ ] magekwik.com blog: "Why Dependabot breaks Magento stores, and a free fix"
-- [ ] LinkedIn (personal, Magekwik page)
+- [ ] LinkedIn (personal, MageKwik page)
 - [ ] Mage-OS Discord, Magento community Slack (follow each channel's self-promotion rules)
 - [ ] Magento Stack Exchange: answer existing questions about failed upgrades and bot PRs where the tool is the real answer
 - [ ] PR to awesome-magento2
@@ -45,7 +45,7 @@ Channels:
 
 Care plan:
 
-- [ ] Every Magekwik care plan store runs the check from day one
+- [ ] Every MageKwik care plan store runs the check from day one
 - [ ] Add "continuous compatibility checks on every change" to the care plan page
 
 ## Counting adoption without telemetry
@@ -60,4 +60,4 @@ The CLI sends nothing by default, so count what is public: Marketplace installs,
 | Most agencies are on self-managed GitLab or Bitbucket Data Center | Test and document those earlier |
 | Nobody uses bots on Magento repos | Lead with `scan` and `readiness` (upgrade planning), not PR gating |
 | graycoreio adds matrix checks | Lean on multi-host, Mage-OS, readiness and the hosted dashboard |
-| Fewer than 10 repos after 6 weeks of launch | Stop before Phase 3; keep the tool as a Magekwik lead generator and care plan engine |
+| Fewer than 10 repos after 6 weeks of launch | Stop before Phase 3; keep the tool as a MageKwik lead generator and care plan engine |

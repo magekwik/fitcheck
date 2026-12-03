@@ -41,4 +41,4 @@ create-release:
   script: echo "Creating release $CI_COMMIT_TAG"
   release:
     tag_name: $CI_COMMIT_TAG
-    description: "Magekwik FitCheck $CI_COMMIT_TAG. See https://github.com/magekwik/fitcheck/releases/tag/v$CI_COMMIT_TAG"
+    description: "MageKwik FitCheck $CI_COMMIT_TAG. See https://github.com/magekwik/fitcheck/releases/tag/v$CI_COMMIT_TAG"

@@ -16,6 +16,6 @@ final class ApplicationTest extends TestCase
 
     public function testNameIsTheProductName(): void
     {
-        self::assertSame('Magekwik FitCheck', (new Application())->getName());
+        self::assertSame('MageKwik FitCheck', (new Application())->getName());
     }
 }

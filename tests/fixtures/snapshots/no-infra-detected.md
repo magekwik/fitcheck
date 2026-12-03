@@ -1,5 +1,5 @@
 <!-- magekwik-fitcheck -->
-### Magekwik FitCheck: Review
+### MageKwik FitCheck: Review
 
 Magento Open Source 2.4.7-p3 · 0 errors, 1 warning, 2 notes · matrix data 2026-12-02
 

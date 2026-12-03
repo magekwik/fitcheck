@@ -42,7 +42,7 @@ final class PlatformContext
             }
         }
         $this->notices[] = $message;
-        $this->noticeOutput?->writeln('Magekwik FitCheck: ' . $message, OutputInterface::OUTPUT_RAW);
+        $this->noticeOutput?->writeln('MageKwik FitCheck: ' . $message, OutputInterface::OUTPUT_RAW);
     }
 
     /**

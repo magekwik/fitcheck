@@ -167,7 +167,7 @@ Built in Phase 1 behind `--advisories`; without the flag MK009 does not run.
 - `MK010.renovate-no-magento-rules` (info): Renovate config (`renovate.json`, `.renovaterc`, `.github/renovate.json`, `package.json` key) has no `packageRules` entry matching `magento/**`.
 - `MK010.docker-unbounded` (info): the bot manages Docker images and has no rule limiting database or search images to supported versions.
 
-**Fix text** links to the Magekwik preset and prints a snippet. This check is the growth loop: it is the one finding almost every repo gets on first run, and it is helpful, not annoying. Keep it `info` so it never changes a verdict.
+**Fix text** links to the MageKwik preset and prints a snippet. This check is the growth loop: it is the one finding almost every repo gets on first run, and it is helpful, not annoying. Keep it `info` so it never changes a verdict.
 
 ---
 

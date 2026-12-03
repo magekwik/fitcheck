@@ -1,4 +1,4 @@
-# Magekwik FitCheck image. Build the PHAR first: composer build:phar
+# MageKwik FitCheck image. Build the PHAR first: composer build:phar
 # Runs as root (GitHub Docker actions require the default user).
 FROM php:8.3-cli-alpine
 
