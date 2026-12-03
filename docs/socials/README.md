@@ -9,6 +9,8 @@ Launch images for MageKwik FitCheck, exported at 2x. All data in them is real: t
 | `fitcheck-link-preview-1200x630.png` | 1200 x 630 | Open Graph link preview |
 | `fitcheck-carousel-1.png` to `-4.png` | 1080 x 1350 | LinkedIn or Instagram carousel: the problem, the verdict, what it catches, field tests |
 
+Post copy for each platform, for store owners and for developers: [posts.md](posts.md).
+
 ## Editing
 
 `source/social.html` holds every image as one HTML block (`#hero-li`, `#hero-x`, `#og`, `#s1` to `#s4`). Serve the folder (`python3 -m http.server` from `source/`), open it in a browser, and screenshot each block at device scale 2, for example with Playwright's `locator('#s1').screenshot()`.
