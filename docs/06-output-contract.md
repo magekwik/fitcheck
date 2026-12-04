@@ -76,7 +76,7 @@ Notes:
 
 ```markdown
 <!-- magekwik-fitcheck -->
-### MageKwik FitCheck: Blocked
+### FitCheck: Blocked
 
 Magento Open Source 2.4.7-p3 · 2 errors, 1 warning · matrix data 2026-11-20
 
@@ -96,10 +96,12 @@ Magento Open Source 2.4.7-p3 · 2 errors, 1 warning · matrix data 2026-11-20
 ...
 </details>
 
-<sub>Checked by magekwik-fitcheck 1.0.0. Runs in your CI; no code leaves your runner.</sub>
+<sub>Checked by FitCheck 1.1.1. Runs in your CI; no code leaves your runner.</sub>
 ```
 
-Safe is a single line: `MageKwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-11-20`. When there are notes (info findings) or ignored findings, they follow in one collapsed `<details>` block, so a Safe PR stays quiet.
+Safe is a single line: `FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-11-20`. When there are notes (info findings) or ignored findings, they follow in one collapsed `<details>` block, so a Safe PR stays quiet.
+
+Bitbucket shows HTML in comments as plain text, so its comment uses plain Markdown: the marker is a link reference definition, `[//]: # (magekwik-fitcheck)`, which renders as nothing; each `<details>` block becomes a bold label (`**How to fix**`) with its content below; the footer is in italics instead of `<sub>`. Comments that carry either marker are treated as the sticky comment, so comments from 1.1.1 and earlier are updated, not duplicated.
 
 In `check` mode the main table holds what the PR introduced; when that is nothing, the comment says "This change introduces no new problems." Notes about the data (`DATA` info findings) go in a collapsed Notes block.
 

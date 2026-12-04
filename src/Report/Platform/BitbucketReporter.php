@@ -94,10 +94,10 @@ final class BitbucketReporter implements PlatformReporter
         }
 
         return [
-            'title' => 'MageKwik FitCheck',
+            'title' => 'FitCheck',
             'details' => self::cut(sprintf('%s · %s', Verdict::label($report->verdict), $report->summaryParts()), self::DETAILS_LENGTH),
             'report_type' => 'BUG',
-            'reporter' => 'MageKwik FitCheck',
+            'reporter' => 'FitCheck',
             'result' => $report->verdict === Verdict::BLOCKED ? 'FAILED' : 'PASSED',
             'link' => 'https://magekwik.com/fitcheck',
             'data' => $data,
@@ -180,7 +180,7 @@ final class BitbucketReporter implements PlatformReporter
             }
             $data = $response->json();
             foreach (Json::list($data['values'] ?? null) as $comment) {
-                if (Json::at($comment, 'deleted') !== true && str_contains(Json::string(Json::at($comment, 'content', 'raw')) ?? '', MarkdownReporter::MARKER)) {
+                if (Json::at($comment, 'deleted') !== true && MarkdownReporter::isOwnComment(Json::string(Json::at($comment, 'content', 'raw')) ?? '')) {
                     $existing = Json::string(Json::at($comment, 'id'));
                     break;
                 }
@@ -189,7 +189,7 @@ final class BitbucketReporter implements PlatformReporter
             // Only follow links back to the API host: the token must never go anywhere else.
             $url = $next !== null && str_starts_with($next, $api . '/') ? $next : null;
         }
-        $body = (string) json_encode(['content' => ['raw' => (new MarkdownReporter())->render($report, false)]]);
+        $body = (string) json_encode(['content' => ['raw' => (new MarkdownReporter(false))->render($report, false)]]);
         if ($existing !== null) {
             $response = $context->http->request('PUT', $base . '/' . rawurlencode($existing), $headers, $body);
         } elseif ($report->verdict === Verdict::SAFE) {

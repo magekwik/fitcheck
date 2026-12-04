@@ -22,7 +22,21 @@ final class MarkdownReporterTest extends TestCase
 
     public function testSafeWithNoFindingsIsOneLine(): void
     {
-        self::assertSame("<!-- magekwik-fitcheck -->\nMageKwik FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-02\n", (new MarkdownReporter())->render(self::report('safe', []), false));
+        self::assertSame("<!-- magekwik-fitcheck -->\nFitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-02\n", (new MarkdownReporter())->render(self::report('safe', []), false));
+    }
+
+    public function testPlainFormForBitbucketHasNoHtml(): void
+    {
+        $findings = [new Finding('MK001', 'MK001.unsupported', 'error', 'MariaDB 11.6 is not supported', 'm', [], Finding::location('docker-compose.yml', 7), 'Pin the image.')];
+        $markdown = (new MarkdownReporter(false))->render(self::report('blocked', $findings), false);
+        self::assertStringStartsWith("[//]: # (magekwik-fitcheck)\n### FitCheck: Blocked\n", $markdown);
+        self::assertStringContainsString('**How to fix**', $markdown);
+        self::assertStringContainsString('_Checked by FitCheck ', $markdown);
+        self::assertDoesNotMatchRegularExpression('/<\/?(details|summary|sub)\b|<!--/', $markdown);
+        self::assertStringNotContainsString("\n\n\n", $markdown);
+        self::assertTrue(MarkdownReporter::isOwnComment($markdown));
+        self::assertTrue(MarkdownReporter::isOwnComment("<!-- magekwik-fitcheck -->\nold"), 'comments from 1.1.1 and earlier are still updated');
+        self::assertSame("[//]: # (magekwik-fitcheck)\nFitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-02\n", (new MarkdownReporter(false))->render(self::report('safe', []), false));
     }
 
     public function testTableIsLimitedTo20Rows(): void

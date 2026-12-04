@@ -31,7 +31,7 @@
       "response": {"status": 200, "body": {"pagelen": 100, "values": [{"id": 12, "content": {"raw": "<!-- magekwik-fitcheck -->\nold"}, "deleted": false}]}}
     },
     {
-      "request": {"method": "PUT", "url": "https://api.bitbucket.org/2.0/repositories/acme/store/pullrequests/9/comments/12", "body_contains": ["\"raw\":\"<!-- magekwik-fitcheck -->"]},
+      "request": {"method": "PUT", "url": "https://api.bitbucket.org/2.0/repositories/acme/store/pullrequests/9/comments/12", "body_contains": ["\"raw\":\"[\\/\\/]: # (magekwik-fitcheck)\\n### FitCheck: Blocked", "**How to fix**", "_Checked by FitCheck "]},
       "response": {"status": 200, "body": {"id": 12}}
     }
   ]

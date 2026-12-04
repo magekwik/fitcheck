@@ -61,10 +61,10 @@ final class GitHubReporterTest extends TestCase
         $http->assertDone();
 
         $log = $output->fetch();
-        self::assertStringContainsString('MageKwik FitCheck: Blocked', $log);
+        self::assertStringContainsString('FitCheck: Blocked', $log);
         self::assertStringContainsString('::error file=docker-compose.yml,line=7,title=MK001%3A MariaDB 11.6 is not supported by Magento 2.4.7-p3::MariaDB 11.6 in docker-compose.yml line 7', $log);
         self::assertStringNotContainsString(self::TOKEN, $log);
-        self::assertStringContainsString('### MageKwik FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));
+        self::assertStringContainsString('### FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));
         self::assertStringContainsString("verdict=blocked\nerrors=1\n", (string) file_get_contents($dir . '/output.txt'));
         self::assertSame([], $context->notices);
     }
@@ -105,7 +105,7 @@ final class GitHubReporterTest extends TestCase
         $http->assertDone();
         self::assertCount(1, $context->notices);
         self::assertStringContainsString('Could not post the PR comment (HTTP 403)', $context->notices[0]);
-        self::assertStringContainsString('MageKwik FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));
+        self::assertStringContainsString('FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));
     }
 
     public function testNoPullRequestMeansNoApiCalls(): void

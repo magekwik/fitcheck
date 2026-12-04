@@ -16,9 +16,22 @@ use Magekwik\FitCheck\Verdict\Verdict;
 final class MarkdownReporter implements ReporterInterface
 {
     public const MARKER = '<!-- magekwik-fitcheck -->';
+    /** Bitbucket shows HTML comments as text; a Markdown link reference definition renders as nothing. */
+    public const PLAIN_MARKER = '[//]: # (magekwik-fitcheck)';
     public const MAX_ROWS = 20;
     /** Below GitHub's 65,536 character comment limit, the smallest of the three hosts' limits we know of. */
     public const MAX_LENGTH = 60000;
+
+    /**
+     * @param bool $html false for hosts that show HTML as text (Bitbucket): no <details>, <sub> or HTML comment.
+     */
+    public function __construct(private readonly bool $html = true) {}
+
+    /** True when a comment body was written by this reporter, in either form. */
+    public static function isOwnComment(string $body): bool
+    {
+        return str_contains($body, self::MARKER) || str_contains($body, self::PLAIN_MARKER);
+    }
 
     public function name(): string
     {
@@ -32,7 +45,7 @@ final class MarkdownReporter implements ReporterInterface
             return $this->safe($report);
         }
 
-        $out = [self::MARKER, sprintf('### MageKwik FitCheck: %s', $verdict), '', self::escape($report->summaryParts()), ''];
+        $out = [$this->marker(), sprintf('### FitCheck: %s', $verdict), '', self::escape($report->summaryParts()), ''];
         if ($report->baseMagento !== null && $report->baseMagento->version !== $report->magento->version) {
             $out[] = sprintf('Base branch: %s', self::escape($report->baseMagento->label()));
             $out[] = '';
@@ -58,38 +71,42 @@ final class MarkdownReporter implements ReporterInterface
 
         $existing = $report->existingFindings();
         if ($existing !== []) {
-            $out[] = sprintf('<details><summary>Already present on the base branch (%d)</summary>', count($existing));
+            $out[] = $this->open(sprintf('Already present on the base branch (%d)', count($existing)));
             $out[] = '';
             $out[] = 'Not caused by this change. Errors here count as Review, not Blocked' . ($report->strict ? ' (except with --strict).' : '.');
             $out[] = '';
             array_push($out, ...$this->table($existing));
             $out[] = '';
-            $out[] = '</details>';
+            $out[] = $this->close();
             $out[] = '';
         }
         if ($notes !== []) {
-            $out[] = sprintf('<details><summary>Notes (%d)</summary>', count($notes));
+            $out[] = $this->open(sprintf('Notes (%d)', count($notes)));
             $out[] = '';
             foreach ($notes as $note) {
                 $out[] = sprintf('- **%s** %s. %s', $note->check, self::escape($note->title), self::escape(explode("\n", $note->fix)[0]));
             }
             $out[] = '';
-            $out[] = '</details>';
+            $out[] = $this->close();
             $out[] = '';
         }
         if ($report->ignored !== []) {
-            $out[] = sprintf('<details><summary>Ignored by .magekwik-fitcheck.yml (%d)</summary>', count($report->ignored));
+            $out[] = $this->open(sprintf('Ignored by .magekwik-fitcheck.yml (%d)', count($report->ignored)));
             $out[] = '';
             foreach ($report->ignored as $ignored) {
                 $out[] = sprintf('- **%s** %s. Reason: %s', self::escape((Json::string($ignored['check'] ?? null) ?? '')), self::escape((Json::string($ignored['title'] ?? null) ?? '')), self::escape((Json::string($ignored['reason'] ?? null) ?? '')));
             }
             $out[] = '';
-            $out[] = '</details>';
+            $out[] = $this->close();
             $out[] = '';
         }
-        $out[] = sprintf('<sub>Checked by magekwik-fitcheck %s. Runs in your CI; no code leaves your runner.</sub>', Application::version());
+        $footer = sprintf('Checked by FitCheck %s. Runs in your CI; no code leaves your runner.', Application::version());
+        $out[] = $this->html ? '<sub>' . $footer . '</sub>' : '_' . $footer . '_';
 
         $text = implode("\n", $out) . "\n";
+        if (!$this->html) {
+            $text = (string) preg_replace("/\n{3,}/", "\n\n", $text);
+        }
         if (strlen($text) > self::MAX_LENGTH) {
             $note = "\n\n_Report cut to fit the comment size limit. The full report is in the JSON output._\n";
             $text = substr($text, 0, self::MAX_LENGTH - strlen($note)) . $note;
@@ -103,11 +120,11 @@ final class MarkdownReporter implements ReporterInterface
      */
     private function safe(Report $report): string
     {
-        $line = sprintf("%s\nMageKwik FitCheck: Safe · %s · matrix data %s", self::MARKER, self::escape($report->magento->label()), $report->matrixGenerated);
+        $line = sprintf("%s\nFitCheck: Safe · %s · matrix data %s", $this->marker(), self::escape($report->magento->label()), $report->matrixGenerated);
         if ($report->findings === [] && $report->ignored === []) {
             return $line . "\n";
         }
-        $out = [$line, '', sprintf('<details><summary>Notes (%d)</summary>', count($report->findings) + count($report->ignored)), ''];
+        $out = [$line, '', $this->open(sprintf('Notes (%d)', count($report->findings) + count($report->ignored))), ''];
         foreach ($report->ignored as $ignored) {
             $out[] = sprintf('- Ignored by .magekwik-fitcheck.yml: **%s** %s. Reason: %s', self::escape(Json::string($ignored['check'] ?? null) ?? ''), self::escape(Json::string($ignored['title'] ?? null) ?? ''), self::escape(Json::string($ignored['reason'] ?? null) ?? ''));
         }
@@ -118,7 +135,7 @@ final class MarkdownReporter implements ReporterInterface
             $out[] = sprintf('- %d more in the JSON report.', count($report->findings) - self::MAX_ROWS);
         }
         $out[] = '';
-        $out[] = '</details>';
+        $out[] = $this->close();
 
         return implode("\n", $out) . "\n";
     }
@@ -154,7 +171,7 @@ final class MarkdownReporter implements ReporterInterface
      */
     private function fixes(array $findings): array
     {
-        $out = ['<details><summary>How to fix</summary>', ''];
+        $out = [$this->open('How to fix'), ''];
         $seen = [];
         foreach (array_slice($findings, 0, self::MAX_ROWS) as $finding) {
             $key = $finding->rule . '|' . $finding->fix;
@@ -170,10 +187,26 @@ final class MarkdownReporter implements ReporterInterface
             $out[] = sprintf('**%s** %s %s [Docs](%s)', $finding->check, self::escape($finding->title) . '.', $fix, $finding->docsUrl());
             $out[] = '';
         }
-        $out[] = '</details>';
+        $out[] = $this->close();
         $out[] = '';
 
         return $out;
+    }
+
+    private function marker(): string
+    {
+        return $this->html ? self::MARKER : self::PLAIN_MARKER;
+    }
+
+    /** A collapsed section, or a bold label where HTML is not rendered. */
+    private function open(string $summary): string
+    {
+        return $this->html ? sprintf('<details><summary>%s</summary>', $summary) : sprintf('**%s**', $summary);
+    }
+
+    private function close(): string
+    {
+        return $this->html ? '</details>' : '';
     }
 
     private static function escape(string $text): string

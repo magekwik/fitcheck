@@ -33,7 +33,7 @@ final class MarkdownSnapshotTest extends TestCase
         [, $stdout] = FixtureStoresTest::runCli($dir, $expected);
         // The JSON reporter added by runCli comes first; keep only the Markdown.
         $markdown = substr($stdout, (int) strpos($stdout, '<!-- magekwik-fitcheck -->'));
-        $markdown = (string) preg_replace('/Checked by magekwik-fitcheck \S+\./', 'Checked by magekwik-fitcheck VERSION.', $markdown);
+        $markdown = (string) preg_replace('/Checked by FitCheck \S+\./', 'Checked by FitCheck VERSION.', $markdown);
 
         $file = __DIR__ . '/../fixtures/snapshots/' . $name . '.md';
         if (getenv('UPDATE_SNAPSHOTS') === '1' || !is_file($file)) {

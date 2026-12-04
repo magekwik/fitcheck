@@ -5,7 +5,7 @@
       "response": {"status": 200, "body": [{"id": 1001, "body": "Looks good"}, {"id": 2002, "body": "<!-- magekwik-fitcheck -->\n### MageKwik FitCheck: Blocked", "user": {"login": "github-actions[bot]"}}]}
     },
     {
-      "request": {"method": "PATCH", "url": "https://github.example.com/api/v3/repos/acme/store/issues/comments/2002", "body_contains": ["<!-- magekwik-fitcheck -->", "MageKwik FitCheck: Safe"]},
+      "request": {"method": "PATCH", "url": "https://github.example.com/api/v3/repos/acme/store/issues/comments/2002", "body_contains": ["<!-- magekwik-fitcheck -->", "FitCheck: Safe"]},
       "response": {"status": 200, "body": {"id": 2002}}
     }
   ]

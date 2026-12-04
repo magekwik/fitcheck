@@ -7,6 +7,14 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Changed
+
+- Pull request comments, job summaries and the Bitbucket Code Insights report are headed "FitCheck" instead of "MageKwik FitCheck", and the footer reads "Checked by FitCheck". The CLI, the Action's Marketplace name and the config file name are unchanged.
+
+### Fixed
+
+- Bitbucket pull request comments (and their notification emails) showed raw HTML: the hidden marker, `<details>`, `<summary>` and `<sub>`. Bitbucket does not render HTML in Markdown, so its comment now uses plain Markdown. Existing comments are still found and updated.
+
 ## [1.1.1] - 2026-12-03
 
 ### Changed

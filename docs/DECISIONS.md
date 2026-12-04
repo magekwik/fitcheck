@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-04
+
+- **Bitbucket comments use plain Markdown.** A store's Bitbucket notification email showed the HTML marker and `<details>`/`<sub>` tags as text. Bitbucket Cloud renders Markdown in safe mode and does not support HTML (Atlassian's Markdown guide: https://bitbucket.org/tutorials/markdowndemo). `MarkdownReporter(false)` writes the marker as a link reference definition `[//]: # (magekwik-fitcheck)`, which Markdown renders as nothing, turns collapsed sections into bold labels and the footer into italics. The sticky-comment lookup accepts either marker so existing comments are updated. GitHub and GitLab keep the HTML form, which they render. Still to verify: how the reference definition looks in a real Bitbucket comment and email (demo repo, next release).
+- **Comments say "FitCheck", not "MageKwik FitCheck".** Owner's call after the same email: the brand in every comment read as selling. The heading, the Safe line, the footer and the Code Insights title and reporter now say FitCheck. The CLI name, the Action's Marketplace name, `.magekwik-fitcheck.yml` and the marker text are unchanged.
+
 ## 2026-12-02 (Phase 2)
 
 - **CI script lines that contain `: ` are written as block scalars (`- |`).** In a plain YAML scalar, colon-space starts a map, so `VERSION="$(sed -n 's/^image: ...')"` became a one-key map and Bitbucket rejected the pipe repository's `bitbucket-pipelines.yml` ("Missing or empty command string"). `WrapperFilesTest::testEveryScriptEntryIsACommand` parses the shipped Bitbucket and GitLab CI files and fails on any script entry that is not a string or a pipe. Shipped as 1.0.2. Source: the Bitbucket pipeline error for build 1 of magekwik-hq/fitcheck-pipe, and https://yaml.org/spec/1.2.2/#733-plain-style (plain scalars must not contain `: `).

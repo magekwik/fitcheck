@@ -9,7 +9,7 @@ All three platform reporters are in the CLI (`--reporter=github|gitlab|bitbucket
 ## Shared reporter behaviour
 
 - Every platform has a **no-token path** that shows the verdict without extra setup, and a **comment path** used when a token with enough rights is present.
-- Comments are **sticky**: the reporter finds its previous comment by a hidden marker (`<!-- magekwik-fitcheck -->`) and updates it, so a PR never collects more than one.
+- Comments are **sticky**: the reporter finds its previous comment by a hidden marker (`<!-- magekwik-fitcheck -->`, or `[//]: # (magekwik-fitcheck)` on Bitbucket, which shows HTML as text) and updates it, so a PR never collects more than one.
 - When the verdict is Safe and there are no findings, the comment is one line. Bot noise loses installs.
 - Reporter failures (no rights, API down) never change the exit code. Print a one-line notice and carry on.
 

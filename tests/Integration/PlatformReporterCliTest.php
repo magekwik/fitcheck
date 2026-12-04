@@ -50,7 +50,7 @@ final class PlatformReporterCliTest extends TestCase
         self::assertStringContainsString('::error file=tests/fixtures/stores/os-2.4.7-bad-mariadb/docker-compose.yml,line=7', $out);
         self::assertStringContainsString('Could not read the PR comments (no response)', $err);
         self::assertStringNotContainsString(self::TOKEN, $out . $err);
-        self::assertStringContainsString('MageKwik FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));
+        self::assertStringContainsString('FitCheck: Blocked', (string) file_get_contents($dir . '/summary.md'));
     }
 
     public function testGitLabWritesTheCodeQualityFile(): void

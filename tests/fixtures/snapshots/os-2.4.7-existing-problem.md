@@ -1,5 +1,5 @@
 <!-- magekwik-fitcheck -->
-### MageKwik FitCheck: Review
+### FitCheck: Review
 
 Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 2 notes · matrix data 2026-12-02
 
@@ -22,4 +22,4 @@ Not caused by this change. Errors here count as Review, not Blocked.
 
 </details>
 
-<sub>Checked by magekwik-fitcheck VERSION. Runs in your CI; no code leaves your runner.</sub>
+<sub>Checked by FitCheck VERSION. Runs in your CI; no code leaves your runner.</sub>
