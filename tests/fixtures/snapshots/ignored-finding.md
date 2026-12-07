@@ -1,5 +1,5 @@
 <!-- magekwik-fitcheck -->
-FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-02
+FitCheck: Safe · Magento Open Source 2.4.7-p3 · matrix data 2026-12-07
 
 <details><summary>Notes (3)</summary>
 

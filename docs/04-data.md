@@ -63,6 +63,11 @@ Rules:
 - `lines[*]` also carries `security_only_ends` when Adobe publishes it. `TBD` and `N/A` are `null`.
 - A `--` cell in Adobe's table means the service is not listed for that release, so the key is left out. Only "Not supported" becomes `[]`.
 - Pre-release columns (for example `2.4.10-alpha`) are parsed but not shipped.
+- An entry may carry `notes` (and `cloud.notes`): services whose value was set by an override instead of Adobe's table, each with `adobe` (what Adobe prints) and `note` (why FitCheck differs). MK001 shows both in its message, so a finding never says "Adobe does not support" when Adobe's table says otherwise.
+
+## Overrides: `data/matrix.overrides.json`
+
+The owner can decide that FitCheck should differ from Adobe's table for one service on one release. Each override names `version`, `table` (`on-premises` or `cloud`), `service`, `values` (what FitCheck uses; `[]` means not supported), `adobe` (what Adobe's table printed when the override was written), `reason` (shown to users, one plain sentence) and `decided` (a date). The sync applies overrides after parsing, prints them apart from the changes, and writes the `notes`. If Adobe's value later differs from `adobe`, the sync prints a `REVIEW override` line: decide whether the override still stands, then update `adobe` or remove the entry. An override for a release Adobe's table does not list stops the sync. Every override also needs a line in `docs/DECISIONS.md`.
 
 `data/matrix.seed.json` in this pack was read from Adobe's page on 1 Dec 2026 through a summariser, for the latest and previous patch of 2.4.6 to 2.4.9. Treat it as a test aid and a cross-check for the sync tool, not as shipped data.
 
@@ -70,7 +75,7 @@ Rules:
 
 1. Download the raw Markdown source of the requirements page and its table includes from GitHub (`--save-sources=DIR` keeps a copy; `--source-dir=DIR` reads a saved copy with no network; `--dry-run` writes nothing).
 2. Parse each release line's on-premises and cloud tables, including the collapsed "earlier releases" tabs. The format is Adobe-flavoured Markdown with tab markers and HTML tables; the copies in `tests/fixtures/sources/` are the parser's test fixtures.
-3. Build `versions` entries, merge with the existing file (never drop a version that was there), keep `verified` flags where values did not change, reset to `false` where they did.
+3. Apply `data/matrix.overrides.json`. Build `versions` entries, merge with the existing file (never drop a version that was there), keep `verified` flags where values did not change, reset to `false` where they did.
 4. Fetch lifecycle dates the same way, the Mage-OS mapping from repo.mage-os.org, and PHP end of life dates from php.net. Fill `installable.php` from `data/metapackages/<version>.json` when present.
 5. Validate against the schema. Fail loudly on any table the parser does not understand: a silent partial parse is the worst outcome.
 6. Print a human diff. The output is committed through a PR that a person reviews against the live page.

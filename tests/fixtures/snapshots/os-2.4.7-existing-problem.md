@@ -1,7 +1,7 @@
 <!-- magekwik-fitcheck -->
 ### FitCheck: Review
 
-Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 2 notes · matrix data 2026-12-02
+Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 2 notes · matrix data 2026-12-07
 
 This change introduces no new problems.
 

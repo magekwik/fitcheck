@@ -1,7 +1,7 @@
 <!-- magekwik-fitcheck -->
 ### FitCheck: Blocked
 
-Magento Open Source 2.4.8-p3 · 1 error, 0 warnings, 1 note · matrix data 2026-12-02
+Magento Open Source 2.4.8-p3 · 1 error, 0 warnings, 1 note · matrix data 2026-12-07
 
 | | Check | Finding | Where |
 | --- | --- | --- | --- |

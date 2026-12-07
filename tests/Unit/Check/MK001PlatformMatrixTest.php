@@ -38,6 +38,26 @@ final class MK001PlatformMatrixTest extends CheckTestCase
         self::assertStringContainsString('Adobe does not support MySQL with Magento 2.4.7-p10', $findings[0]->message);
     }
 
+    public function testOverriddenServiceSaysWhyAndWhatAdobePrints(): void
+    {
+        $state = self::state('2.4.7-p9', [], [self::fact('php', '8.3'), self::fact('elasticsearch', '8.17')]);
+        $findings = self::findings(new MK001PlatformMatrix(), self::context($state), 'MK001.unsupported');
+        self::assertCount(1, $findings);
+        self::assertSame('error', $findings[0]->severity);
+        self::assertSame(
+            'Elasticsearch 8.17 in docker-compose.yml line 3 is not supported by Magento 2.4.7-p9 (on-premises). '
+            . 'Adobe\'s table lists 7.17, 8, but FitCheck treats Elasticsearch as not supported on this release: '
+            . 'Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.',
+            $findings[0]->message,
+        );
+    }
+
+    public function testOpenSearchPassesWhereElasticsearchIsOverridden(): void
+    {
+        $state = self::state('2.4.7-p9', [], [self::fact('php', '8.3'), self::fact('mariadb', '10.11'), self::fact('opensearch', '2.19.1')]);
+        self::assertSame([], self::rules(new MK001PlatformMatrix(), self::context($state)));
+    }
+
     public function testServicesTheMatrixDoesNotListAreIgnored(): void
     {
         $state = self::state('2.4.9', [], [self::fact('php', '8.5'), self::fact('elasticsearch', '7.17')]);

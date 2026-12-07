@@ -1,6 +1,6 @@
 {
     "schema": 1,
-    "generated": "2026-12-02",
+    "generated": "2026-12-07",
     "_sources": [
         "https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements",
         "https://raw.githubusercontent.com/AdobeDocs/commerce-operations.en/main/help/installation/system-requirements.md",
@@ -551,9 +551,7 @@
                 "composer": [
                     "2.10"
                 ],
-                "elasticsearch": [
-                    "8"
-                ],
+                "elasticsearch": [],
                 "mariadb": [
                     "10.11",
                     "11.8"
@@ -580,6 +578,14 @@
                 "varnish": [
                     "8"
                 ]
+            },
+            "notes": {
+                "elasticsearch": {
+                    "adobe": [
+                        "8"
+                    ],
+                    "note": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release."
+                }
             },
             "cloud": {
                 "supported": {
@@ -627,10 +633,7 @@
                 "composer": [
                     "2.9.3+"
                 ],
-                "elasticsearch": [
-                    "7.17",
-                    "8"
-                ],
+                "elasticsearch": [],
                 "mariadb": [
                     "10.11"
                 ],
@@ -659,6 +662,15 @@
                 "varnish": [
                     "7.7"
                 ]
+            },
+            "notes": {
+                "elasticsearch": {
+                    "adobe": [
+                        "7.17",
+                        "8"
+                    ],
+                    "note": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release."
+                }
             },
             "cloud": {
                 "supported": {
@@ -706,10 +718,7 @@
                 "composer": [
                     "2.9.3+"
                 ],
-                "elasticsearch": [
-                    "7.17",
-                    "8"
-                ],
+                "elasticsearch": [],
                 "mariadb": [
                     "10.11"
                 ],
@@ -738,6 +747,15 @@
                 "varnish": [
                     "7.7"
                 ]
+            },
+            "notes": {
+                "elasticsearch": {
+                    "adobe": [
+                        "7.17",
+                        "8"
+                    ],
+                    "note": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release."
+                }
             },
             "cloud": {
                 "supported": {
@@ -782,10 +800,7 @@
                 "composer": [
                     "2.9.3+"
                 ],
-                "elasticsearch": [
-                    "7.17",
-                    "8"
-                ],
+                "elasticsearch": [],
                 "mariadb": [
                     "10.11"
                 ],
@@ -814,6 +829,15 @@
                 "varnish": [
                     "7.7"
                 ]
+            },
+            "notes": {
+                "elasticsearch": {
+                    "adobe": [
+                        "7.17",
+                        "8"
+                    ],
+                    "note": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release."
+                }
             },
             "cloud": {
                 "supported": {
@@ -859,10 +883,7 @@
                 "composer": [
                     "2.9.3+"
                 ],
-                "elasticsearch": [
-                    "7.17",
-                    "8"
-                ],
+                "elasticsearch": [],
                 "mariadb": [
                     "10.11"
                 ],
@@ -892,6 +913,15 @@
                 "varnish": [
                     "7.7"
                 ]
+            },
+            "notes": {
+                "elasticsearch": {
+                    "adobe": [
+                        "7.17",
+                        "8"
+                    ],
+                    "note": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release."
+                }
             },
             "cloud": {
                 "supported": {
@@ -938,10 +968,7 @@
                 "composer": [
                     "2.9.3+"
                 ],
-                "elasticsearch": [
-                    "7.17",
-                    "8.17"
-                ],
+                "elasticsearch": [],
                 "mariadb": [
                     "10.6"
                 ],
@@ -968,6 +995,15 @@
                 "varnish": [
                     "7.6"
                 ]
+            },
+            "notes": {
+                "elasticsearch": {
+                    "adobe": [
+                        "7.17",
+                        "8.17"
+                    ],
+                    "note": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release."
+                }
             },
             "cloud": {
                 "supported": {

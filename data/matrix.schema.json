@@ -42,7 +42,10 @@
             "type": "object",
             "required": ["supported"],
             "additionalProperties": false,
-            "properties": { "supported": { "$ref": "#/definitions/services" } }
+            "properties": {
+              "supported": { "$ref": "#/definitions/services" },
+              "notes": { "$ref": "#/definitions/notes" }
+            }
           },
           "installable": {
             "type": "object",
@@ -50,7 +53,8 @@
             "additionalProperties": false,
             "properties": { "php": { "type": ["string", "null"], "minLength": 1 } }
           },
-          "verified": { "type": "boolean" }
+          "verified": { "type": "boolean" },
+          "notes": { "$ref": "#/definitions/notes" }
         }
       }
     },
@@ -67,6 +71,19 @@
     }
   },
   "definitions": {
+    "notes": {
+      "description": "Services whose value comes from data/matrix.overrides.json instead of Adobe's table: what Adobe prints, and why FitCheck differs. Shown in MK001 findings.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["adobe", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "adobe": { "type": "array", "items": { "type": "string" } },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
     "nullableDate": {
       "oneOf": [

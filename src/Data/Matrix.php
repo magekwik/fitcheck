@@ -39,6 +39,8 @@ final class Matrix
                 Json::at($entry, 'cloud', 'supported') === null ? null : self::services(Json::at($entry, 'cloud', 'supported')),
                 Json::string(Json::at($entry, 'installable', 'php')),
                 Json::at($entry, 'verified') === true,
+                self::notes(Json::at($entry, 'notes')),
+                self::notes(Json::at($entry, 'cloud', 'notes')),
             );
         }
         uksort($versions, [Versions::class, 'compareDesc']);
@@ -58,6 +60,19 @@ final class Matrix
             $lines,
             Json::stringMap(Json::at($data, 'distributions', 'mage-os')),
         );
+    }
+
+    /**
+     * @return array<string, array{adobe: list<string>, note: string}>
+     */
+    private static function notes(mixed $value): array
+    {
+        $out = [];
+        foreach (Json::map($value) as $service => $note) {
+            $out[$service] = ['adobe' => Json::stringList(Json::at($note, 'adobe')), 'note' => Json::string(Json::at($note, 'note')) ?? ''];
+        }
+
+        return $out;
     }
 
     /**

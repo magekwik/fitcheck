@@ -1,0 +1,76 @@
+{
+    "_about": "Owner decisions applied by tools/sync-matrix.php on top of Adobe's values. \"adobe\" is what Adobe's table printed when the override was written; if Adobe changes it, the sync prints a REVIEW line. \"reason\" is shown to users in MK001 findings. See docs/04-data.md.",
+    "overrides": [
+        {
+            "version": "2.4.7-p10",
+            "table": "on-premises",
+            "service": "elasticsearch",
+            "adobe": [
+                "8"
+            ],
+            "values": [],
+            "reason": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.",
+            "decided": "2026-12-07"
+        },
+        {
+            "version": "2.4.7-p9",
+            "table": "on-premises",
+            "service": "elasticsearch",
+            "adobe": [
+                "7.17",
+                "8"
+            ],
+            "values": [],
+            "reason": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.",
+            "decided": "2026-12-07"
+        },
+        {
+            "version": "2.4.7-p8",
+            "table": "on-premises",
+            "service": "elasticsearch",
+            "adobe": [
+                "7.17",
+                "8"
+            ],
+            "values": [],
+            "reason": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.",
+            "decided": "2026-12-07"
+        },
+        {
+            "version": "2.4.7-p7",
+            "table": "on-premises",
+            "service": "elasticsearch",
+            "adobe": [
+                "7.17",
+                "8"
+            ],
+            "values": [],
+            "reason": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.",
+            "decided": "2026-12-07"
+        },
+        {
+            "version": "2.4.7-p6",
+            "table": "on-premises",
+            "service": "elasticsearch",
+            "adobe": [
+                "7.17",
+                "8"
+            ],
+            "values": [],
+            "reason": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.",
+            "decided": "2026-12-07"
+        },
+        {
+            "version": "2.4.7-p5",
+            "table": "on-premises",
+            "service": "elasticsearch",
+            "adobe": [
+                "7.17",
+                "8.17"
+            ],
+            "values": [],
+            "reason": "Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for this release.",
+            "decided": "2026-12-07"
+        }
+    ]
+}

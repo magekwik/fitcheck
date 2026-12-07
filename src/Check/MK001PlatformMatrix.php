@@ -54,6 +54,7 @@ final class MK001PlatformMatrix implements CheckInterface
 
         $cloud = $context->state->cloud && $entry->cloudSupported !== null;
         $supported = $entry->supportedFor($cloud);
+        $notes = $entry->notesFor($cloud);
         $table = $cloud ? 'Adobe Commerce on Cloud' : 'on-premises';
         $installable = $entry->installablePhp ?? $this->lockPhpConstraint($context);
 
@@ -62,7 +63,7 @@ final class MK001PlatformMatrix implements CheckInterface
             if ($listed === null) {
                 continue;
             }
-            $finding = $this->judge($fact, $listed, $version, $installable, $table, $context->targetVersion !== null);
+            $finding = $this->judge($fact, $listed, $version, $installable, $table, $context->targetVersion !== null, $notes[$fact->service] ?? null);
             if ($finding !== null) {
                 $findings[] = $finding;
             }
@@ -73,12 +74,13 @@ final class MK001PlatformMatrix implements CheckInterface
 
     /**
      * @param list<string> $listed
+     * @param array{adobe: list<string>, note: string}|null $override set when FitCheck's value differs from Adobe's table
      */
-    private function judge(StackFact $fact, array $listed, string $version, ?string $installable, string $table, bool $readiness = false): ?Finding
+    private function judge(StackFact $fact, array $listed, string $version, ?string $installable, string $table, bool $readiness = false, ?array $override = null): ?Finding
     {
         $label = Labels::service($fact->service);
         $where = Labels::where($fact->sourceFile, $fact->line);
-        $supportedText = $listed === [] ? 'none (Adobe lists it as not supported)' : implode(', ', $listed);
+        $supportedText = $listed === [] ? ($override !== null ? 'none (' . rtrim($override['note'], '.') . ')' : 'none (Adobe lists it as not supported)') : implode(', ', $listed);
         $location = Finding::location($fact->sourceFile, $fact->line);
         $localNote = $fact->isLocal() ? ' This is a local development file, so the severity is one level lower.' : '';
 
@@ -118,7 +120,20 @@ final class MK001PlatformMatrix implements CheckInterface
             $severity = Severity::WARNING;
             $installableNote = ' Composer will install on this PHP version, but Adobe does not list it as supported.';
         }
-        if ($listed === []) {
+        if ($listed === [] && $override !== null) {
+            $message = sprintf(
+                '%s %s in %s is not supported by Magento %s (%s). Adobe\'s table lists %s, but FitCheck treats %s as not supported on this release: %s',
+                $label,
+                $fact->version,
+                $where,
+                $version,
+                $table,
+                $override['adobe'] === [] ? 'nothing' : implode(', ', $override['adobe']),
+                $label,
+                $override['note'],
+            );
+            $fix = sprintf('Move off %s, or upgrade Magento to a release that supports it.', $label);
+        } elseif ($listed === []) {
             $message = sprintf('%s %s in %s: Adobe does not support %s with Magento %s (%s).', $label, $fact->version, $where, $label, $version, $table);
             $fix = sprintf('Move off %s, or upgrade Magento to a release that supports it.', $label);
         } else {

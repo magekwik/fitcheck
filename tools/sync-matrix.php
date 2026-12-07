@@ -98,6 +98,14 @@ foreach (glob($dataDir . '/metapackages/*.json') ?: [] as $file) {
     }
 }
 
+$overridesFile = $dataDir . '/matrix.overrides.json';
+try {
+    $overrides = is_file($overridesFile) ? MatrixBuilder::overrides((string) file_get_contents($overridesFile)) : [];
+} catch (SyncException $e) {
+    fwrite(STDERR, 'Sync failed: ' . $e->getMessage() . "\n");
+    exit(1);
+}
+
 $builder = new MatrixBuilder();
 $matrix = $builder->build(
     $existing,
@@ -112,6 +120,7 @@ $matrix = $builder->build(
         SOURCES['end-of-support-dates.md'],
         SOURCES['mage-os-product-community-edition.json'],
     ],
+    $overrides,
 );
 
 $eol = [
@@ -145,6 +154,9 @@ echo sprintf(
         $requirements->skipped,
     )),
 );
+if ($builder->applied !== []) {
+    echo "Overrides from data/matrix.overrides.json:\n  " . implode("\n  ", $builder->applied) . "\n";
+}
 echo $builder->changes === [] ? "No changes.\n" : "Changes:\n  " . implode("\n  ", $builder->changes) . "\n";
 
 if ($dryRun) {
