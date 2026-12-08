@@ -7,6 +7,18 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-12-08
+
+### Changed
+
+- The bundled matrix is checked by hand: all 71 Magento releases (2.4.4 to 2.4.9) were compared with Adobe's live system requirements page. Reports no longer carry the "not yet checked by hand" note.
+- Elasticsearch is treated as not supported on Magento 2.4.7-p5 to 2.4.7-p10 (on-premises), although Adobe's table still lists it: Elasticsearch 7.17 reached end of support on 15 January 2026, and Adobe validates OpenSearch for these releases. A store on these releases that runs Elasticsearch now gets `MK001.unsupported` (error). The message names what Adobe's table lists and why FitCheck differs.
+
+### Added
+
+- `data/matrix.overrides.json` holds the few places where FitCheck differs from Adobe's table on purpose. The matrix carries a `notes` entry for each, and the data sync flags any later change on Adobe's side for review.
+- `data:update` has a data release to download: `data-2026.12.08` in magekwik/fitcheck-data. FitCheck 1.1.2 and older refuse it (it carries `notes`) and keep their bundled matrix.
+
 ## [1.1.2] - 2026-12-04
 
 ### Changed
@@ -77,7 +89,8 @@ flags are the public API.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
 
-[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.1.2...HEAD
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.1.3...HEAD
+[1.1.3]: https://github.com/magekwik/fitcheck/compare/v1.1.2...v1.1.3
 [1.1.2]: https://github.com/magekwik/fitcheck/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/magekwik/fitcheck/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/magekwik/fitcheck/compare/v1.0.2...v1.1.0
