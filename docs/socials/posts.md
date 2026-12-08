@@ -14,6 +14,7 @@ Links used below:
 - Page: https://magekwik.com/fitcheck
 - Care plans: https://magekwik.com/care-plans
 - Code: https://github.com/magekwik/fitcheck
+- Blog post draft: [blog-dependabot-breaks-magento.md](blog-dependabot-breaks-magento.md) (publish at https://magekwik.com/blog/why-dependabot-breaks-magento/)
 - GitHub Marketplace: https://github.com/marketplace/actions/magekwik-fitcheck
 
 ---
@@ -119,7 +120,7 @@ How it behaves:
 - Static only: no composer install, no booting Magento, no running your code. Nothing leaves your CI runner.
 - Open Source, Adobe Commerce and Mage-OS. GitHub Actions, GitLab CI and Bitbucket Pipelines.
 
-Field tests: 23 real lock changes from 5 stores, 0 false Blocked, 2 real problems caught.
+Field tests: 23 real lock changes from 5 stores, 0 false Blocked, 2 real problems caught. The compatibility data is Adobe's own source, checked by hand against the live requirements page for all 71 releases from 2.4.4 to 2.4.9.
 
 Setup, from the store repository:
 docker run --rm -it -u "$(id -u):$(id -g)" -v "$PWD:/app" ghcr.io/magekwik/fitcheck:1 init
@@ -166,6 +167,7 @@ Feedback very welcome, especially false positives.
 
 ## Posting order
 
+0. Publish the blog post first, so the posts can link to it as well as to the page.
 1. LinkedIn, store-owner version with the carousel. It reaches the people who pay for care.
 2. The next day: LinkedIn developer version, then Reddit. Stay around to answer comments.
 3. Slack and Discord when you can reply to questions.
