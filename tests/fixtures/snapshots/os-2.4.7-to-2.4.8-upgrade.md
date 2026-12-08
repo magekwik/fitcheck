@@ -1,7 +1,7 @@
 <!-- magekwik-fitcheck -->
 ### FitCheck: Blocked
 
-Magento Open Source 2.4.8-p3 · 2 errors, 4 warnings, 4 notes · matrix data 2026-12-07
+Magento Open Source 2.4.8-p3 · 2 errors, 4 warnings, 3 notes · matrix data 2026-12-07
 
 Base branch: Magento Open Source 2.4.7-p3
 
@@ -28,12 +28,6 @@ Base branch: Magento Open Source 2.4.7-p3
 **MK004** 2.4.8-p3 is not the latest 2.4.8 patch. Consider going straight to 2.4.8-p5, checking its requirements with magekwik-fitcheck matrix:show 2.4.8-p5. [Docs](https://magekwik.com/fitcheck/MK004)
 
 **MK004** Magento moves from 2.4.7-p3 to 2.4.8-p3. Update every environment to the 2.4.8-p3 requirements before or with this change. See magekwik-fitcheck matrix:show 2.4.8-p3. [Docs](https://magekwik.com/fitcheck/MK004)
-
-</details>
-
-<details><summary>Notes (1)</summary>
-
-- **DATA** Requirements for 2.4.8-p3 are not yet checked by hand. Compare with https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements if a finding looks wrong, and report it.
 
 </details>
 

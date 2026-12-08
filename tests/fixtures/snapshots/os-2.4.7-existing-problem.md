@@ -1,7 +1,7 @@
 <!-- magekwik-fitcheck -->
 ### FitCheck: Review
 
-Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 2 notes · matrix data 2026-12-07
+Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 1 note · matrix data 2026-12-07
 
 This change introduces no new problems.
 
@@ -13,12 +13,6 @@ Not caused by this change. Errors here count as Review, not Blocked.
 | --- | --- | --- | --- |
 | Error | MK001 | MariaDB 11.6 is not supported by Magento 2.4.7-p3 | `docker-compose.yml:7` |
 | Info | MK006 | Magento 2.4.7 standard support ends on 31 May 2027 | `composer.lock` |
-
-</details>
-
-<details><summary>Notes (1)</summary>
-
-- **DATA** Requirements for 2.4.7-p3 are not yet checked by hand. Compare with https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements if a finding looks wrong, and report it.
 
 </details>
 

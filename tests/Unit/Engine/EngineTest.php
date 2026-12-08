@@ -10,6 +10,7 @@ use Magekwik\FitCheck\Check\Finding;
 use Magekwik\FitCheck\Config\ConfigLoader;
 use Magekwik\FitCheck\Data\DataPaths;
 use Magekwik\FitCheck\Data\EolData;
+use Magekwik\FitCheck\Data\Matrix;
 use Magekwik\FitCheck\Data\MatrixLoader;
 use Magekwik\FitCheck\Detect\ImageMap;
 use Magekwik\FitCheck\Detect\MagentoDetector;
@@ -24,8 +25,16 @@ final class EngineTest extends TestCase
 {
     private function scan(string $configYaml, Finding ...$findings): Report
     {
+        return $this->scanWith(null, [], $configYaml, ...$findings);
+    }
+
+    /**
+     * @param array<string, string> $files
+     */
+    private function scanWith(?Matrix $matrix, array $files, string $configYaml, Finding ...$findings): Report
+    {
         $config = (new ConfigLoader())->load($configYaml);
-        $matrix = (new MatrixLoader(DataPaths::bundledDir(), null))->load();
+        $matrix ??= (new MatrixLoader(DataPaths::bundledDir(), null))->load();
         $check = new class ($findings) implements CheckInterface {
             /** @param list<Finding> $findings */
             public function __construct(private readonly array $findings) {}
@@ -51,7 +60,21 @@ final class EngineTest extends TestCase
             [$check],
         );
 
-        return $engine->scan(new ArraySource([]));
+        return $engine->scan(new ArraySource($files));
+    }
+
+    public function testUnverifiedMatrixEntryAddsADataNote(): void
+    {
+        $data = json_decode((string) file_get_contents(DataPaths::bundledDir() . '/matrix.json'), true);
+        self::assertIsArray($data);
+        $lock = ['composer.lock' => (string) file_get_contents(__DIR__ . '/../../fixtures/stores/os-2.4.7-clean/composer.lock')];
+
+        $verified = $this->scanWith(Matrix::fromArray($data, 'bundled'), $lock, '');
+        self::assertNotContains('DATA.unverified:info', self::rules($verified));
+
+        $data['versions']['2.4.7-p3']['verified'] = false;
+        $unverified = $this->scanWith(Matrix::fromArray($data, 'bundled'), $lock, '');
+        self::assertContains('DATA.unverified:info', self::rules($unverified));
     }
 
     private static function finding(string $severity = 'error', string $service = 'nginx', string $rule = 'MK001.unsupported'): Finding

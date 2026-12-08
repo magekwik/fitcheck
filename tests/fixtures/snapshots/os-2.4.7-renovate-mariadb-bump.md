@@ -1,7 +1,7 @@
 <!-- magekwik-fitcheck -->
 ### FitCheck: Blocked
 
-Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 4 notes · matrix data 2026-12-07
+Magento Open Source 2.4.7-p3 · 1 error, 0 warnings, 3 notes · matrix data 2026-12-07
 
 | | Check | Finding | Where |
 | --- | --- | --- | --- |
@@ -22,12 +22,6 @@ Not caused by this change. Errors here count as Review, not Blocked.
 | Info | MK006 | Magento 2.4.7 standard support ends on 31 May 2027 | `composer.lock` |
 | Info | MK010 | Renovate can bump database and search images past what Magento supports | `renovate.json` |
 | Info | MK010 | Renovate can open PRs for Magento packages one at a time | `renovate.json` |
-
-</details>
-
-<details><summary>Notes (1)</summary>
-
-- **DATA** Requirements for 2.4.7-p3 are not yet checked by hand. Compare with https://experienceleague.adobe.com/en/docs/commerce-operations/installation-guide/system-requirements if a finding looks wrong, and report it.
 
 </details>
 

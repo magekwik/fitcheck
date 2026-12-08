@@ -2,6 +2,10 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-08
+
+- **The matrix is checked by hand: all 71 releases are `verified: true`.** The owner compared the review sheet with Adobe's live system requirements page and confirmed five checks: the live page matches the source the script read (spot-checked 2.4.9, 2.4.8-p5, 2.4.7-p9, 2.4.6-p15, 2.4.4), the reading of unusual cells (`(recommended)` kept as supported, `7.17/8` split, `2.9.3+` as a floor, `Not supported` as `[]`, `--` as not listed, AWS rows left out), the six lifecycle lines, the Mage-OS mapping (`extra.magento_version`) and the `installable.php` ranges. All 71 releases ticked; no problems beyond the Elasticsearch overrides of 2026-12-07. This closes the last Gate 0 item. Reports no longer carry `DATA.unverified`; `EngineTest::testUnverifiedMatrixEntryAddsADataNote` keeps that path tested.
+
 ## 2026-12-07
 
 - **Matrix cross-check against Adobe's source: no differences.** A second parser, written apart from `tools/sync-matrix.php`, read Adobe's on-premises and Cloud requirement tables (GitHub source, fetched 2026-12-07) and compared all 1,428 values in `data/matrix.json`, plus the six lifecycle lines. Nothing differed, and a fresh sync found no changes since 2026-12-02. The owner's review against the live page is in progress; entries stay `verified: false` until it is done.
