@@ -8,13 +8,13 @@ Week numbers assume 10 to 12 hours a week. Each phase has a gate. Do not start t
 
 Goal: an empty but real project that builds, tests and ships.
 
-- [ ] Repo `magekwik/fitcheck`, licence (MIT for code, CC BY 4.0 for data), `CONTRIBUTING.md`, docs from this pack
-- [ ] `composer.json` (PHP >=8.1, `symfony/console`, `symfony/yaml`, `composer/semver`), PSR-4 `Magekwik\FitCheck\`
-- [ ] PHPUnit, PHPStan (max level that passes), PHP-CS-Fixer, GitHub Actions CI on PHP 8.1 to 8.5
-- [ ] Fixture stores in `tests/fixtures/stores/` (see `docs/08-testing-release.md`)
-- [ ] `data/matrix.json` v1 generated from Adobe's requirements page by `tools/sync-matrix.php`, reviewed by hand against the page
-- [ ] `bin/magekwik-fitcheck` with `--version` and `matrix:show`
-- [ ] Box config that produces `magekwik-fitcheck.phar`; Dockerfile that produces the image
+- [x] Repo `magekwik/fitcheck`, licence (MIT for code, CC BY 4.0 for data), `CONTRIBUTING.md`, docs from this pack
+- [x] `composer.json` (PHP >=8.1, `symfony/console`, `symfony/yaml`, `composer/semver`), PSR-4 `Magekwik\FitCheck\`
+- [x] PHPUnit, PHPStan (max level that passes), PHP-CS-Fixer, GitHub Actions CI on PHP 8.1 to 8.5
+- [x] Fixture stores in `tests/fixtures/stores/` (see `docs/08-testing-release.md`)
+- [x] `data/matrix.json` v1 generated from Adobe's requirements page by `tools/sync-matrix.php`, reviewed by hand against the page
+- [x] `bin/magekwik-fitcheck` with `--version` and `matrix:show`
+- [x] Box config that produces `magekwik-fitcheck.phar`; Dockerfile that produces the image
 
 **Gate 0:** CI green on all fixtures; `matrix:show 2.4.8-p5` prints values that match Adobe's page.
 
@@ -22,27 +22,29 @@ Goal: an empty but real project that builds, tests and ships.
 
 Goal: correct verdicts on real stores, from the command line.
 
-- [ ] Detectors: Magento version and edition from `composer.lock`; stack versions from every source in `docs/02-architecture.md`
-- [ ] Checks MK001, MK002, MK003, MK004, MK005, MK006, MK007, MK010 (specs in `docs/03-checks.md`)
-- [ ] Verdict engine and exit codes
-- [ ] Reporters: `text`, `markdown`, `json` (contract in `docs/06-output-contract.md`)
-- [ ] `check` (diff mode), `scan`, `readiness`, `data:update`, `init`
-- [ ] `.magekwik-fitcheck.yml` config with ignore rules and declared environments
-- [ ] Stale-data and unknown-version handling: never report Safe on missing data
-- [ ] PHAR and Docker image published from CI on tag
+- [x] Detectors: Magento version and edition from `composer.lock`; stack versions from every source in `docs/02-architecture.md`
+- [x] Checks MK001, MK002, MK003, MK004, MK005, MK006, MK007, MK010 (specs in `docs/03-checks.md`)
+- [x] Verdict engine and exit codes
+- [x] Reporters: `text`, `markdown`, `json` (contract in `docs/06-output-contract.md`)
+- [x] `check` (diff mode), `scan`, `readiness`, `data:update`, `init`
+- [x] `.magekwik-fitcheck.yml` config with ignore rules and declared environments
+- [x] Stale-data and unknown-version handling: never report Safe on missing data
+- [x] PHAR and Docker image published from CI on tag
 
 **Gate 1:** right verdict on 5 real store repos (thingstoall, the d89 demo store, and 3 others), with zero false Blocked. Record each run in `docs/field-tests.md`.
+
+Met on 2026-12-02: 5 stores, 0 false Blocked (`docs/field-tests.md`).
 
 ## Phase 2: Wrappers and launch (weeks 3 to 5)
 
 Goal: three-line install on each platform, and people finding it.
 
-- [ ] GitHub Action (Docker container action), job summary, sticky PR comment, annotations; Marketplace listing
-- [ ] Bitbucket Pipe, Code Insights report through the Pipelines proxy, optional PR comment
-- [ ] GitLab CI/CD component, Code Quality artifact, optional MR note; CI/CD Catalog listing
-- [ ] Renovate preset `magekwik/renovate-config-magento` and a Dependabot snippet, linked from MK010
-- [ ] Docs site (one page per check with the fix), demo repo with a bad PR on purpose
-- [ ] Open data repo `magekwik/fitcheck-data` with the matrix JSON and its schema
+- [x] GitHub Action (Docker container action), job summary, sticky PR comment, annotations; Marketplace listing
+- [x] Bitbucket Pipe, Code Insights report through the Pipelines proxy, optional PR comment
+- [x] GitLab CI/CD component, Code Quality artifact, optional MR note; CI/CD Catalog listing
+- [x] Renovate preset `magekwik/renovate-config-magento` and a Dependabot snippet, linked from MK010
+- [x] Docs site (one page per check with the fix), demo repo with a bad PR on purpose
+- [x] Open data repo `magekwik/fitcheck-data` with the matrix JSON and its schema
 - [ ] Launch: magekwik.com post, LinkedIn, Mage-OS Discord, Magento Stack Exchange answers, awesome-magento2 PR
 - [ ] Agency calls with the working tool (script in `docs/09-launch-validation.md`)
 
