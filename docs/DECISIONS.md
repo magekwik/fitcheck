@@ -2,6 +2,16 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-15 (map rules 3, and a fresh held-out set)
+
+- **Four new map flags, rules version 3:** `debug_output`, `trusts_forwarded_ip`, `acl_fail_open` (gate flags) and `unescaped_output`, `form_key_in_page` (to review, not gate flags). Written against the second tuning set, then checked on 9 real stores. Template output stays out of the gate because on real stores it flags up to 21 templates, mostly settings a visitor cannot change.
+- **Two new entry types, listed only when flagged:** storefront templates and settings or shared code. They are not a way in of their own, so they are not in the request counts, are not sliced for the AI, and never fail the gate as a "new URL"; only their risky flags count.
+- **Plugins on `App\Http::launch()` and `catchException()` and the response send methods are page output entry points.** These hooks carry `since: 3`, and with a baseline from rules 2 or older a new entry of a rules 3 type or on a rules 3 hook is listed, not failed, as was done for web applications under pub/ in rules 2.
+- **`acl_undeclared` was built and dropped.** It flagged 10 to 32 IDs per store; each checked one was a real configuration mistake, but Magento refuses an undeclared resource to restricted roles, so none was a way in.
+- **Developer-mode checks are judged module-wide for plugins.** A fix often lands in a separate plugin on the debug tool's own "is active" switch (MSP DevTools fixes), so the plugin's own path is not enough. A check ORed with anything else does not count.
+- **A fresh held-out set (`cases-fresh.tsv`, 20 cases) was chosen before the rules were written,** by a separate step that reported only advisory titles and scope, and the rules were committed before the first run. Result: 6 caught, 3 partly, 11 missed, the same as with 1.3.1's rules. The new rules are kept for what they found on real stores; this result is published as is. The fresh set is now a third tuning set.
+- **Sources checked for the fresh set:** Packagist security advisories API (`https://packagist.org/api/security-advisories/`), GitHub Advisory Database (composer ecosystem) and GitHub repository security advisories of open-source Magento vendors.
+
 ## 2026-12-15 (held-out set corrected, and now used for tuning)
 
 - **Three held-out cases pointed at the wrong release and are corrected:** SalesBlock2ByIp vulnerable 2.1.3 to 2.1.2 (2.1.3 is a backport of the fix), Whoops vulnerable 0.2.6 to 0.2.5 (0.2.6 already gates on developer mode), Loki AdminComponents fixed 0.9.3 to 1.0.0 (the fail-open ACL fix shipped in 1.0.0). Found by reading each advisory's fix. The score is unchanged (1 of 18): the current rules miss the corrected cases too.

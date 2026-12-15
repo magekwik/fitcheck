@@ -164,6 +164,64 @@ The current rules miss all three corrected cases as well, so the score stays 1 o
 
 If every rule in the table were built, at most 13 of the 18 would be caught. That is a ceiling on the tuning set, not an expected result.
 
+## Map rules 3 and a fresh held-out set, 2026-12-15 (no AI)
+
+### Rules written against the second tuning set
+
+Rules 3 (FitCheck 1.4.0, still preview) add four flags, written against the held-out misses above and then checked for noise on the 9 real stores below. Patterns are in `data/security/flag-rules.json`; each has a flagged and a guarded fixture in `tests/fixtures/security/store-flags`.
+
+| Rule | Second tuning set, vulnerable release | Fixed release |
+|---|---|---|
+| `debug_output` | Whoops (plugin on `App\Http::catchException()` and `launch()`), MSP DevTools fixes (plugin on the response `sendContent()`), Loki Debugger (`var_dump()` in a template whose layout blocks have no `ifconfig`) | all clear |
+| `trusts_forwarded_ip` | SalesBlock2ByIp (`di.xml` adds `HTTP_X_FORWARDED_FOR` to core `RemoteAddress`) | clear |
+| `acl_fail_open` | Loki AdminComponents (`ActionAuthorization::isAllowed()` returns true for an empty resource) | one other helper with the same pattern stays flagged, and one in Loki Components' fixed release: both have a broader ACL check on the controller, so these are right as patterns but not exploitable on their own |
+| `unescaped_output` (to review) | Consent Mode (cookie value in a JavaScript string), Google Tag Manager 2 (JSON from the plain serializer in four inline scripts), NextGenImages (DOM attribute values written back unescaped) | all clear |
+| `form_key_in_page` (to review) | Loki Components (form key printed in two scripts of a cacheable page) | clear |
+
+**Second tuning set: 10 of its 19 cases now flagged on the bug** (only CardGate before). Loki EAV is not: an `acl_undeclared` rule caught it only through an unrelated menu ID and was dropped (below). Still missed: Fastly, SalesBlock2ByGeo, Loki Base, GraphQL rate limiting, Gift Sales Rule, Bazaarvoice, SyncGraphQl, DisableLog2 and Loki EAV. The three small single-case rules from the miss analysis were not built.
+
+**As a pull request gate on the second tuning set:** 8 of 19 bug-introducing pull requests fail `--fail-on-new` (1 before: Bazaarvoice; now also SalesBlock2ByIp, MSP DevTools fixes, Whoops, Loki Debugger, Loki AdminComponents and NextGenImages). The template output cases do not fail it, by design. One upgrade to the fixed release now fails wrongly: Loki Components 2.11.0 adds a controller helper with the fail-open shape, guarded by the controller's own ACL. **First tuning set, unchanged:** 11 of 16 introducing pull requests fail, no upgrade does.
+
+**Dropped after the real-store check: `acl_undeclared`** (an ACL ID used in a module but declared in no `acl.xml`). It flagged 10 to 32 IDs on 4 of the 9 stores, and every one checked was a real configuration mistake (a typo, a missing `acl.xml`), but not a way in: Magento refuses an undeclared resource to every restricted role, so only full administrators reach it.
+
+**Noise on the 9 real stores** (the same stores as "Real stores, 2026-12-14" below, offline map; flags in custom and private code):
+
+| Flag | Stores with any | Per store | Checked by hand (custom code only) |
+|---|---|---|---|
+| `debug_output` | 2 | 1 to 2 | a live `var_dump()` in a product-page option loop in the store owner's own module (real); a `print_r()` behind a `DEBUG_MODE` constant (now treated as a gate) |
+| `trusts_forwarded_ip` | 2 | 2 to 3 | a geo-IP module's `di.xml` that makes core `RemoteAddress` trust four forwarding headers for the whole store (the bug class this rule is for); three helpers that read the header for logging or third-party tracking calls |
+| `acl_fail_open` | 0 | 0 | |
+| `unescaped_output` | 6 | 2 to 21 templates | mostly settings a visitor cannot change (pixel IDs, currency codes, versions) printed into JavaScript strings; a few worth reading, such as a search query printed unescaped into a tracking script. Tuned before the fresh run: constants, ternaries between literals, URLs, IDs, codes, yes/no calls and hashes no longer count |
+| `form_key_in_page` | 2 | 1 | both print the form key into a script on a storefront page |
+
+Paid modules' flags are counted, not read. `unescaped_output` and `form_key_in_page` are in a collapsed "To review" list and do not fail the pull request gate.
+
+### Fresh held-out set
+
+20 in-scope cases in open-source Magento 2 extensions (`tools/security-realworld/cases-fresh.tsv`), chosen before any rule above was written, by a separate step that did not pass on how the bugs work: 9 from Packagist's advisories API and 11 from GitHub repository security advisories of open-source vendors (Yireo 8, Hyvä 3). Scope from the advisory text only, with the same rule as before. Licences: OSL-3.0, AFL-3.0, MIT, LGPL-2.1, GPL-3.0. Each pair of tags was checked against its fix. The rules were committed before the first run.
+
+| Case | Bug (advisory title, shortened) | Map, vulnerable release | Result |
+|---|---|---|---|
+| customforms | missing ACL on form admin controllers | 8 controllers `missing_admin_resource`; fixed: none | **caught** |
+| regenurls | missing ACL on the URL regeneration mass action | `missing_admin_resource`; fixed: none | **caught** |
+| adminreact | unauthenticated customer name and email lookup in an admin AJAX controller | `not_backend_action`; fixed: none | **caught** |
+| adminsimplesearch | missing admin login and ACL on search controllers; reflected XSS | 6 controllers `not_backend_action`; fixed: none | **caught** (the XSS part missed) |
+| hyvaadmin | missing authorization on grid paging and export; two stored XSS | 2 admin controllers `missing_admin_resource` and 2 anonymous routes; fixed: 1 flag, no anonymous route | **caught** (the XSS part missed) |
+| addendpointsgql | disabled products, inactive CMS blocks and widgets returned to anyone; token check | `unfiltered_read` on `cmsBlock`, `cmsWidget`, `productById` | **caught** (fixed release still flags 3 queries: the new filters are not recognised) |
+| bluepayment | forged payment notification accepted | `no_owner_check` on two return controllers the fix changed; the notification endpoint itself not flagged | partly |
+| webapilogs | stored XSS in the admin, tokens in clear, missing authorization | `admin_state_change_on_get` on the delete action the fix changed | partly |
+| hyvawithoutgql | unauthenticated slider and review endpoints | 4 anonymous routes, `csrf_exempt` on review save, removed by the fix | partly |
+| magewire1, widgetforms, alekseoneav, prismicio, ssanalytics, adminautologin, checkouttester2, swooleapi, webp2gql, hyvaai, hyvaordercancel | integrity check skipped, form logic, file deletion through a stored value, webhook secret and SSRF, ownership in GraphQL, X-Forwarded-For allowlist bypass (3), image conversion DoS, ACL scope in a generic endpoint, unvalidated text | listed (anonymous routes) or nothing | missed (11) |
+
+**Without AI: 6 of 20 caught, 3 partly, 11 missed. The rules 3 additions caught none of them:** the map with 1.3.1's rules gives the same flags on all 40 stores, except one review-level `unescaped_output` on Magewire, present in both releases and not the advisory's bug. Every catch came from rules written for the first tuning set (missing ACL, admin URLs that skip the login check, unfiltered reads).
+
+**As a pull request gate, without AI:** 9 of the 20 bug-introducing pull requests fail `--fail-on-new` (the 6 caught and the 3 partly caught). Upgrading to the fixed release fails it wrongly twice: Server Side Analytics' fix adds a cart lookup that `no_owner_check` does not recognise as checked (and its vulnerable release, which loads the cart through a masked ID, is not flagged), and Additional Endpoints GraphQl's fix moves `cmsPages` into a path where `unfiltered_read` sees no filter.
+
+**What this shows:**
+- The rules 3 classes (debug output, X-Forwarded-For in `di.xml`, fail-open permission helpers, template output) did not come up in these 20 advisories. Three advisories are X-Forwarded-For bugs, but in shapes the rule does not read: core `RemoteAddress` behind an IP allowlist, `getClientIp()` (which trusts `Client-IP` and `X-Forwarded-For`), and headers parsed in a Swoole server. Rules 3 are kept for what they found on real stores (a live `var_dump()`, a module that makes the whole store trust forwarding headers), not for the benchmark.
+- The older rules generalised better than the first held-out run suggested: 6 of 20 here against 1 of 18 there. Admin ACL and admin login gaps are common in open-source extensions and easy to see statically.
+- This set now becomes a third tuning set. Candidate rules from its misses: `getClientIp()` and `HTTP_CLIENT_IP` used for an allowlist, a masked cart ID with no customer comparison in GraphQL, and stored values used as file paths.
+
 ## Real stores, 2026-12-14 (no AI)
 
 `security:audit --offline` on 9 real Magento 2.4 stores on this machine (the 5 field-test stores and 4 more, from a fresh 2.4.9 install with 40 custom and private entry points to a store with over 5,000). Store names are withheld; numbers are flags on custom and private entry points.
