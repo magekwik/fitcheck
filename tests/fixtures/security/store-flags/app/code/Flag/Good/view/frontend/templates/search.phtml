@@ -1,0 +1,12 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$data = json_encode($block->getData('results'), JSON_HEX_TAG | JSON_HEX_AMP);
+?>
+<form method="post"><input name="form_key" type="hidden" value="<?= $block->getFormKey() ?>"/></form>
+<script>
+    var term = '<?= $escaper->escapeJs($block->getSearchTerm()) ?>';
+    var results = <?= /* @noEscape */ $data ?>;
+    var mode = '<?= $block->isCompact() ? 'compact' : 'full' ?>';
+</script>
+<script type="text/x-magento-init"><?= /* @noEscape */ json_encode(['*' => []]) ?></script>

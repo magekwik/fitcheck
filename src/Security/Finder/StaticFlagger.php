@@ -364,7 +364,7 @@ final class StaticFlagger implements FinderInterface
      *
      * @param array<string, true> $seen
      */
-    private function reachedSource(MapContext $context, ClassInfo $info, string $method, int $depth, array &$seen = []): string
+    public function reachedSource(MapContext $context, ClassInfo $info, string $method, int $depth, array &$seen = []): string
     {
         $owner = $context->classes->findMethod($info->name, $method);
         $node = $owner?->method($method);
@@ -399,7 +399,7 @@ final class StaticFlagger implements FinderInterface
     }
 
     /** The class of "$this->property" in an expression, from the property type or the constructor. */
-    private function propertyClass(MapContext $context, ClassInfo $info, Node\Expr $expr): ?ClassInfo
+    public function propertyClass(MapContext $context, ClassInfo $info, Node\Expr $expr): ?ClassInfo
     {
         if (!$expr instanceof Node\Expr\PropertyFetch || !$expr->var instanceof Node\Expr\Variable || $expr->var->name !== 'this' || !$expr->name instanceof Node\Identifier) {
             return null;

@@ -1,6 +1,9 @@
 <?xml version="1.0"?>
-<config>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <preference for="Flag\Good\Api\ItemRepositoryInterface" type="Flag\Good\Model\ItemRepository"/>
     <preference for="Flag\Good\Api\InfoInterface" type="Flag\Good\Model\Info"/>
     <preference for="Flag\Good\Api\CardsInterface" type="Flag\Good\Model\Cards"/>
+    <type name="Magento\Framework\App\Http">
+        <plugin name="flag_good_error_page" type="Flag\Good\Plugin\ErrorPage"/>
+    </type>
 </config>

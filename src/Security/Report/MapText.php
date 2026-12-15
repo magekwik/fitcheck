@@ -45,7 +45,7 @@ final class MapText
                 $lines[] = '    ! ' . $flag;
             }
         }
-        $other = array_filter($map->listed(), static fn(EntryPoint $e): bool => $e->auth !== AuthLevel::ANONYMOUS || $e->isSecondOrder() || $e->type === EntryPoint::TEMPLATE_DIRECTIVE);
+        $other = array_filter($map->listed(), static fn(EntryPoint $e): bool => $e->auth !== AuthLevel::ANONYMOUS || !$e->isRequestEntry());
         $flagged = array_filter($other, static fn(EntryPoint $e): bool => MapMarkdown::flagTexts($e) !== []);
         if ($flagged !== []) {
             $lines[] = '';

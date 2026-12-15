@@ -1,6 +1,16 @@
 <?xml version="1.0"?>
-<config>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <preference for="Flag\Bad\Api\ItemRepositoryInterface" type="Flag\Bad\Model\ItemRepository"/>
     <preference for="Flag\Bad\Api\InfoInterface" type="Flag\Bad\Model\Info"/>
     <preference for="Flag\Bad\Api\CardsInterface" type="Flag\Bad\Model\Cards"/>
+    <type name="Magento\Framework\App\Http">
+        <plugin name="flag_bad_error_page" type="Flag\Bad\Plugin\ErrorPage"/>
+    </type>
+    <type name="Magento\Framework\HTTP\PhpEnvironment\RemoteAddress">
+        <arguments>
+            <argument name="alternativeHeaders" xsi:type="array">
+                <item name="x-forwarded-for" xsi:type="string">HTTP_X_FORWARDED_FOR</item>
+            </argument>
+        </arguments>
+    </type>
 </config>

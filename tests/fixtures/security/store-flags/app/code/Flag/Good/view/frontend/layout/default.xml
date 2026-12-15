@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<page>
+    <body>
+        <referenceContainer name="before.body.end">
+            <block name="flag.good.debug" template="Flag_Good::debug.phtml" ifconfig="flag_good/debug/enabled"/>
+            <block name="flag.good.search" template="Flag_Good::search.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

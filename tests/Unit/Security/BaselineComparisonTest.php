@@ -131,4 +131,20 @@ final class BaselineComparisonTest extends TestCase
         $current = new Baseline([], [], [], false, 1, 1, 6, null, '2026-12-15', 'test');
         self::assertCount(1, Comparison::compare($current, $map, $slices, 1)->blockingEntries(), 'Added in a pull request, it is a new URL open to anyone.');
     }
+
+    /** Map rules 3 list flagged templates and settings, and plugins on the request cycle: on a rules 2 baseline they do not fail. */
+    public function testRulesThreeEntriesOnAnOlderBaselineDoNotFail(): void
+    {
+        $template = new EntryPoint(EntryPoint::TEMPLATE, 'Shop_Module::debug.phtml', null, AuthLevel::ANONYMOUS, 'test', 'Shop_Module', Origin::CUSTOM, null, null, 'debug.phtml', 2, true, null, ['debug_output']);
+        $plugin = new EntryPoint(EntryPoint::PLUGIN, 'page output: Magento\Framework\App\Http::catchException()', null, AuthLevel::ANONYMOUS, 'test', 'Shop_Module', Origin::CUSTOM, 'Shop\Module\Plugin', 'beforeCatchException', null, null, true, null, ['debug_output'], ['since_rules' => 3]);
+        $map = new SurfaceMap(new Inventory([], true, true, false, []), [$template, $plugin], [], []);
+        $slices = new SliceSet([], [], [], 1, 6);
+
+        $rulesTwo = Comparison::compare(new Baseline([], [], [], false, 1, 1, 6, null, '2026-12-15', '1.3.1', 2), $map, $slices, 1);
+        self::assertSame([], $rulesTwo->blockingEntries());
+        self::assertCount(2, $rulesTwo->ruleChanges);
+
+        $current = Comparison::compare(new Baseline([], [], [], false, 1, 1, 6, null, '2026-12-15', 'test'), $map, $slices, 1);
+        self::assertCount(2, $current->blockingEntries(), 'Added in a pull request, debug output fails the check.');
+    }
 }

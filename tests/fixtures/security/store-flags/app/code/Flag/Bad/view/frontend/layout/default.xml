@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<page>
+    <body>
+        <referenceContainer name="before.body.end">
+            <block name="flag.bad.debug" template="Flag_Bad::debug.phtml"/>
+            <block name="flag.bad.search" template="Flag_Bad::search.phtml"/>
+        </referenceContainer>
+    </body>
+</page>
