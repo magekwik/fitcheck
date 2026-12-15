@@ -2,6 +2,11 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-15 (held-out set corrected, and now used for tuning)
+
+- **Three held-out cases pointed at the wrong release and are corrected:** SalesBlock2ByIp vulnerable 2.1.3 to 2.1.2 (2.1.3 is a backport of the fix), Whoops vulnerable 0.2.6 to 0.2.5 (0.2.6 already gates on developer mode), Loki AdminComponents fixed 0.9.3 to 1.0.0 (the fail-open ACL fix shipped in 1.0.0). Found by reading each advisory's fix. The score is unchanged (1 of 18): the current rules miss the corrected cases too.
+- **The held-out set becomes a second tuning set from today.** The miss analysis (docs/security-benchmark.md) reads its fixes to design rules, so it can no longer measure generalisation. The next rules are scored on a new held-out set chosen before any rule is written.
+
 ## 2026-12-15 (Bitbucket build lines need the token, 1.3.1)
 
 - **Commit build statuses go straight to the API with `BITBUCKET_ACCESS_TOKEN`; the Pipelines proxy is no longer tried for them.** On Kishore's store the proxy answered HTTP 502 for every status, and with a repository access token (Repositories: Read, Pull requests: Write) both lines showed in the pull request's builds panel. Trying the proxy first only added a failed request. Code Insights reports still go through the proxy, which accepts them.

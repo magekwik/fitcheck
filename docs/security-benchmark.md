@@ -138,6 +138,32 @@ Scope was decided from each advisory's text before any run, with the same rule a
 
 **Fixed from this run:** a route that keeps its module and URL but changes its HTTP methods is matched to its baseline entry instead of being a new URL (`Comparison::sameRouteOtherMethod()`), with a test. The held-out numbers above were measured before that fix, except the upgrade count, which is stated both ways.
 
+## Held-out misses, 2026-12-15
+
+Each of the 17 misses was traced to the lines its fix changed, to see what a static rule could have matched and whether that pattern also appears in code that is fine.
+
+**Three cases were labelled wrong, and are corrected in `cases-heldout.tsv`:**
+- SalesBlock2ByIp 2.1.3 is a backport of the fix; the vulnerable release is 2.1.2 (its `etc/di.xml` makes core `RemoteAddress` trust `X-Forwarded-For` in every area).
+- Whoops 0.2.6 already gates on developer mode; the vulnerable release is 0.2.5 (`isDeveloperMode() || getOverride()`).
+- Loki AdminComponents 0.9.3 does not fix the fail-open ACL check (`isAllowed()` returns true for an empty resource); 1.0.0 does, so the fixed side is now 1.0.0.
+
+The current rules miss all three corrected cases as well, so the score stays 1 of 18.
+
+**From this analysis these 18 cases are a second tuning set.** New rules will be written against them, so their score will no longer show how the rules generalise. A new held-out set is needed for that.
+
+| Bug class | Cases | Pattern a rule could match | Risk of flagging good code |
+|---|---|---|---|
+| Debug output without a developer-mode gate | lokidebugger, whoops, mspdevtools | `var_dump`, `print_r` or `var_export` in a storefront template; a plugin on `App\Http::catchException` or on the response body in a module with no `MODE_DEVELOPER` or `isDevAllowed` check, or one that ORs it with a setting | low |
+| Unescaped output in templates | gtm2, nextgensrcset, consentmode, lokicomponents (form key) | `@noEscape` inside a JavaScript string or a quoted HTML attribute; `json_encode` or the serializer printed in an executable `<script>` without `JSON_HEX_TAG`; known request-derived core helpers (`getAcceptedSaveCookiesWebsiteIds`); `getFormKey()` in a cacheable storefront template | medium: needs an allowlist (URL builders, int casts, `text/x-magento-init`) and a real-store noise check. Taint from the request would not catch gtm2 or nextgensrcset: their values arrive through layout XML and parsed HTML |
+| Admin permission gaps | lokieav, lokiadmin, lokicomponents | an ACL id used in `menu.xml` or `ADMIN_RESOURCE` but declared in no `acl.xml`; an authorization helper that returns true for an empty resource | low |
+| Trusting `X-Forwarded-For` | salesblockip | a module `di.xml` giving `RemoteAddress` `alternativeHeaders`; `HTTP_X_FORWARDED_FOR` read as the client IP with no trusted-proxy check | low |
+| Order from the URL put in the checkout session | bazaarvoice | a storefront controller passing a request parameter to `setLastOrderId` or `setLastRealOrderId` | low |
+| Secrets in customer section data | syncgraphql | `getSectionData` or `afterGetSectionData` adding a token | low |
+| Session ID turned into a visible ID | disablelog2 | `getSessionId()` passed through `base_convert`, `substr` or an unkeyed hash | low |
+| Not a fit for a static rule | fastly (VCL caching), salesblockgeo (correct core API; the risk is deployment config), lokibase (JavaScript), gqlratelimit (GraphQL alias counting), giftsalesrule (buy request to price 0 across two observers), lokicomponents (signature binding, redirect) | | |
+
+If every rule in the table were built, at most 13 of the 18 would be caught. That is a ceiling on the tuning set, not an expected result.
+
 ## Real stores, 2026-12-14 (no AI)
 
 `security:audit --offline` on 9 real Magento 2.4 stores on this machine (the 5 field-test stores and 4 more, from a fresh 2.4.9 install with 40 custom and private entry points to a store with over 5,000). Store names are withheld; numbers are flags on custom and private entry points.
