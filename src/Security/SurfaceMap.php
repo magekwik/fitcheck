@@ -59,7 +59,7 @@ final class SurfaceMap
     {
         return array_values(array_filter(
             $this->entries,
-            static fn(EntryPoint $e): bool => !$e->isSecondOrder() && $e->type !== EntryPoint::TEMPLATE_DIRECTIVE,
+            static fn(EntryPoint $e): bool => $e->isRequestEntry(),
         ));
     }
 

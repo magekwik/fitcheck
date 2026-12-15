@@ -1,0 +1,9 @@
+<?php
+/** @var \Magento\Framework\View\Element\Template $block */
+$data = json_encode($block->getData('results'));
+?>
+<script>
+    var term = '<?= $block->getSearchTerm() ?>';
+    var results = <?= /* @noEscape */ $data ?>;
+    var formKey = '<?= $block->getFormKey() ?>';
+</script>

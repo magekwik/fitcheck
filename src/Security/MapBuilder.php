@@ -10,6 +10,7 @@ use Magekwik\FitCheck\Security\Finder\FinderInterface;
 use Magekwik\FitCheck\Security\Finder\GraphQlFinder;
 use Magekwik\FitCheck\Security\Finder\MapContext;
 use Magekwik\FitCheck\Security\Finder\ObserverFinder;
+use Magekwik\FitCheck\Security\Finder\PatternFlagger;
 use Magekwik\FitCheck\Security\Finder\PluginFinder;
 use Magekwik\FitCheck\Security\Finder\RestRouteFinder;
 use Magekwik\FitCheck\Security\Finder\RouterFinder;
@@ -17,6 +18,7 @@ use Magekwik\FitCheck\Security\Finder\SecondOrderFinder;
 use Magekwik\FitCheck\Security\Finder\StaticFlagger;
 use Magekwik\FitCheck\Security\Finder\StrayScriptFinder;
 use Magekwik\FitCheck\Security\Finder\TemplateDirectiveFinder;
+use Magekwik\FitCheck\Security\Finder\TemplateFlagger;
 use Magekwik\FitCheck\Security\Finder\WebhookFlagger;
 use Magekwik\FitCheck\Security\Inventory\Inventory;
 use Magekwik\FitCheck\Security\Inventory\InventoryBuilder;
@@ -36,9 +38,11 @@ final class MapBuilder
      * data/security/flag-rules.json). Bump it with any change that can alter an entry point's auth
      * level or flags, so pull requests compared with an older baseline are not failed by the change.
      * 1 is the rules released in FitCheck 1.2.0; 2 lists a web application under pub/ (WordPress)
-     * as one entry point instead of one per PHP file.
+     * as one entry point instead of one per PHP file; 3 adds storefront templates and settings
+     * (debug output, unescaped output, X-Forwarded-For, ACL gaps) and plugins on the request and
+     * response cycle (FitCheck 1.4.0).
      */
-    public const RULES_VERSION = 2;
+    public const RULES_VERSION = 3;
 
     public function __construct(
         private readonly ?string $dataDir = null,
@@ -79,6 +83,8 @@ final class MapBuilder
             new TemplateDirectiveFinder(),
             new WebhookFlagger(),
             new StaticFlagger(),
+            new PatternFlagger(),
+            new TemplateFlagger(),
         ];
         foreach ($finders as $finder) {
             foreach ($finder->find($context) as $entry) {

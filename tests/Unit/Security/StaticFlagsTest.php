@@ -139,4 +139,68 @@ final class StaticFlagsTest extends TestCase
         self::assertStringContainsString('<details><summary>To review: actions that change data on a GET request</summary>', $markdown);
         self::assertStringContainsString('1 storefront action with no form key check: `GET /flagbad/newsletter/unsubscribe`', $markdown);
     }
+
+    /**
+     * @return array<string, list<string>> module => flags of entries of the type and route
+     */
+    private static function byModule(string $type, string $route): array
+    {
+        self::$map ??= (new MapBuilder())->build(self::STORE);
+        $out = [];
+        foreach (self::$map->entries as $entry) {
+            if ($entry->type === $type && $entry->route === $route) {
+                $out[$entry->module] = $entry->flags;
+            }
+        }
+
+        return $out;
+    }
+
+    /** From the held-out miss analysis: Whoops showed its error page to everyone when a setting was on. */
+    public function testDebugOutputWithoutADeveloperModeCheck(): void
+    {
+        $plugin = self::byModule(EntryPoint::PLUGIN, 'page output: Magento\Framework\App\Http::catchException()');
+        self::assertSame(['Flag_Bad' => ['debug_output'], 'Flag_Good' => []], $plugin, 'Developer mode ORed with a setting is no gate; ANDed it is.');
+        self::assertSame(3, self::entry(EntryPoint::PLUGIN, 'page output: Magento\Framework\App\Http::catchException()')->extra['since_rules']);
+
+        $template = self::entry(EntryPoint::TEMPLATE, 'Flag_Bad::debug.phtml');
+        self::assertSame(['debug_output'], $template->flags);
+        self::assertSame([2], $template->extra['debug_lines']);
+        self::assertSame([], self::byModule(EntryPoint::TEMPLATE, 'Flag_Good::debug.phtml'), 'An ifconfig on the layout block clears it, and an unflagged template is not listed.');
+    }
+
+    /** From the held-out miss analysis: SalesBlock2ByIp made core RemoteAddress trust X-Forwarded-For. */
+    public function testForwardedForTrustedAsTheVisitorIp(): void
+    {
+        $setting = self::entry(EntryPoint::CODE, 'di.xml: RemoteAddress trusts HTTP_X_FORWARDED_FOR');
+        self::assertSame(['trusts_forwarded_ip'], $setting->flags);
+        self::assertSame(AuthLevel::ANONYMOUS, $setting->auth);
+        self::assertSame(['Flag_Bad' => ['trusts_forwarded_ip']], self::byModule(EntryPoint::CODE, 'Flag\Bad\Model\ClientIp::get()'));
+        self::assertSame([], self::byModule(EntryPoint::CODE, 'Flag\Good\Model\ClientIp::get()'), 'A trusted proxy check clears it.');
+    }
+
+    /** From the held-out miss analysis: Loki AdminComponents allowed any action with no ACL resource set. */
+    public function testPermissionCheckThatFailsOpen(): void
+    {
+        $helper = self::entry(EntryPoint::CODE, 'Flag\Bad\Model\Acl\ActionPermission::isAllowed()');
+        self::assertSame(['acl_fail_open'], $helper->flags);
+        self::assertSame(AuthLevel::ADMIN, $helper->auth);
+        self::assertSame([], self::byModule(EntryPoint::CODE, 'Flag\Good\Model\Acl\ActionPermission::isAllowed()'), 'Returning false for an empty resource clears it.');
+    }
+
+    /** From the held-out miss analysis: Consent Mode, Google Tag Manager 2, NextGenImages, Loki Components. */
+    public function testTemplateOutputToReview(): void
+    {
+        $bad = self::entry(EntryPoint::TEMPLATE, 'Flag_Bad::search.phtml');
+        self::assertSame(['unescaped_output', 'form_key_in_page'], $bad->flags);
+        self::assertSame(['6: $block->getSearchTerm()', '7: $data'], $bad->extra['unescaped']);
+        self::assertSame([8], $bad->extra['form_key_lines']);
+        self::assertSame([], self::byModule(EntryPoint::TEMPLATE, 'Flag_Good::search.phtml'), 'escapeJs(), JSON_HEX_TAG, a ternary of literals, a form field and x-magento-init clear it.');
+        self::assertSame(['Flag_Bad' => ['unescaped_output']], self::byModule(EntryPoint::CODE, 'Flag\Bad\Model\PictureTag::attributes()'), 'DOM attribute values written back into HTML.');
+        self::assertSame([], self::byModule(EntryPoint::CODE, 'Flag\Good\Model\PictureTag::attributes()'));
+
+        $markdown = (new MapMarkdown())->render(self::$map ?? (new MapBuilder())->build(self::STORE));
+        self::assertStringContainsString('<details><summary>To review: output that may not be escaped (XSS)</summary>', $markdown);
+        self::assertStringContainsString('1 storefront template that prints the form key into a script: `Flag_Bad::search.phtml`', $markdown);
+    }
 }

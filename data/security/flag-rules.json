@@ -70,7 +70,7 @@
         ]
     },
     "output_hooks": {
-        "about": "Core methods that build or send the page to the visitor. A custom or private plugin on one runs on every storefront page, on HTML that can hold visitor-supplied text. Checked against magento/framework 103.0.9.",
+        "about": "Core methods that build or send the page to the visitor. A custom or private plugin on one runs on every storefront page, on HTML that can hold visitor-supplied text. Checked against magento/framework 103.0.9. Targets with \"since\" were added in that map rules version: with an older baseline a plugin on one is listed, not failed.",
         "route": "page output",
         "targets": [
             {
@@ -135,6 +135,29 @@
                 "methods": [
                     "render"
                 ]
+            },
+            {
+                "class": "Magento\\Framework\\App\\Http",
+                "methods": [
+                    "launch",
+                    "catchException"
+                ],
+                "since": 3
+            },
+            {
+                "class": "Magento\\Framework\\HTTP\\PhpEnvironment\\Response",
+                "methods": [
+                    "sendContent",
+                    "sendResponse"
+                ],
+                "since": 3
+            },
+            {
+                "class": "Magento\\Framework\\App\\Response\\Http",
+                "methods": [
+                    "sendContent"
+                ],
+                "since": 3
             }
         ]
     },
@@ -189,8 +212,56 @@
                 "name": "WordPress",
                 "marker": "wp-includes/version.php",
                 "version": "\\$wp_version\\s*=\\s*'([^']+)'",
-                "upload_dirs": ["wp-content/uploads"]
+                "upload_dirs": [
+                    "wp-content/uploads"
+                ]
             }
         ]
+    },
+    "debug_output": {
+        "about": "Debug or error detail shown to visitors. A custom or private plugin on page output or on the request cycle (App\\Http::launch() and catchException(), the response send methods) that prints debug detail or refers to a debug tool, in a module with no developer-mode check or with one that is ORed with something else; and a storefront template that calls a debug print function, unless every layout block that renders it (or a parent block) has an ifconfig, or the template checks developer mode itself. Added after the held-out miss analysis of 15 December 2026 (Whoops, MSP DevTools, Loki Debugger).",
+        "evidence": "\\b(var_dump|print_r|var_export|debug_zval_dump|debug_print_backtrace|phpinfo)\\s*\\(|getTraceAsString\\s*\\(|handleException\\s*\\(",
+        "class_names": "(Whoops|DevTools|Debugger|Profiler|VarDumper)",
+        "gate": "MODE_DEVELOPER|isDeveloperMode\\s*\\(|isDevAllowed\\s*\\(|\\bif\\s*\\(\\s*[A-Z0-9_]*DEBUG[A-Z0-9_]*\\s*\\)",
+        "gate_bypass": "(?<![!\\w])\\$[\\w>()-]*isDeveloperMode\\(\\)\\s*\\|\\||===\\s*[\\w\\\\]*::MODE_DEVELOPER\\s*\\)?\\s*\\|\\||\\|\\|\\s*\\$[\\w>()-]*isDeveloperMode\\(",
+        "template_calls": [
+            "var_dump",
+            "print_r",
+            "var_export",
+            "debug_zval_dump",
+            "debug_print_backtrace",
+            "phpinfo"
+        ]
+    },
+    "trusts_forwarded_ip": {
+        "about": "The visitor IP taken from X-Forwarded-For, which the visitor sends: a module di.xml that adds it to core RemoteAddress alternativeHeaders (every area and every IP check in the store then trusts it), or module code that reads the header as the client IP with no check of the proxy it came through. Safe only behind a proxy that overwrites the header; that is a server setting, so it belongs in app/etc/di.xml or env.php, not in a module.",
+        "header": "x[-_]forwarded[-_]for|x[-_]real[-_]ip|client[-_]ip",
+        "read": "(getServer|getServerValue|getHeader|getEnv)\\s*\\(\\s*['\"](HTTP_)?(X[-_]FORWARDED[-_]FOR|X[-_]REAL[-_]IP|CLIENT[-_]IP)['\"]|\\$_SERVER\\s*\\[\\s*['\"]HTTP_(X_FORWARDED_FOR|X_REAL_IP|CLIENT_IP)['\"]",
+        "proxy_evidence": "trusted\\w*prox|isTrusted|trustedProxies|REMOTE_ADDR['\"]\\s*\\]\\s*,\\s*\\$|ip_in_range|IpRange|cidr"
+    },
+    "acl_fail_open": {
+        "about": "An admin permission helper that returns true when its ACL resource is empty or missing, before it asks Magento's authorization (a fail-open check: an action with no resource configured is allowed for every admin role). Added after the held-out miss analysis (Loki AdminComponents).",
+        "authorization_calls": [
+            "isAllowed"
+        ]
+    },
+    "unescaped_output": {
+        "about": "To review, not a gate: in a storefront template, a value printed right after a quote (inside a JavaScript string or a quoted HTML attribute) with no escaper call, number cast or hash, and not a constant, a URL, an ID or code, or a yes/no value, and JSON printed into an executable <script> when it was made with json_encode() without JSON_HEX_TAG or with the plain JSON serializer (a \"</script>\" in the data closes the script). Also a page output plugin that writes DOM attribute values (entities already decoded) back into HTML without escaping them. Added after the held-out miss analysis (Consent Mode, Google Tag Manager 2, NextGenImages).",
+        "escaped": "escape\\w*\\s*\\(|\\((int|float|bool)\\)|\\b(intval|floatval|count|number_format|base64_encode|bin2hex|md5|sha1|hash)\\s*\\(|JSON_HEX_TAG|JsonHexTag",
+        "safe_calls": "get\\w*Url\\s*\\(|getCspNonce\\s*\\(|getNonce\\s*\\(|getJsLayout\\s*\\(|getFormKey\\s*\\(|getHtmlId\\s*\\(|getJsId\\s*\\(|getNameInLayout\\s*\\(|getChildHtml\\s*\\(|getBlockHtml\\s*\\(|__\\s*\\(|->(is|has|can|should)[A-Z]\\w*\\s*\\(|get\\w*(Id|ID|Code|Currency|Version|Locale|Timezone)\\s*\\(\\s*\\)",
+        "json_unsafe": "json_encode\\s*\\((?![^;]*JSON_HEX_TAG)|->serialize\\s*\\(",
+        "json_names": "json",
+        "data_script_types": "text/x-magento-init|text/x-magento-template|application/(ld\\+)?json|text/template|text/html|text/x-",
+        "dom_rebuild": "->(nodeValue|getAttribute\\s*\\()",
+        "dom_concat": "['\"]=\\\\?['\"]['\"]?\\s*\\.\\s*\\$\\w+",
+        "safe_values": [
+            "^\\\\?[A-Za-z_][\\w\\\\]*::[A-Z][A-Z0-9_]*$",
+            "^[A-Z][A-Z0-9_]*$",
+            "\\?\\s*(['\"][^'\"]*['\"]|\\d+)\\s*:\\s*(['\"][^'\"]*['\"]|\\d+)$",
+            "^json_encode\\s*\\(\\s*(\\\\?[A-Za-z_][\\w\\\\]*::[A-Z][A-Z0-9_]*|true|false|null|\\d+|'[^']*')\\s*\\)$"
+        ]
+    },
+    "form_key_in_page": {
+        "about": "To review, not a gate: a storefront template that prints getFormKey() inside a <script>. Magento's page cache replaces the form key in form fields, not in scripts, so a cached page hands the first visitor's form key to everyone. Added after the held-out miss analysis (Loki Components)."
     }
 }

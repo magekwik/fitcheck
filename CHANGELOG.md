@@ -7,6 +7,16 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Added
+
+- `security:map` (preview), map rules 3: `debug_output` (debug or error detail shown to visitors with no developer-mode check, in page output plugins, plugins on the request cycle and storefront templates), `trusts_forwarded_ip` (X-Forwarded-For trusted as the visitor IP in a module's `di.xml` or code) and `acl_fail_open` (an admin permission helper that allows the action when no ACL resource is set). New ones fail `security:audit --fail-on-new`.
+- A collapsed "To review: output that may not be escaped (XSS)" list: values printed into JavaScript strings without `escapeJs()`, JSON printed into a script without `JSON_HEX_TAG`, and the form key printed into a script on a cacheable page. Listed only, never a gate failure.
+- Storefront templates and settings are listed as entries of their own when one of these flags applies.
+
+### Changed
+
+- With a security baseline from an older FitCheck, entries that rules 3 list for the first time are shown under "Rated lower by newer map rules" and do not fail the pull request. Run `--update-baseline` on the main branch after upgrading.
+
 ## [1.3.1] - 2026-12-15
 
 ### Fixed

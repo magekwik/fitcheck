@@ -62,7 +62,7 @@ final class Slicer
             if ($entry->type === EntryPoint::TEMPLATE_DIRECTIVE && isset($covered[strtolower($entry->handler())])) {
                 continue;
             }
-            if (!Origin::isAudited($entry->origin) || $entry->auth === AuthLevel::ADMIN) {
+            if (!Origin::isAudited($entry->origin) || $entry->auth === AuthLevel::ADMIN || in_array($entry->type, EntryPoint::FLAGGED_ONLY, true)) {
                 continue;
             }
             if (!$entry->resolved || $entry->handlerClass === null || $entry->handlerMethod === null) {

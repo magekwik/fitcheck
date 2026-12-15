@@ -98,7 +98,27 @@ final class MapMarkdown
             $lines[] = '';
         }
 
-        $review = $this->toReview($map);
+        $output = $this->toReview($map, [
+            'unescaped_output' => ['template or method that prints a value into a script without escaping it there', 'templates or methods that print values into a script without escaping them there'],
+            'form_key_in_page' => ['storefront template that prints the form key into a script', 'storefront templates that print the form key into a script'],
+        ]);
+        if ($output !== []) {
+            $lines[] = '<details><summary>To review: output that may not be escaped (XSS)</summary>';
+            $lines[] = '';
+            $lines[] = 'Mostly settings such as pixel IDs that a visitor cannot change; sometimes a search term, a cookie or request data. Check where each value comes from, and use escapeJs() inside JavaScript strings and JSON_HEX_TAG for JSON in a script. Each line is in entrypoints.json.';
+            $lines[] = '';
+            foreach ($output as $line) {
+                $lines[] = '- ' . $line;
+            }
+            $lines[] = '';
+            $lines[] = '</details>';
+            $lines[] = '';
+        }
+
+        $review = $this->toReview($map, [
+            'state_change_on_get' => ['storefront action with no form key check', 'storefront actions with no form key check'],
+            'admin_state_change_on_get' => ['admin action with no form key check (the admin secret URL key, on by default, still stops CSRF)', 'admin actions with no form key check (the admin secret URL key, on by default, still stops CSRF)'],
+        ]);
         if ($review !== []) {
             $lines[] = '<details><summary>To review: actions that change data on a GET request</summary>';
             $lines[] = '';
@@ -169,6 +189,9 @@ final class MapMarkdown
             'forwards_request' => ['anonymous entry point that forwards the request body to another server with no signature check', 'anonymous entry points that forward the request body to another server with no signature check'],
             'path_from_url' => ['anonymous path that turns a URL into a file path with no folder check (path traversal)', 'anonymous paths that turn a URL into a file path with no folder check (path traversal)'],
             'tls_verify_off' => ['entry point whose outgoing requests skip TLS certificate checks', 'entry points whose outgoing requests skip TLS certificate checks'],
+            'debug_output' => ['place that shows debug or error detail to visitors with no developer-mode check', 'places that show debug or error detail to visitors with no developer-mode check'],
+            'trusts_forwarded_ip' => ['place that takes the visitor IP from X-Forwarded-For, which visitors can set', 'places that take the visitor IP from X-Forwarded-For, which visitors can set'],
+            'acl_fail_open' => ['admin permission check that allows the action when no ACL resource is set', 'admin permission checks that allow the action when no ACL resource is set'],
             'extended' => ['core entry point with custom or private plugins attached', 'core entry points with custom or private plugins attached'],
             'preference_override' => ['core handler replaced by a custom or private preference', 'core handlers replaced by a custom or private preference'],
         ];
@@ -205,15 +228,13 @@ final class MapMarkdown
     /**
      * Lower-priority groups: on real stores these run to dozens or hundreds and are often by design.
      *
+     * @param array<string, array{0: string, 1: string}> $groups flag => [one, many]
+     *
      * @return list<string>
      */
-    private function toReview(SurfaceMap $map): array
+    private function toReview(SurfaceMap $map, array $groups): array
     {
         $out = [];
-        $groups = [
-            'state_change_on_get' => ['storefront action with no form key check', 'storefront actions with no form key check'],
-            'admin_state_change_on_get' => ['admin action with no form key check (the admin secret URL key, on by default, still stops CSRF)', 'admin actions with no form key check (the admin secret URL key, on by default, still stops CSRF)'],
-        ];
         foreach ($groups as $flag => [$one, $many]) {
             $entries = $map->flagged($flag);
             if ($entries !== []) {
