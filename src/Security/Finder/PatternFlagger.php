@@ -223,7 +223,19 @@ final class PatternFlagger implements FinderInterface
     private static function failsOpen(Node\Stmt\ClassMethod $method, array $calls): bool
     {
         $finder = new NodeFinder();
-        $check = $finder->findFirst($method->stmts ?? [], static fn(Node $n): bool => $n instanceof Node\Expr\MethodCall
+        // Only the method's own body counts. A callback inside it, such as an array_filter over
+        // blocks that keeps the ones with no resource, narrows a list after the request was checked.
+        $nested = $finder->find($method->stmts ?? [], static fn(Node $n): bool => $n instanceof Node\Expr\Closure || $n instanceof Node\Expr\ArrowFunction);
+        $own = static function (Node $n) use ($nested): bool {
+            foreach ($nested as $fn) {
+                if ($n->getStartFilePos() >= $fn->getStartFilePos() && $n->getEndFilePos() <= $fn->getEndFilePos()) {
+                    return false;
+                }
+            }
+
+            return true;
+        };
+        $check = $finder->findFirst($method->stmts ?? [], static fn(Node $n): bool => $own($n) && $n instanceof Node\Expr\MethodCall
             && $n->name instanceof Node\Identifier && in_array($n->name->toLowerString(), $calls, true)
             && $n->var instanceof Node\Expr\PropertyFetch && $n->var->name instanceof Node\Identifier
             && stripos($n->var->name->toString(), 'authoriz') !== false);
@@ -231,7 +243,7 @@ final class PatternFlagger implements FinderInterface
             return false;
         }
         foreach ($finder->findInstanceOf($method->stmts ?? [], Node\Stmt\If_::class) as $if) {
-            if ($if->getStartLine() >= $check->getStartLine() || !self::testsEmpty($if->cond)) {
+            if (!$own($if) || $if->getStartLine() >= $check->getStartLine() || !self::testsEmpty($if->cond)) {
                 continue;
             }
             foreach ($if->stmts as $stmt) {

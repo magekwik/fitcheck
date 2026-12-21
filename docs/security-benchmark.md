@@ -180,7 +180,7 @@ Rules 3 (FitCheck 1.4.0, still preview) add four flags, written against the held
 
 **Second tuning set: 10 of its 19 cases now flagged on the bug** (only CardGate before). Loki EAV is not: an `acl_undeclared` rule caught it only through an unrelated menu ID and was dropped (below). Still missed: Fastly, SalesBlock2ByGeo, Loki Base, GraphQL rate limiting, Gift Sales Rule, Bazaarvoice, SyncGraphQl, DisableLog2 and Loki EAV. The three small single-case rules from the miss analysis were not built.
 
-**As a pull request gate on the second tuning set:** 8 of 19 bug-introducing pull requests fail `--fail-on-new` (1 before: Bazaarvoice; now also SalesBlock2ByIp, MSP DevTools fixes, Whoops, Loki Debugger, Loki AdminComponents and NextGenImages). The template output cases do not fail it, by design. One upgrade to the fixed release now fails wrongly: Loki Components 2.11.0 adds a controller helper with the fail-open shape, guarded by the controller's own ACL. **First tuning set, unchanged:** 11 of 16 introducing pull requests fail, no upgrade does.
+**As a pull request gate on the second tuning set:** 7 of 19 bug-introducing pull requests fail `--fail-on-new` (1 before: Bazaarvoice; now also SalesBlock2ByIp, MSP DevTools fixes, Whoops, Loki Debugger, Loki AdminComponents and NextGenImages). The template output cases do not fail it, by design. No upgrade to the fixed release fails it. (A first run failed Loki Components 2.11.0's upgrade: it filters blocks in an `array_filter` callback that keeps blocks with no ACL resource, after the controller has already refused the request without one. Fixed below.) **First tuning set, unchanged:** 11 of 16 introducing pull requests fail, no upgrade does.
 
 **Dropped after the real-store check: `acl_undeclared`** (an ACL ID used in a module but declared in no `acl.xml`). It flagged 10 to 32 IDs on 4 of the 9 stores, and every one checked was a real configuration mistake (a typo, a missing `acl.xml`), but not a way in: Magento refuses an undeclared resource to every restricted role, so only full administrators reach it.
 
@@ -207,7 +207,7 @@ Paid modules' flags are counted, not read. `unescaped_output` and `form_key_in_p
 | adminreact | unauthenticated customer name and email lookup in an admin AJAX controller | `not_backend_action`; fixed: none | **caught** |
 | adminsimplesearch | missing admin login and ACL on search controllers; reflected XSS | 6 controllers `not_backend_action`; fixed: none | **caught** (the XSS part missed) |
 | hyvaadmin | missing authorization on grid paging and export; two stored XSS | 2 admin controllers `missing_admin_resource` and 2 anonymous routes; fixed: 1 flag, no anonymous route | **caught** (the XSS part missed) |
-| addendpointsgql | disabled products, inactive CMS blocks and widgets returned to anyone; token check | `unfiltered_read` on `cmsBlock`, `cmsWidget`, `productById` | **caught** (fixed release still flags 3 queries: the new filters are not recognised) |
+| addendpointsgql | disabled products, inactive CMS blocks and widgets returned to anyone; token check | `unfiltered_read` on `cmsBlock`, `cmsWidget`, `productById` | **caught** (fixed release: none, after the fixes below) |
 | bluepayment | forged payment notification accepted | `no_owner_check` on two return controllers the fix changed; the notification endpoint itself not flagged | partly |
 | webapilogs | stored XSS in the admin, tokens in clear, missing authorization | `admin_state_change_on_get` on the delete action the fix changed | partly |
 | hyvawithoutgql | unauthenticated slider and review endpoints | 4 anonymous routes, `csrf_exempt` on review save, removed by the fix | partly |
@@ -215,7 +215,14 @@ Paid modules' flags are counted, not read. `unescaped_output` and `form_key_in_p
 
 **Without AI: 6 of 20 caught, 3 partly, 11 missed. The rules 3 additions caught none of them:** the map with 1.3.1's rules gives the same flags on all 40 stores, except one review-level `unescaped_output` on Magewire, present in both releases and not the advisory's bug. Every catch came from rules written for the first tuning set (missing ACL, admin URLs that skip the login check, unfiltered reads).
 
-**As a pull request gate, without AI:** 9 of the 20 bug-introducing pull requests fail `--fail-on-new` (the 6 caught and the 3 partly caught). Upgrading to the fixed release fails it wrongly twice: Server Side Analytics' fix adds a cart lookup that `no_owner_check` does not recognise as checked (and its vulnerable release, which loads the cart through a masked ID, is not flagged), and Additional Endpoints GraphQl's fix moves `cmsPages` into a path where `unfiltered_read` sees no filter.
+**As a pull request gate, without AI:** 9 of the 20 bug-introducing pull requests fail `--fail-on-new` (the 6 caught and the 3 partly caught). No upgrade to the fixed release fails it, after the fixes below. The first run failed two: Server Side Analytics' fix adds a cart lookup whose owner check compares two ID variables (`$quoteCustomerId !== $currentCustomerId`), and Additional Endpoints GraphQl's fix filters `cmsPages` on `PageInterface::IS_ACTIVE`, a class constant where the rule expected a quoted field name. Server Side Analytics' vulnerable release, which loads the cart through a masked ID with no owner check, is still not flagged.
+
+**Fixed from this run (2026-12-21), each with a fixture:**
+- `acl_fail_open` reads only the method's own body, not closures or arrow functions inside it. A callback that narrows a list after the request was checked is not the permission check (Loki Components 2.11.0).
+- `no_owner_check` accepts a comparison between two customer, user or owner ID variables as an owner check (Server Side Analytics 2.0.8).
+- `unfiltered_read` accepts a filter on a class constant (`PageInterface::IS_ACTIVE`), a `getStatus()` or `getIsActive()` comparison, `isVisible...()` and `isAvailable()`. The last two cleared `cmsWidget` and `productById` on Additional Endpoints GraphQl 1.0.0, which were flagged in both releases.
+
+After the fixes, the three sets give the same introduce results as before (11 of 16, 7 of 19, 9 of 20) and no upgrade fails on any of the 55 cases.
 
 **What this shows:**
 - The rules 3 classes (debug output, X-Forwarded-For in `di.xml`, fail-open permission helpers, template output) did not come up in these 20 advisories. Three advisories are X-Forwarded-For bugs, but in shapes the rule does not read: core `RemoteAddress` behind an IP allowlist, `getClientIp()` (which trusts `Client-IP` and `X-Forwarded-For`), and headers parsed in a Swoole server. Rules 3 are kept for what they found on real stores (a live `var_dump()`, a module that makes the whole store trust forwarding headers), not for the benchmark.

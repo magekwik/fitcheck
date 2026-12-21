@@ -13,6 +13,10 @@ flags are the public API.
 - A collapsed "To review: output that may not be escaped (XSS)" list: values printed into JavaScript strings without `escapeJs()`, JSON printed into a script without `JSON_HEX_TAG`, and the form key printed into a script on a cacheable page. Listed only, never a gate failure.
 - Storefront templates and settings are listed as entries of their own when one of these flags applies.
 
+### Fixed
+
+- `security:map` (preview): fewer false flags found by upgrading benchmark extensions to their security fix. `acl_fail_open` no longer flags a callback that narrows a list after the request was checked; `no_owner_check` accepts a comparison of two customer ID variables; `unfiltered_read` accepts a filter on a class constant such as `PageInterface::IS_ACTIVE`, a `getStatus()` check, `isVisible...()` and `isAvailable()`.
+
 ### Changed
 
 - With a security baseline from an older FitCheck, entries that rules 3 list for the first time are shown under "Rated lower by newer map rules" and do not fail the pull request. Run `--update-baseline` on the main branch after upgrading.

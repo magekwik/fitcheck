@@ -62,6 +62,8 @@ final class StaticFlagsTest extends TestCase
         self::assertTrue(self::entry(EntryPoint::GRAPHQL, 'query flagBadItems')->has('unfiltered_read'));
         self::assertSame([], self::entry(EntryPoint::REST, '/rest/V1/flaggood/items/:id')->flags, 'An is_active filter clears it.');
         self::assertSame([], self::entry(EntryPoint::GRAPHQL, 'query flagGoodItems')->flags, 'The filter is found through the repository the resolver calls.');
+        self::assertSame([], self::entry(EntryPoint::GRAPHQL, 'query flagGoodPages')->flags, 'A filter on PageInterface::IS_ACTIVE clears it (Yireo AdditionalEndpointsGraphQl 1.0.0).');
+        self::assertSame([], self::entry(EntryPoint::GRAPHQL, 'query flagGoodProduct')->flags, 'Refusing a product whose getStatus() is not enabled clears it.');
     }
 
     public function testPlatformVersionDisclosure(): void
@@ -115,6 +117,7 @@ final class StaticFlagsTest extends TestCase
     {
         self::assertSame(['no_owner_check'], self::entry(EntryPoint::CONTROLLER, '/flagbad/order/view')->flags);
         self::assertSame([], self::entry(EntryPoint::CONTROLLER, '/flaggood/order/view')->flags, 'Comparing the customer ID clears it.');
+        self::assertSame([], self::entry(EntryPoint::CONTROLLER, '/flaggood/order/mine')->flags, 'Comparing two customer ID variables clears it (Elgentos ServerSideAnalytics 2.0.8).');
     }
 
     /** From the real-store noise check: IDs from the session, the token or scoped to the customer. */
@@ -186,6 +189,7 @@ final class StaticFlagsTest extends TestCase
         self::assertSame(['acl_fail_open'], $helper->flags);
         self::assertSame(AuthLevel::ADMIN, $helper->auth);
         self::assertSame([], self::byModule(EntryPoint::CODE, 'Flag\Good\Model\Acl\ActionPermission::isAllowed()'), 'Returning false for an empty resource clears it.');
+        self::assertSame([], self::byModule(EntryPoint::CODE, 'Flag\Good\Model\Acl\BlockFilter::visible()'), 'A callback that narrows a list after the request was checked is not the check (Loki Components 2.11.0).');
     }
 
     /** From the held-out miss analysis: Consent Mode, Google Tag Manager 2, NextGenImages, Loki Components. */

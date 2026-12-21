@@ -2,6 +2,14 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-21 (no upgrade to a fixed release may fail the gate)
+
+- **A wrong failure on an upgrade to a security fix is treated as worse than a miss,** because it tells a team not to take the fix. Rules 3 failed three such upgrades (Loki Components 2.11.0, Server Side Analytics 2.0.8, Additional Endpoints GraphQl 1.0.0); all three are fixed before 1.4.0, each with a passing fixture.
+- **`acl_fail_open` ignores closures and arrow functions inside a method.** The real bugs return true from the permission method itself; a callback that keeps unrestricted items in a list runs after the request was checked. A fail-open check written as a closure would now be missed; none is known.
+- **Two customer, user or owner ID variables compared with each other count as an owner check** in `no_owner_check`. It could hide a comparison of the wrong IDs; the rule cannot follow the values, and the AI step reads the slice.
+- **`unfiltered_read` accepts class-constant filter fields, `getStatus()` and `getIsActive()` comparisons, `isVisible...()` and `isAvailable()`.**
+- **The second tuning set's gate count was 7 of 19, not 8.** The doc listed seven cases and counted eight.
+
 ## 2026-12-15 (map rules 3, and a fresh held-out set)
 
 - **Four new map flags, rules version 3:** `debug_output`, `trusts_forwarded_ip`, `acl_fail_open` (gate flags) and `unescaped_output`, `form_key_in_page` (to review, not gate flags). Written against the second tuning set, then checked on 9 real stores. Template output stays out of the gate because on real stores it flags up to 21 templates, mostly settings a visitor cannot change.

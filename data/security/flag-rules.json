@@ -55,8 +55,10 @@
         ],
         "rest_service": "Repository",
         "evidence": [
-            "->(isActive|getIsActive|isEnabled|getIsEnabled|isPublished|isVisible|canRead\\w*|canView\\w*|add\\w*StoreFilter|addActiveFilter|addEnabledFilter|addVisibilityFilter|addIsActiveFilter|addPublishedFilter|setStoreFilter)\\s*\\(",
+            "->(isActive|getIsActive|isEnabled|getIsEnabled|isPublished|isVisible\\w*|isAvailable|canRead\\w*|canView\\w*|add\\w*StoreFilter|addActiveFilter|addEnabledFilter|addVisibilityFilter|addIsActiveFilter|addPublishedFilter|setStoreFilter)\\s*\\(",
             "->(addFieldToFilter|addAttributeToFilter|addFilter|setFilter|where)\\s*\\(\\s*['\"](main_table\\.)?(status|is_active|active|is_published|published|enabled|visibility|store_id)\\b",
+            "->(addFieldToFilter|addAttributeToFilter|addFilter|setFilter)\\s*\\(\\s*[\\w\\\\]+::(STATUS|IS_ACTIVE|ACTIVE|IS_PUBLISHED|VISIBILITY|STORE_ID|STORE_IDS)\\b",
+            "->(getStatus|getIsActive)\\(\\)\\s*(!==|!=|===|==)|(!==|!=|===|==)\\s*\\$[\\w>-]+->(getStatus|getIsActive)\\(\\)",
             "(::(STATUS|IS_ACTIVE|ACTIVE|IS_PUBLISHED|VISIBILITY|STORE_ID|STORE_IDS)|['\"](status|is_active|is_published|visibility|store_id|store_ids)['\"])\\s*=>\\s*(\\d|true\\b|self::|static::|[A-Z]\\w*(\\\\\\w+)*::)"
         ]
     },
@@ -202,7 +204,8 @@
             "QuoteIdMask|hash_equals",
             "signature\\w*['\"]?\\]?\\s*[,)]",
             "getCustomerId\\(\\)\\s*(!==|!=|===|==)",
-            "(!==|!=|===|==)\\s*(\\(int\\)\\s*)?\\$[\\w>-]+->(getCustomerId|getUserId|getId)\\(\\)"
+            "(!==|!=|===|==)\\s*(\\(int\\)\\s*)?\\$[\\w>-]+->(getCustomerId|getUserId|getId)\\(\\)",
+            "\\$\\w*(customer|user|owner)_?id\\s*(!==|!=|===|==)\\s*\\$\\w*(customer|user|owner)_?id\\b"
         ]
     },
     "bundled_apps": {
