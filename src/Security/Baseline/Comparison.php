@@ -22,13 +22,17 @@ use Magekwik\FitCheck\Security\SurfaceMap;
 final class Comparison
 {
     /** Flags that make an entry point riskier. Gaining one counts as a weakening. */
-    public const RISKY_FLAGS = ['csrf_exempt', 'no_signature_check', 'missing_admin_resource', 'not_backend_action', 'isallowed_true', 'upload_dir_php', 'state_change_on_get', 'admin_state_change_on_get', 'auth_off_by_default', 'unfiltered_read', 'discloses_platform', 'tls_verify_off', 'forwards_request', 'path_from_url', 'no_owner_check'];
+    public const RISKY_FLAGS = ['csrf_exempt', 'no_signature_check', 'missing_admin_resource', 'not_backend_action', 'isallowed_true', 'upload_dir_php', 'state_change_on_get', 'admin_state_change_on_get', 'auth_off_by_default', 'unfiltered_read', 'discloses_platform', 'tls_verify_off', 'forwards_request', 'path_from_url', 'no_owner_check', 'debug_output', 'trusts_forwarded_ip', 'acl_fail_open'];
 
     /** Entry types that are a URL of their own. A new one open to anyone fails the check. */
     public const DOORS = [EntryPoint::CONTROLLER, EntryPoint::ROUTER, EntryPoint::REST, EntryPoint::GRAPHQL, EntryPoint::STRAY_SCRIPT, EntryPoint::BUNDLED_APP];
 
-    /** Entry types added in a later map rules version: with an older baseline, a new one of these is listed, not failed. */
-    private const TYPES_SINCE = [EntryPoint::BUNDLED_APP => 2];
+    /**
+     * Entry types added in a later map rules version: with an older baseline, a new one of these is
+     * listed, not failed. An entry can also carry extra.since_rules (a plugin on a core method added
+     * to the output hooks later).
+     */
+    private const TYPES_SINCE = [EntryPoint::BUNDLED_APP => 2, EntryPoint::TEMPLATE => 3, EntryPoint::CODE => 3];
 
     /** Higher is harder to reach. */
     private const AUTH_RANK = [AuthLevel::ANONYMOUS => 0, AuthLevel::UNKNOWN => 1, AuthLevel::CUSTOMER => 2, AuthLevel::ADMIN => 3];
@@ -96,7 +100,7 @@ final class Comparison
                 $before = $baseline->entries[$id] ?? null;
             }
             $seen[$id] = true;
-            if ($before === null && $baseline->mapRulesVersion < (self::TYPES_SINCE[$entry->type] ?? 0)) {
+            if ($before === null && $baseline->mapRulesVersion < self::since($entry)) {
                 $ruleChanges[] = ['entry' => $entry, 'reasons' => ['now listed as its own entry point under the new rules']];
                 continue;
             }
@@ -167,6 +171,14 @@ final class Comparison
         }
 
         return new self($baseline, $new, $weakened, $removed, $changed, $stale, $reused, $notes, count($slices->slices), $ruleChanges);
+    }
+
+    /** The map rules version that first lists entries like this one. */
+    private static function since(EntryPoint $entry): int
+    {
+        $since = $entry->extra['since_rules'] ?? null;
+
+        return max(self::TYPES_SINCE[$entry->type] ?? 0, is_int($since) ? $since : 0);
     }
 
     /**

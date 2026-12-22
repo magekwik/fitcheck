@@ -34,7 +34,7 @@ final class PluginFinder implements FinderInterface
                     $reached[$target['route']] = $target;
                 }
                 foreach ($context->coreSurface->lookup($name) as $core) {
-                    $reached[$core['route']] ??= ['route' => $core['route'], 'auth' => $core['auth'], 'method' => $core['method'], 'entry' => null];
+                    $reached[$core['route']] ??= ['route' => $core['route'], 'auth' => $core['auth'], 'method' => $core['method'], 'entry' => null, 'since' => null];
                 }
                 if ($plugin['area'] !== 'webapi_rest' && $plugin['area'] !== 'graphql') {
                     foreach ($outputHooks[$name] ?? [] as $hook) {
@@ -68,7 +68,8 @@ final class PluginFinder implements FinderInterface
                     $info !== null,
                     $info === null ? sprintf('%s is not in the project files', $pluginClass) : null,
                     [],
-                    ['target' => $plugin['target'], 'plugin_name' => $plugin['name'], 'area' => $plugin['area'], 'methods' => $methods, 'declared_in' => $plugin['file'] . ':' . $plugin['line']],
+                    ['target' => $plugin['target'], 'plugin_name' => $plugin['name'], 'area' => $plugin['area'], 'methods' => $methods, 'declared_in' => $plugin['file'] . ':' . $plugin['line']]
+                        + ($target['since'] === null ? [] : ['since_rules' => $target['since']]),
                 );
                 if ($target['entry'] instanceof EntryPoint && !Origin::isAudited($target['entry']->origin)) {
                     $target['entry']->flag('extended');
@@ -86,7 +87,7 @@ final class PluginFinder implements FinderInterface
      * Core methods that build or send the storefront page (flag-rules.json, output_hooks), by
      * class: a plugin on one runs for every visitor.
      *
-     * @return array<string, list<array{route: string, auth: string, method: ?string, entry: ?EntryPoint}>>
+     * @return array<string, list<array{route: string, auth: string, method: ?string, entry: ?EntryPoint, since: ?int}>>
      */
     private function outputHooks(MapContext $context): array
     {
@@ -96,8 +97,9 @@ final class PluginFinder implements FinderInterface
         foreach (Json::list($rule['targets'] ?? null) as $target) {
             $target = Json::map($target);
             $class = (string) Json::string($target['class'] ?? null);
+            $since = is_int($target['since'] ?? null) ? $target['since'] : null;
             foreach (Json::stringList($target['methods'] ?? null) as $method) {
-                $out[strtolower($class)][] = ['route' => sprintf('%s: %s::%s()', $label, $class, $method), 'auth' => AuthLevel::ANONYMOUS, 'method' => $method, 'entry' => null];
+                $out[strtolower($class)][] = ['route' => sprintf('%s: %s::%s()', $label, $class, $method), 'auth' => AuthLevel::ANONYMOUS, 'method' => $method, 'entry' => null, 'since' => $since];
             }
         }
 
@@ -107,7 +109,7 @@ final class PluginFinder implements FinderInterface
     /**
      * Class (lower-cased) => reachable routes, from the entries found so far.
      *
-     * @return array<string, list<array{route: string, auth: string, method: ?string, entry: ?EntryPoint}>>
+     * @return array<string, list<array{route: string, auth: string, method: ?string, entry: ?EntryPoint, since: ?int}>>
      */
     private function targets(MapContext $context): array
     {
@@ -118,7 +120,7 @@ final class PluginFinder implements FinderInterface
             }
             $classes = [$entry->handlerClass, $entry->extra['service'] ?? null, $entry->extra['resolver'] ?? null];
             foreach (array_unique(array_filter($classes, 'is_string')) as $class) {
-                $out[strtolower($class)][] = ['route' => $entry->display(), 'auth' => $entry->auth, 'method' => $entry->handlerMethod, 'entry' => $entry];
+                $out[strtolower($class)][] = ['route' => $entry->display(), 'auth' => $entry->auth, 'method' => $entry->handlerMethod, 'entry' => $entry, 'since' => null];
             }
         }
 

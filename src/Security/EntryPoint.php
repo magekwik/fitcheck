@@ -19,6 +19,8 @@ final class EntryPoint
     public const CRON = 'cron';
     public const CONSUMER = 'consumer';
     public const TEMPLATE_DIRECTIVE = 'template_directive';
+    public const TEMPLATE = 'template';
+    public const CODE = 'code';
 
     public const LABELS = [
         self::REST => 'REST route',
@@ -33,7 +35,12 @@ final class EntryPoint
         self::CRON => 'Cron job (second order)',
         self::CONSUMER => 'Queue consumer (second order)',
         self::TEMPLATE_DIRECTIVE => 'Template filter call',
+        self::TEMPLATE => 'Storefront template',
+        self::CODE => 'Setting or shared code',
     ];
+
+    /** Types listed only when a rule flags them: they are not a way in of their own. */
+    public const FLAGGED_ONLY = [self::TEMPLATE, self::CODE];
 
     /** Flags with a plain-English meaning, shown in reports. */
     public const FLAG_TEXT = [
@@ -58,6 +65,11 @@ final class EntryPoint
         'forwards_request' => 'sends an anonymous request body on to another server with no signature check (an open relay)',
         'path_from_url' => 'turns a URL into a file path with no check that it stays inside its folder (path traversal)',
         'no_owner_check' => 'loads an order, cart, customer, address or payment record by an ID from the request with no visible check that it belongs to the caller',
+        'debug_output' => 'shows debug or error detail to visitors with no developer-mode check',
+        'trusts_forwarded_ip' => 'takes the visitor IP from the X-Forwarded-For header, which any visitor can set unless a proxy you trust overwrites it',
+        'acl_fail_open' => 'permission check that allows the action when no ACL resource is set',
+        'unescaped_output' => 'prints a value into a script or a quoted attribute without escaping it for that place (possible XSS)',
+        'form_key_in_page' => 'prints the form key into a script on a storefront page, so a cached page hands one visitor\'s form key to others',
     ];
 
     /**
@@ -103,6 +115,12 @@ final class EntryPoint
     public function isSecondOrder(): bool
     {
         return $this->type === self::CRON || $this->type === self::CONSUMER;
+    }
+
+    /** A way in for a request: not a background job, a template filter call, a template or a setting. */
+    public function isRequestEntry(): bool
+    {
+        return !$this->isSecondOrder() && $this->type !== self::TEMPLATE_DIRECTIVE && !in_array($this->type, self::FLAGGED_ONLY, true);
     }
 
     public function handler(): string

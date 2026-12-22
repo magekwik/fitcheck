@@ -1,5 +1,7 @@
 type Query {
     flagGoodItems: [String] @resolver(class: "Flag\Good\\Model\\Resolver\\Items")
+    flagGoodPages: [String] @resolver(class: "Flag\\Good\\Model\\Resolver\\Pages")
+    flagGoodProduct(id: Int!): String @resolver(class: "Flag\\Good\\Model\\Resolver\\Product")
 }
 
 type Mutation {
