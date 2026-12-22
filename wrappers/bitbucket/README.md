@@ -7,7 +7,7 @@ Check Magento 2 dependency and stack changes against Adobe's compatibility matri
 Add the following snippet to the script section of your `bitbucket-pipelines.yml` file:
 
 ```yaml
-- pipe: magekwik-hq/fitcheck-pipe:1.3.1
+- pipe: magekwik-hq/fitcheck-pipe:1.4.0
   variables:
     # FAIL_ON: '<string>' # Optional
     # WORKING_DIR: '<string>' # Optional
@@ -58,7 +58,7 @@ pipelines:
       - step:
           name: MageKwik FitCheck
           script:
-            - pipe: magekwik-hq/fitcheck-pipe:1.3.1
+            - pipe: magekwik-hq/fitcheck-pipe:1.4.0
 ```
 
 Advanced example, with all variables:
@@ -70,7 +70,7 @@ pipelines:
       - step:
           name: MageKwik FitCheck
           script:
-            - pipe: magekwik-hq/fitcheck-pipe:1.3.1
+            - pipe: magekwik-hq/fitcheck-pipe:1.4.0
               variables:
                 FAIL_ON: 'review'
                 WORKING_DIR: 'src'
@@ -83,7 +83,7 @@ pipelines:
 Until the pipe is listed by Atlassian, use the Docker form, which works for everyone:
 
 ```yaml
-            - pipe: docker://magekwik/fitcheck-pipe:1.3.1
+            - pipe: docker://magekwik/fitcheck-pipe:1.4.0
 ```
 
 ## Support
