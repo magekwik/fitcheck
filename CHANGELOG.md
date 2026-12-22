@@ -7,6 +7,8 @@ flags are the public API.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-22
+
 ### Added
 
 - `security:map` (preview), map rules 3: `debug_output` (debug or error detail shown to visitors with no developer-mode check, in page output plugins, plugins on the request cycle and storefront templates), `trusts_forwarded_ip` (X-Forwarded-For trusted as the visitor IP in a module's `di.xml` or code) and `acl_fail_open` (an admin permission helper that allows the action when no ACL resource is set). New ones fail `security:audit --fail-on-new`.
@@ -145,7 +147,8 @@ flags are the public API.
 - Renovate preset (`presets/renovate/magento.json`) and Dependabot snippet (`presets/dependabot/magento.yml`), linked from MK010.
 - Demo repository builder (`tools/demo-repo.sh`, `docs/demo-repos.md`) and wrapper releases in the release workflow (`tools/set-version.php`).
 
-[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/magekwik/fitcheck/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/magekwik/fitcheck/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/magekwik/fitcheck/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/magekwik/fitcheck/compare/v1.2.2...v1.3.0
 [1.2.2]: https://github.com/magekwik/fitcheck/compare/v1.2.1...v1.2.2
