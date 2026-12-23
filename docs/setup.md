@@ -102,6 +102,7 @@ Run `init` again at any time. It keeps what is set up, adds what is missing, and
 | `--platform=NAME` | `github`, `gitlab` or `bitbucket`, when it cannot be detected |
 | `--dry-run` | Show what would change and write nothing |
 | `--no-ci` | Do not add the CI step |
+| `--build` | Also add the build check: install, compile and load pages on the supported stack, on your CI's own runners ([build check](build.md)) |
 | `-f, --force` | Replace an existing `.magekwik-fitcheck.yml` |
 | `-n, --no-interaction` | Ask nothing, even in a terminal |
 

@@ -1,0 +1,23 @@
+{
+    "about": "Docker images the build template uses for each database and search version in the matrix (lines 2.4.6, 2.4.7, 2.4.8, 2.4.9). Written by tools/sync-build-images.php from Docker Hub, then reviewed. OpenSearch has no major.minor tags, so the newest patch of that version is pinned.",
+    "generated": "2026-12-23",
+    "images": {
+        "mariadb": {
+            "10.6": "mariadb:10.6",
+            "10.11": "mariadb:10.11",
+            "11.4": "mariadb:11.4",
+            "11.8": "mariadb:11.8",
+            "12.3": "mariadb:12.3"
+        },
+        "mysql": {
+            "8.0": "mysql:8.0",
+            "8.4": "mysql:8.4"
+        },
+        "opensearch": {
+            "2.5": "opensearchproject/opensearch:2.5.0",
+            "2.12": "opensearchproject/opensearch:2.12.0",
+            "2.19": "opensearchproject/opensearch:2.19.9",
+            "3": "opensearchproject/opensearch:3.10.1"
+        }
+    }
+}
