@@ -47,6 +47,8 @@ Goal: three-line install on each platform, and people finding it.
 - [x] Open data repo `magekwik/fitcheck-data` with the matrix JSON and its schema
 - [ ] Launch: magekwik.com post, LinkedIn, Mage-OS Discord, Magento Stack Exchange answers, awesome-magento2 PR
 - [ ] Agency calls with the working tool (script in `docs/09-launch-validation.md`)
+  - [ ] Agency kit: outreach note offering a free readiness report for 3 client stores; 5-minute demo script (bad bot PR Blocked, fixed, Safe; Security map on a public extension with a known advisory); call sheet with the 8 questions and the Gate 2 signal; readiness report template from a `composer.lock`
+  - [ ] Second LinkedIn post, for developers and agencies: the Security check (1.4.0) with the published benchmark, misses included
 
 **Gate 2 (the money gate):** 50 repos running it, or 10 agencies using it. Count with opt-in pings only, plus Marketplace installs and Docker pulls.
 
