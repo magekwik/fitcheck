@@ -4,13 +4,17 @@ declare(strict_types=1);
 
 namespace Magekwik\FitCheck\Command;
 
+use Magekwik\FitCheck\Build\BuildPlanner;
 use Magekwik\FitCheck\Check\Labels;
 use Magekwik\FitCheck\Config\Config;
 use Magekwik\FitCheck\Config\ConfigLoader;
+use Magekwik\FitCheck\Data\DataPaths;
+use Magekwik\FitCheck\Data\MatrixLoader;
 use Magekwik\FitCheck\Detect\ImageMap;
 use Magekwik\FitCheck\Detect\Stack\StackScanner;
 use Magekwik\FitCheck\Detect\StackFact;
 use Magekwik\FitCheck\Init\BotSetup;
+use Magekwik\FitCheck\Init\BuildSetup;
 use Magekwik\FitCheck\Init\CiSetup;
 use Magekwik\FitCheck\Init\Platform;
 use Magekwik\FitCheck\Init\Step;
@@ -47,6 +51,7 @@ final class InitCommand extends Command
             ->addOption('platform', null, InputOption::VALUE_REQUIRED, 'github, gitlab or bitbucket (default: from the CI files, else the origin remote)')
             ->addOption('force', 'f', InputOption::VALUE_NONE, 'Replace an existing .magekwik-fitcheck.yml')
             ->addOption('no-ci', null, InputOption::VALUE_NONE, 'Do not add the CI step')
+            ->addOption('build', null, InputOption::VALUE_NONE, 'Also add the build check: install, compile and load pages on the supported stack, on your CI\'s own runners')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Show what would change and write nothing');
     }
 
@@ -77,10 +82,48 @@ final class InitCommand extends Command
                 ?? new Step(Step::MANUAL, '(CI)', 'no CI found and the remote host is not GitHub, GitLab or Bitbucket: run init again with --platform=github, gitlab or bitbucket');
         }
         array_push($steps, ...(new BotSetup($root, $write))->apply());
+        $buildNote = null;
+        if ((bool) $input->getOption('build')) {
+            [$buildSteps, $buildNote] = $this->build($dir, $subdir, $root, $platform, $write);
+            array_push($steps, ...$buildSteps);
+        }
 
         $this->report($output, $steps, $platform, $root, $subdir, $production, $write);
+        if ($buildNote !== null) {
+            $output->writeln('');
+            $output->writeln($buildNote);
+        }
 
         return 0;
+    }
+
+    /**
+     * @return array{0: list<Step>, 1: string|null} the steps, and a note for the end of the report
+     */
+    private function build(string $dir, string $subdir, string $root, Platform $platform, bool $write): array
+    {
+        $configFile = $dir . '/' . Config::FILE;
+        $config = (new ConfigLoader())->load(is_file($configFile) ? (string) file_get_contents($configFile) : null);
+        $matrix = (new MatrixLoader(DataPaths::bundledDir(), DataPaths::cacheDir($dir)))->load();
+        $plan = BuildPlanner::bundled($matrix)->plan($dir, $subdir, $config);
+        if (is_string($plan)) {
+            return [[new Step(Step::MANUAL, '(build)', 'no build check added: ' . $plan)], null];
+        }
+        $steps = (new BuildSetup($root, $write))->apply($platform, $plan);
+        if (is_file($dir . '/auth.json') || str_starts_with($plan->magento, 'Mage-OS')) {
+            return [$steps, null];
+        }
+        $where = match ($platform->name) {
+            Platform::GITHUB => 'a repository secret (Settings > Secrets and variables > Actions)',
+            Platform::GITLAB => 'a masked CI/CD variable (Settings > CI/CD > Variables)',
+            Platform::BITBUCKET => 'a secured repository variable (Repository settings > Repository variables)',
+            default => 'a CI secret',
+        };
+
+        return [$steps, sprintf(
+            'Build check: Composer needs your repo.magento.com keys. Add them as %s named COMPOSER_AUTH, with the value {"http-basic": {"repo.magento.com": {"username": "<public key>", "password": "<private key>"}}}.',
+            $where,
+        )];
     }
 
     /**

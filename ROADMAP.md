@@ -73,6 +73,7 @@ Goal: prove a change, then fix it.
 
 - [ ] MK008 override diff: plugins, preferences and template overrides on core files that changed between two Magento versions
 - [ ] Build runners on Hetzner: `composer install`, `setup:upgrade`, `setup:di:compile`, Playwright smoke tests
+- [x] Build check on the customer's own CI runners (`init --build`, `docs/build.md`), built 2026-12-23 ahead of the hosted runners: install on an empty database, production mode, `setup:di:compile`, static content deploy, four page loads
 - [ ] AI fix PRs for Blocked and Review findings, built on the MageKwik Magento toolkit
 - [ ] Forge app for Bitbucket and a GitHub App for one-click onboarding
 - [ ] Security scanner findings in the same dashboard

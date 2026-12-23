@@ -7,6 +7,10 @@ flags are the public API.
 
 ## [Unreleased]
 
+### Added
+
+- `init --build`: a build check for every pull request, on your CI's own runners. It installs the store on an empty database, switches to production mode, runs `setup:di:compile` and `setup:static-content:deploy`, and loads the home page, the customer login, the admin login and a stylesheet. PHP, database and OpenSearch versions are what production declares, else the newest Adobe supports for the store's Magento version (2.4.6 and later). Writes `ci/fitcheck-build.sh` and the GitHub workflow, GitLab job or Bitbucket step that runs it. See `docs/build.md`.
+
 ## [1.4.0] - 2026-12-22
 
 ### Added

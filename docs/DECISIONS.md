@@ -2,6 +2,21 @@
 
 Newest first. One entry per decision: date, decision, reason, source if it rests on an external fact.
 
+## 2026-12-23 (build check, init --build)
+
+- **The build check runs on the customer's own CI runners, as a file `init` writes, not inside FitCheck.** Hard rule 3 (static only) is about what the FitCheck CLI does: it still never runs `composer install` or boots Magento. The build check is a separate CI job that the store owns, can read and edit, and turns on by running `init --build`. It is not the hosted build runners of Phase 4.
+- **One shared script, thin CI files.** `ci/fitcheck-build.sh` holds every step; each platform's file only sets up PHP and the services. The steps are the same everywhere and can be run locally against Docker, which is how they were tested.
+- **Lines 2.4.6 to 2.4.9 only.** `setup:install --search-engine=opensearch` with `--opensearch-host` and `--opensearch-port` (Adobe CLI reference, https://github.com/adobedocs/commerce-operations.en/blob/main/help/installation/advanced.md) exists from 2.4.6; older lines are out of standard support. Older stores get a message, not a guess.
+- **Versions: production, then `config.platform.php`, then the newest supported.** The build should match what runs live; when nothing is declared, the newest supported version is the one an upgrade moves towards. MySQL only when production declares it.
+- **Always OpenSearch.** Every version from 2.4.6 lists it. A store on Elasticsearch builds on OpenSearch; the CI file says which versions it uses, and the person can change it.
+- **Images are data (`data/build-images.json`), written by `tools/sync-build-images.php` from Docker Hub and reviewed.** MariaDB and MySQL publish major.minor tags; OpenSearch publishes only full versions (checked on Docker Hub on 2026-12-23: `2.19` is a 404, `2.19.9` exists), so the newest patch is pinned. A test fails when a matrix version has no image.
+- **Extensions come from the lock.** Every `ext-*` that a locked package or the root requires, less the ones built into the official php images, plus `pdo_mysql`.
+- **Composer:** setup-php takes a major.minor or `v2` (https://github.com/shivammathur/setup-php); install-php-extensions takes only a major or a full version (https://github.com/mlocati/docker-php-extension-installer). An exact matrix value (`2.10`) is used on GitHub; "2.9.3+" and the container platforms get the newest 2.x.
+- **OpenSearch settings:** `discovery.type=single-node`, `DISABLE_SECURITY_PLUGIN=true`, `DISABLE_INSTALL_DEMO_CONFIG=true` (OpenSearch Docker docs, https://github.com/opensearch-project/documentation-website/blob/main/_install-and-configure/install-opensearch/docker.md), heap 512 MB. Checked locally: 2.12.0 and 3.10.1 come up green with no admin password. GitLab gets `-Ediscovery.type=single-node` as a start option, also checked locally.
+- **Bitbucket runs the step at `size: 2x`.** A 1x step has 4096 MB shared by the build and its services, and the build container needs at least 1024 MB (https://support.atlassian.com/bitbucket-cloud/docs/databases-and-service-containers/). MariaDB 1536 MB and OpenSearch 2048 MB leave 4.5 GB of the 8 GB step. **Verify:** whether a Bitbucket service accepts `discovery.type` (a dotted name) under `variables` has not been seen on a real pipeline.
+- **The smoke test uses PHP's built-in server** with a small router that serves `pub/static` and sends everything else to `pub/index.php`, so no web server image is needed. It loads `/`, `/customer/account/login/`, `/admin/` and the first stylesheet the home page links, and expects HTTP 200 from each.
+- **Tested end to end on 2026-12-23** with Docker on this Mac: Mage-OS 4.2.0 (Magento 2.4.9) on `php:8.5-cli`, MariaDB 12.3 and OpenSearch 3.10.1, in about 7 minutes. Not yet run on GitHub, GitLab or Bitbucket themselves.
+
 ## 2026-12-21 (no upgrade to a fixed release may fail the gate)
 
 - **A wrong failure on an upgrade to a security fix is treated as worse than a miss,** because it tells a team not to take the fix. Rules 3 failed three such upgrades (Loki Components 2.11.0, Server Side Analytics 2.0.8, Additional Endpoints GraphQl 1.0.0); all three are fixed before 1.4.0, each with a passing fixture.
